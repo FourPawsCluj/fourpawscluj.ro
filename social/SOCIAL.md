@@ -141,24 +141,26 @@ At 3 posts a week (Mon, Wed, Fri), one cycle is two weeks.
 
 | Date | Pillar | Carousel |
 |---|---|---|
-| Wed 11 Nov | Încredere | non-negotiables (published 09:00) |
+| Wed 11 Nov | Încredere | non-negotiables (published, Instagram only) |
 | Fri 13 Nov | Sfaturi | tip-week: sare pe trotuare, verifică labele |
 | Mon 16 Nov | Ofertă | paws-vs: planul tău vs. o plimbare cu Four Paws |
 | Wed 18 Nov | Încredere | sitter-does: ce face de fapt un pet sitter |
 | Fri 20 Nov | Ofertă | services-pets: serviciile și animalele |
 | Mon 23 Nov | Încredere | booking-steps: întâi ne cunoaștem |
+| Wed 25 Nov | Comunitate | takes-personally: lucruri pe care câinii le iau personal |
+| Mon 30 Nov | Sfaturi | explained: știe pisica ta cât e ceasul? |
+| Mon 7 Dec | Încredere | bond: uite cât de bine ne înțelegem, eu și animalele (Emilia's real pet photos) |
+| Wed 9 Dec | Sfaturi | more-than-walk: ce primește câinele tău de la o plimbare |
 
-### Next topics to make (from Wed 25 Nov)
+Kept for later (no carousel yet): suspicious-habit ("Pup sau cat", Comunitate), for when there are clients to comment.
+
+### Free slots to fill
 
 | Date | Pillar | Topic |
 |---|---|---|
-| Wed 25 Nov | Comunitate | Întrebare: unde îți place cel mai mult să-ți plimbi câinele în Cluj? |
 | Fri 27 Nov | Ofertă | Prima plimbare 30 lei: 30 min, ca să ne cunoaștem |
-| Mon 30 Nov | Sfaturi | Pleci de Crăciun? Ce are nevoie pisica (sau papagalul) cât lipsești |
 | Wed 2 Dec | Ofertă | Vizite la domiciliu de sărbători: 40 / 60 lei, 2 vizite pe zi 100 lei; rezervă din timp |
 | Fri 4 Dec | Locuri | Țarcurile pentru câini din Cluj: 16 pe hartă, fără lesă |
-| Mon 7 Dec | Încredere | **Scheduled**: "Uite cât de bine ne înțelegem, eu și animalele" (Emilia's real pet photos) |
-| Wed 9 Dec | Comunitate | Sondaj: câinele tău e de 30 sau de 90 de minute? |
 | Fri 11 Dec | Ofertă | Pachet 10 plimbări 350 lei, economisești 50 lei |
 | Mon 14 Dec | Locuri | Parcul Central: lac, alei umbrite, bun pentru câini mici și seniori |
 
