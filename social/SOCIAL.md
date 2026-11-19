@@ -151,6 +151,7 @@ At 3 posts a week (Mon, Wed, Fri), one cycle is two weeks.
 | Mon 30 Nov | Sfaturi | explained: știe pisica ta cât e ceasul? |
 | Mon 7 Dec | Încredere | bond: uite cât de bine ne înțelegem, eu și animalele (Emilia's real pet photos) |
 | Wed 9 Dec | Sfaturi | more-than-walk: ce primește câinele tău de la o plimbare |
+| Wed 16 Dec | Sfaturi | indoor-games: jocuri ușoare în casă (Instagram only) |
 
 Kept for later (no carousel yet): suspicious-habit ("Pup sau cat", Comunitate), for when there are clients to comment.
 
