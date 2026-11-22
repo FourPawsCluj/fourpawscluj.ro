@@ -148,7 +148,9 @@ At 3 posts a week (Mon, Wed, Fri), one cycle is two weeks.
 | Fri 20 Nov | Ofertă | services-pets: serviciile și animalele |
 | Mon 23 Nov | Încredere | booking-steps: întâi ne cunoaștem |
 | Wed 25 Nov | Comunitate | takes-personally: lucruri pe care câinii le iau personal |
+| Fri 27 Nov | Sfaturi | love-signs: 8 feluri în care câinele tău îți spune „Mulțumesc!” (Instagram only) |
 | Mon 30 Nov | Sfaturi | explained: știe pisica ta cât e ceasul? |
+| Fri 4 Dec | Sfaturi | growl-why: de ce mârâie uneori câinii când cineva vrea să-i mângâie? (Instagram only) |
 | Mon 7 Dec | Încredere | bond: uite cât de bine ne înțelegem, eu și animalele (Emilia's real pet photos) |
 | Wed 9 Dec | Sfaturi | more-than-walk: ce primește câinele tău de la o plimbare |
 | Wed 16 Dec | Sfaturi | indoor-games: jocuri ușoare în casă (Instagram only) |
@@ -159,10 +161,10 @@ Kept for later (no carousel yet): suspicious-habit ("Pup sau cat", Comunitate), 
 
 | Date | Pillar | Topic |
 |---|---|---|
-| Fri 27 Nov | Ofertă | Prima plimbare 30 lei: 30 min, ca să ne cunoaștem |
 | Wed 2 Dec | Ofertă | Vizite la domiciliu de sărbători: 40 / 60 lei, 2 vizite pe zi 100 lei; rezervă din timp |
-| Fri 4 Dec | Locuri | Țarcurile pentru câini din Cluj: 16 pe hartă, fără lesă |
 | Fri 11 Dec | Ofertă | Pachet 10 plimbări 350 lei, economisești 50 lei |
 | Mon 14 Dec | Locuri | Parcul Central: lac, alei umbrite, bun pentru câini mici și seniori |
+
+No date yet: Ofertă "Prima plimbare 30 lei: 30 min, ca să ne cunoaștem" (was 27 Nov); Locuri "Țarcurile pentru câini din Cluj: 16 pe hartă, fără lesă" (was 4 Dec).
 
 Holiday home visits (2 Dec) are the post most likely to bring bookings: people book pet care for Christmas in early December. Repeat it as the **Ofertă** on 18 Dec.
