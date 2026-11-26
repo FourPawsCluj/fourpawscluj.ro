@@ -157,6 +157,7 @@ At 3 posts a week (Mon, Wed, Fri), one cycle is two weeks.
 | Fri 11 Dec | Încredere | walker-pack: starter pack dog walker, ce primești pe WhatsApp după fiecare plimbare (Instagram only) |
 | Wed 16 Dec | Sfaturi | indoor-games: jocuri ușoare în casă (Instagram only) |
 | Mon 21 Dec | Încredere | before-i-care: înainte să am grijă de animalul tău, vreau să știu 6 lucruri (Instagram only) |
+| Wed 23 Dec | Comunitate | parola familiei: pisica și parola casei, vizite acasă (Instagram only) |
 
 Kept for later (no carousel yet): suspicious-habit ("Pup sau cat", Comunitate), for when there are clients to comment.
 
