@@ -150,10 +150,13 @@ At 3 posts a week (Mon, Wed, Fri), one cycle is two weeks.
 | Wed 25 Nov | Comunitate | takes-personally: lucruri pe care câinii le iau personal |
 | Fri 27 Nov | Sfaturi | love-signs: 8 feluri în care câinele tău îți spune „Mulțumesc!” (Instagram only) |
 | Mon 30 Nov | Sfaturi | explained: știe pisica ta cât e ceasul? |
+| Wed 2 Dec | Ofertă | services-splash: ce fac pentru animalul tău cât lipsești (Instagram only) |
 | Fri 4 Dec | Sfaturi | growl-why: de ce mârâie uneori câinii când cineva vrea să-i mângâie? (Instagram only) |
 | Mon 7 Dec | Încredere | bond: uite cât de bine ne înțelegem, eu și animalele (Emilia's real pet photos) |
 | Wed 9 Dec | Sfaturi | more-than-walk: ce primește câinele tău de la o plimbare |
+| Fri 11 Dec | Încredere | walker-pack: starter pack dog walker, ce primești pe WhatsApp după fiecare plimbare (Instagram only) |
 | Wed 16 Dec | Sfaturi | indoor-games: jocuri ușoare în casă (Instagram only) |
+| Mon 21 Dec | Încredere | before-i-care: înainte să am grijă de animalul tău, vreau să știu 6 lucruri (Instagram only) |
 
 Kept for later (no carousel yet): suspicious-habit ("Pup sau cat", Comunitate), for when there are clients to comment.
 
@@ -161,10 +164,10 @@ Kept for later (no carousel yet): suspicious-habit ("Pup sau cat", Comunitate), 
 
 | Date | Pillar | Topic |
 |---|---|---|
-| Wed 2 Dec | Ofertă | Vizite la domiciliu de sărbători: 40 / 60 lei, 2 vizite pe zi 100 lei; rezervă din timp |
-| Fri 11 Dec | Ofertă | Pachet 10 plimbări 350 lei, economisești 50 lei |
 | Mon 14 Dec | Locuri | Parcul Central: lac, alei umbrite, bun pentru câini mici și seniori |
 
-No date yet: Ofertă "Prima plimbare 30 lei: 30 min, ca să ne cunoaștem" (was 27 Nov); Locuri "Țarcurile pentru câini din Cluj: 16 pe hartă, fără lesă" (was 4 Dec).
+| Fri 18 Dec | Ofertă | Vizite la domiciliu de sărbători: 40 / 60 lei, 2 vizite pe zi 100 lei; rezervă din timp |
 
-Holiday home visits (2 Dec) are the post most likely to bring bookings: people book pet care for Christmas in early December. Repeat it as the **Ofertă** on 18 Dec.
+No date yet: Ofertă "Pachet 10 plimbări 350 lei, economisești 50 lei" (was 11 Dec); Ofertă "Prima plimbare 30 lei: 30 min, ca să ne cunoaștem" (was 27 Nov); Locuri "Țarcurile pentru câini din Cluj: 16 pe hartă, fără lesă" (was 4 Dec).
+
+Holiday home visits are the post most likely to bring bookings: people book pet care for Christmas in early December. 2 Dec now carries the services carousel (home visits included); the holiday post itself has no carousel yet, so 18 Dec is its last useful date.
