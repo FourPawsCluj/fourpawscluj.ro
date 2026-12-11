@@ -24,7 +24,14 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory _site   # preview at ht
 
 ## Deploy
 
-Push to `main` → `.github/workflows/pages.yml` runs the build and publishes `_site/`. In the repo's Settings → Pages, "Source" must be set to **GitHub Actions**, and the custom domain to `fourpawscluj.ro` with HTTPS enforced.
+Release with `tools/release.sh` (from the `main` branch; `--dry-run` builds and says what it would do): it pushes `main`, waits for the Pages run of that commit (`gh run watch --exit-status`; a red run fails the release), checks the live home page answers, then runs `node seo/kit/indexnow.mjs` and `node seo/kit/social.mjs now` (a failure of either only prints a line). `tools/build.py` writes no build id, so the green run of the commit is the proof. The workflow `.github/workflows/pages.yml` runs the build and publishes `_site/`. In the repo's Settings → Pages, "Source" must be set to **GitHub Actions**, and the custom domain to `fourpawscluj.ro` with HTTPS enforced.
+
+## Search and page posts
+
+`seo/` is the shared search kit (`seo/kit/` is a pinned copy of `~/Documents/dev/seo-kit`: never edit it here; change the kit, then `node ~/Documents/dev/seo-kit/install.mjs <repo>`). Settings `seo/site.json`, keyword map `seo/keywords.tsv` (`node seo/kit/keywords-check.mjs`), weekly loop recipe `seo/kit/LOOP.md`. Copy rules for every title, description and post: this file and `DESIGN.md`.
+- IndexNow: the key file is `src/static/<key>.txt` (key in `seo/site.json`); the release sends changed pages. No Google Analytics by design (GoatCounter, no cookie banner).
+- Search Console (`gsc` in site.json) works only once the service account is Owner of the property `sc-domain:fourpawscluj.ro` (Dan's step); until then the daily indexing requests and the weekly loop's Search Console pull wait.
+- Page and article posts: Four Paws is a client, so every post is a carousel from the Four Paws factory in Content Engine and passes the factory review; the page-posts automation never calls SocialKit itself. For each page `node seo/kit/social.mjs pending` lists (or the article named in `social.articles`) it adds one factory row: `cd ~/Documents/dev/content-engine && bash scripts/factory.sh fourpaws add --topic "<page title>" --hint "<what the page states; caption ends with the page link>"`, then `node seo/kit/social.mjs record <url> posted`. The carousel takes the next free factory slot, so a page post never pushes a carousel to a later day. `social/SOCIAL.md` stays the plan of the carousels.
 
 ## Rules the site must keep
 

@@ -1,0 +1,91 @@
+# Weekly search loop: what the automation's agent does
+
+You run on Opus, high effort, in a fresh worktree of the site's repo, started by a local Orca automation. You decide;
+nobody is watching. The repo's CLAUDE.md files, copy rules and release procedure rule here: read the root CLAUDE.md
+first. Settings: `seo/site.json`. Work folder (pulls, briefs, report): `work` in site.json
+(default `~/vd-programs/seo-loop/<host>/`), one folder per day.
+
+Stop and report (step 10) instead of going on when: a script exits non-zero twice, the keyword map breaks a rule you
+cannot fix from the facts, the repo's checks fail on main before you change anything, or main cannot be merged cleanly.
+
+## 1. Measure what earlier weeks changed
+`node seo/kit/ledger.mjs measure`. Keep its lines for the report.
+
+## 2. Pull this week's numbers and check the map
+```sh
+node seo/kit/pull.mjs
+node seo/kit/keywords-check.mjs --gsc <work>/<today>/pull.json
+```
+Competing pages it lists are candidates for this week (decide which page owns the keyword; the other links to it).
+
+## 3. Pick at most 3 pages
+`node seo/kit/pick.mjs --max 3`. Read `picks.md` and judge each row: drop a page that must not change (legal, pricing
+set by the owner, a page another session is changing now: `git log -5 -- <its file>` and `orca worktree ps --json`),
+and any keyword that is not the business's (wrong meaning, a competitor's brand). Edit `picks.json` to
+match. Main keywords only: those the site already gets impressions for, plus its business keywords.
+
+## 4. What Google shows
+`node seo/kit/serp.mjs` (it reads the day's picks.json; each language version is looked up in its own market). It refuses when the budget is used up: then go on without
+it and say so. One pull per week; never re-pull to chase a better picture.
+
+## 5. Briefs
+`node seo/kit/brief.mjs`. Read each brief and add, under "What to write", the decisions only you can make: the facts
+the page must state (from the repo), what the top pages and the AI Overview get wrong, the links to add.
+
+## 6. Write and review, one page at a time
+For each brief start a writer subagent on **Sonnet, high effort** (Agent tool, model sonnet), in this worktree, with:
+the brief's path, `seo/kit/REVIEW.md`, the repo's CLAUDE.md rules for the page's folder, and "change only this page
+and the links the brief names; keep the page's address; do not touch seo/; do not commit".
+Then start a reviewer subagent on **Opus, high effort** with the brief, REVIEW.md and the diff of that page's files
+only (`git diff -- <its files>`); it returns PASS or FAIL with findings. On FAIL, send the findings to the writer once;
+a second FAIL drops the page this week (`git checkout -- <its files>`) and goes in the report.
+On PASS: add the page's main keyword to `seo/keywords.tsv` if it is not there, run
+`node seo/kit/keywords-check.mjs`, and commit that page's files and the map with exact paths, before the next page.
+
+## 7. Check and record
+Run the repo's checks for the changed files (its CLAUDE.md names them; for a website at least its build). Then, per
+page, `node seo/kit/ledger.mjs add --keyword "<k>" --page <path> --change "<one line>" --commit <its sha>`, and commit
+`seo/ledger.tsv`.
+
+## 8. Publish
+Merge main into the branch and rerun the checks. Then follow the repo's own rules: where its CLAUDE.md lets an agent
+merge, release (site.json `release`) and push, do that; where it does not (for example "Dan pushes; agents do not", or
+a person decides when to release), stop at the ready branch and say so in the report. The release tells IndexNow
+which pages changed; if the repo's release has no IndexNow step yet, run `node seo/kit/indexnow.mjs` after the new
+site answers. Check each changed page on the live site (title and description in the HTML).
+
+## 9. Leads, key events and indexing
+**Key events in Google Analytics.** Only when site.json has `ga.measurementId` and `ga.events` is not empty (else say
+"no key events set up" in the report and go on). With the browser MCP server (Playwright on Dan's Chrome profile; one tab,
+closed at the end): open Google Analytics, Admin, Data streams, and find the web stream whose measurement ID is exactly
+`ga.measurementId`. Confirm that ID on screen before any change; the property that owns it is the only one you touch,
+never another property of the account. Then Admin, Data display, Events: for each name in `ga.events` that is in the
+Recent events tab and not yet a key event, mark it as a key event (the star or the row menu "Mark as key event"), and read
+it back on the Key events tab. Change nothing else. Stop at any sign-in, code or access screen and say so. One report
+line per name: key event done today, already done, or not received yet.
+
+**Leads.** `node seo/kit/leads.mjs` (last 7 days to yesterday). Keep its output for the report.
+
+**Indexing.** `node seo/kit/index-push.mjs status` (counts only, no Google calls; never `inspect` here: the daily indexing
+run does that) and keep its one line. `index-push.mjs` is the one indexing capture of every site: this loop runs no
+other URL Inspection snapshot or tracker.
+
+A script that exits non-zero goes in the report with its message; it does not stop the loop.
+
+## 10. Report
+Write `<work>/<today>/report.md`, in plain words, in this order: what changed for visitors (page, keyword, the new
+title), what 28-day results came in (step 1), what was dropped or blocked and why, what was spent on Apify
+(`node seo/kit/serp.mjs --spent`), then "Leads from the site": the output of `leads.mjs` as it is, plus one line naming
+the pages that brought a key event this week (the "By first page" table), or "none yet", plus the key-event lines of
+step 9; then the indexing line from `index-push.mjs status`. End your run with the same text. When site.json `reportTo` names an Orca terminal
+that is live, send it there too: `orca orchestration send --to <reportTo> --subject "<host>: weekly search loop" --body "<three lines>"`.
+
+## 11. Clean up
+Never remove this run's own worktree, branch or terminal, and never close its tab: Orca marks a run "dispatch_failed"
+when its worktree or terminal disappears before the run ends, even when the work is fine. This run's own worktree is
+removed by the next run.
+Instead remove the worktrees of this loop's EARLIER runs (`orca worktree ps --json`: same repo, display name
+`auto-*-weekly-search-loop-run-*`, not this run's path): only one with no uncommitted changes (`git -C <path> status
+--porcelain` empty) whose branch is in main (`git merge-base --is-ancestor <branch> <main>`), with
+`git worktree remove <path>` and `git branch -d <branch>`. One that fails either check stays, and the report names it.
+A branch left ready for a person stays, and the report names it. Then end the turn.

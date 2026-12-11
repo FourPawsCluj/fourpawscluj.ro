@@ -1,0 +1,54 @@
+{
+  "host": "fourpawscluj.ro",
+  "sitemap": "https://fourpawscluj.ro/sitemap.xml",
+  "brand": [
+    "four paws",
+    "fourpaws",
+    "four paws cluj"
+  ],
+  "indexnow": {
+    "key": "1c50b148f2559786af8ed3ecda5ea1c4",
+    "compare": "text",
+    "exclude": []
+  },
+  "gsc": {
+    "property": "sc-domain:fourpawscluj.ro",
+    "keyFile": "~/Documents/dev/products/memebo.at/generators/utils/google-sitemap-indexer/service_account.json"
+  },
+  "bing": {
+    "siteUrl": "https://fourpawscluj.ro/",
+    "apiKeyFile": null
+  },
+  "serp": {
+    "budgetUsd": 2,
+    "country": "ro",
+    "language": "ro",
+    "devices": [
+      "desktop",
+      "mobile"
+    ]
+  },
+  "languages": {
+    "/en/": {
+      "language": "en",
+      "country": "us"
+    }
+  },
+  "social": {
+    "business": "fourpaws",
+    "dailyMax": 3,
+    "language": "ro",
+    "timezone": "Europe/Bucharest",
+    "pages": [],
+    "articles": [
+      "/tarcuri-caini-cluj/"
+    ],
+    "automation": null
+  },
+  "copyRules": [
+    "CLAUDE.md",
+    "DESIGN.md"
+  ],
+  "release": "tools/release.sh",
+  "reportTo": null
+}
