@@ -43,7 +43,7 @@
     "articles": [
       "/"
     ],
-    "automation": null
+    "automation": "cce528c0-cd6d-4892-94c6-31a3163c2f47"
   },
   "copyRules": [
     "CLAUDE.md",
