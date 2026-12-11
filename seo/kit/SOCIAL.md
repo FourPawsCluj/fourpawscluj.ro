@@ -132,13 +132,10 @@ It puts the post on every account except Google Business on the first day on whi
 each holds at most cap minus 2 posts (so a new page always has a place; memebo 8: 6), so 7 articles land on 7 days, one a day. An
 article never waits for a Tuesday or Friday and never replaces a month post. The reviewed texts of all the batch's pages go
 back with `feed.sh <business> page <page address> --texts <file>` before their scheduling, and the 3 review rounds (3b) read the batch together.
-A `kind: client` business (`client.json`) does not take this path:
-- Four Paws gets one factory row per article, which passes the factory review as every Four Paws post
-  (`bash scripts/factory.sh fourpaws add --count 1 --hint "<page address and its facts>"`; `--hint` is free text, `--topic` is a topic id only).
-  After the add printed "queued": `record <page> article --on <today>`. When the add fails: record nothing and report it.
-- expert-intabulare gets drafts (`schedule-page.mjs <business> <slug> --kind article --draft`) until Dan answers. After the drafts are made:
-  `record <page> article --on <today + i>`, i = 0 to 6, the page's place in the batch, so `due` waits about a week as for every
-  business. The report says the drafts wait on SocialKit's Posts page for Dan.
+Every business takes this path, client or own (expert-intabulare too: its posts go out on their own, Dan's ruling of 11.12.2026), except
+Four Paws: it gets one factory row per article, which passes the factory review as every Four Paws post
+(`bash scripts/factory.sh fourpaws add --count 1 --hint "<page address and its facts>"`; `--hint` is free text, `--topic` is a topic id only).
+After the add printed "queued": `record <page> article --on <today>`. When the add fails: record nothing and report it.
 
 **A new page:**
 `cd ~/Documents/dev/content-engine && bash scripts/node.sh kits/feed/schedule-page.mjs <business> <slug> --cap <dailyMax> --from <today>`
