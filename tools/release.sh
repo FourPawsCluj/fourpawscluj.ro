@@ -18,10 +18,18 @@ DRY=0
 
 fail() { echo "✗ $*" >&2; exit 1; }
 
+# tools/build.py needs Python 3.12 or newer (the workflow uses 3.12): pick one before anything else
+PY=""
+for c in python3.14 python3.13 python3.12 python3; do
+  command -v "$c" >/dev/null 2>&1 || continue
+  "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)' && { PY="$c"; break; }
+done
+[ -n "$PY" ] || fail "no python3 of version 3.12 or newer on PATH (tools/build.py needs it): install one (brew install python@3.12) and run again"
+
 [ "$(git branch --show-current)" = main ] || fail "release from the main branch (now on $(git branch --show-current))"
 
 echo "▶ 1/4 build check (the workflow runs the same build)"
-python3 -I tools/build.py >/dev/null || fail "tools/build.py failed: not pushing"
+"$PY" -I tools/build.py >/dev/null || fail "tools/build.py failed: not pushing"
 [ -f _site/index.html ] && [ -f _site/sitemap.xml ] || fail "_site is incomplete: not pushing"
 
 SHA="$(git rev-parse HEAD)"

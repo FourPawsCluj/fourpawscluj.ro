@@ -4,10 +4,13 @@
  * The posting itself is done by the automation's agent (kit/SOCIAL.md) through the SocialKit MCP server.
  *
  *   node seo/kit/social.mjs pending [--json]   new pages to post today, newest sitemap date first (at most social.dailyMax a day,
- *                                              default 3); --json: { business, dailyMax, postedToday, pages: [{ url, lastmod }] }
- *   node seo/kit/social.mjs due                exit 0 when a run has work (a new page waits, or no page was posted in
- *                                              the last 7 days and an unposted page is left), else exit 1: the precheck
+ *                                              default 3), then the articles to write in this run (see below); --json:
+ *                                              { business, dailyMax, postedToday, pages: [{ url, lastmod }],
+ *                                                articlesAhead, articles: [{ url, lastmod, why }] }
+ *   node seo/kit/social.mjs due                exit 0 when a run has work (a new page waits, or fewer than ARTICLES_LOW (2)
+ *                                              article posts are still ahead and an article is left), else exit 1: the precheck
  *   node seo/kit/social.mjs record <url> posted|skipped
+ *   node seo/kit/social.mjs record <url> article --on <YYYY-MM-DD>   the article's post is scheduled for that day
  *   node seo/kit/social.mjs now                when a new page waits, start the automation (social.automation) now;
  *                                              the release runs this after IndexNow; never fatal for a release
  *   options: --site <site.json>, --sitemap <address|file|folder> (instead of site.json's)
@@ -18,22 +21,34 @@
  * nothing new, so turning this on never floods the accounts with old pages; an old page that changes address keeps its
  * old date and stays out. At most social.dailyMax (default 3) new pages a day go out; the rest wait for the next day. The
  * cap is per account and counts every post on it (the Content Engine month post too, SOCIAL.md section 4): this script
- * counts the pages it recorded today, and the agent subtracts what else is already on each account.
+ * counts the new pages it recorded today (an article never takes a new page's place), and the agent subtracts what else is
+ * already on each account.
+ *
+ * An "article" is an older page: in the baseline (so not new), under one of the site.json social.articles path prefixes
+ * (the prefix's own index page is not one), in social.prefix, with no state entry. One article goes out a day on every
+ * account of the business except Google Business, written ARTICLE_BATCH (7) at a time: a run has work when fewer than
+ * ARTICLES_LOW (2) article posts are still ahead (state "<day> article <post day>", post day today or later) and an article
+ * is left; it takes the next up to 7 on 7 days (Content Engine's schedule-page.mjs --kind article --no-gbp places them).
+ * Order: pages the loop changed (seo/ledger.tsv rows of the last 14 days, newest first), the pages named in social.pages,
+ * then the most Search Console impressions (the newest <work>/<day>/pull.json), then the sitemap order.
  *
  * Page posts are on when site.json has social.business (the Content Engine business whose account list the posts go to).
  *
  * Files in <work>: social-seen.json { "recorded": "2026-12-10", "pages": [url, …] } (the baseline) and
- * social-state.json { "<url>": "2026-12-10 posted" | "2026-12-10 skipped" }.
+ * social-state.json { "<url>": "2026-12-10 posted" | "2026-12-10 skipped" | "2026-12-10 article 2026-12-14" }.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { day, loadSite, option } from './lib/site.mjs';
 import { readSitemap } from './lib/sitemap.mjs';
+import { readTsv } from './lib/tsv.mjs';
 import { languageOf } from './lib/words.mjs';
 
-export const QUIET_DAYS = 7;
+/** Articles written in one run, and the number of article posts still ahead under which a run has work. */
+export const ARTICLE_BATCH = 7;
+export const ARTICLES_LOW = 2;
 export const DAILY_MAX = 3;
 /** The daily cap of a site: social.dailyMax (a whole number of 1 or more), else DAILY_MAX. */
 export const dailyMax = (social) => {
@@ -42,7 +57,7 @@ export const dailyMax = (social) => {
   if (!Number.isInteger(n) || n < 1) throw new Error('site.json social.dailyMax must be a whole number, 1 or more');
   return n;
 };
-const RESULTS = ['posted', 'skipped'];
+const RESULTS = ['posted', 'skipped', 'article'];
 
 const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
 const writeJson = (file, value) => {
@@ -67,30 +82,85 @@ export function pendingPages(pages, { seen, state, origin, languages, prefix }) 
     .map(([url, lastmod]) => ({ url, lastmod }));
 }
 
-/** A state value that records a post: "2026-12-10 posted", or a bare date (written before 1.4.0). */
-const isPost = (v) => !v.endsWith(' skipped');
+/** A state value: "2026-12-10 skipped", "2026-12-10 article 2026-12-14" (post day last), or a post: "2026-12-10 posted" or a bare date (before 1.4.0). */
+const isSkipped = (v) => v.endsWith(' skipped');
+const isArticle = (v) => /^\S+ article \S+$/.test(v);
+const isPost = (v) => !isSkipped(v) && !isArticle(v);
 
-/** Pages recorded as posted today. */
+/** New pages recorded as posted today (an article never counts: it takes no new page's place). */
 export const postedToday = (state, today) => Object.values(state).filter((v) => isPost(v) && v.slice(0, 10) === today).length;
 
-/** New pages that may still go out today: the daily cap minus the pages posted today. */
+/** New pages that may still go out today: the daily cap minus the new pages posted today. */
 export const todaysShare = (pending, state, today, max = DAILY_MAX) =>
   pending.slice(0, Math.max(0, max - postedToday(state, today)));
 
+/** Article posts still ahead: recorded with a post day of today or later. */
+export const articlesAhead = (state, today) => Object.values(state).filter((v) => isArticle(v) && v.split(' ')[2] >= today).length;
+
+const trimUrl = (u) => u.split('#')[0].split('?')[0];
+
 /**
- * A run has work when a new page may go out today, or when no page was posted in the last QUIET_DAYS days and an older
- * page is left to post (`unposted`: pages in the prefix not in the state file).
+ * Articles left, in the order of the header: older pages (in the baseline) under a social.articles prefix, in the language
+ * version, with no state entry. `ledger` = rows of seo/ledger.tsv, `impressions` = Map url -> Search Console impressions.
  */
-export function isDue(share, state, today, unposted = 1) {
-  if (share.length) return true;
-  const last = Object.values(state).filter(isPost).map((v) => v.slice(0, 10)).sort().at(-1);
-  return unposted > 0 && (!last || (Date.parse(today) - Date.parse(last)) / 86400000 >= QUIET_DAYS);
+export function pendingArticles(pages, { seen, state, origin, languages, prefix, articles = [], ledger = [], named = [], impressions = new Map(), today }) {
+  const known = new Set(seen.pages);
+  const path = (url) => url.slice(origin.length) || '/';
+  const left = [...pages].filter(([url]) => known.has(url) && !state[url] && inPrefix(url, { origin, languages, prefix })
+    && articles.some((p) => path(url).startsWith(p) && path(url) !== p));
+  const since = day(-14, new Date(`${today}T00:00:00Z`));
+  const changed = new Map(); // url -> newest change date
+  for (const r of ledger) {
+    if (r.date < since) continue;
+    const url = `${origin}${r.page}`;
+    if (!changed.has(url) || changed.get(url) < r.date) changed.set(url, r.date);
+  }
+  const named_ = new Map(named.map((u, i) => [u.startsWith('/') ? `${origin}${u}` : u, i]));
+  const rank = ([url]) => changed.has(url) ? [0, changed.get(url)] : named_.has(url) ? [1, named_.get(url)] : impressions.has(url) ? [2, impressions.get(url)] : [3, 0];
+  return left
+    .map(([url, lastmod]) => {
+      const [group, key] = rank([url]);
+      const why = ['changed by the loop', 'named in social.pages', 'search impressions', 'sitemap order'][group];
+      return { url, lastmod, group, key, why };
+    })
+    .sort((x, y) => x.group - y.group
+      || (x.group === 0 ? y.key.localeCompare(x.key) : x.group === 1 ? x.key - y.key : x.group === 2 ? y.key - x.key : 0)
+      || x.url.localeCompare(y.url))
+    .map(({ url, lastmod, why }) => ({ url, lastmod, why }));
 }
+
+/** Impressions per page address from the newest <work>/<day>/pull.json (an empty map when there is none). */
+export function impressionsOf(work) {
+  if (!existsSync(work)) return new Map();
+  const days = readdirSync(work).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && existsSync(join(work, d, 'pull.json'))).sort();
+  const map = new Map();
+  if (!days.length) return map;
+  for (const r of JSON.parse(readFileSync(join(work, days.at(-1), 'pull.json'), 'utf8')).gsc || []) {
+    const url = trimUrl(r.page);
+    map.set(url, (map.get(url) || 0) + r.impressions);
+  }
+  return map;
+}
+
+/** social.articles: path prefixes like "/ghiduri/". */
+export function articlePrefixes(social) {
+  const list = social?.articles ?? [];
+  if (!Array.isArray(list) || list.some((p) => typeof p !== 'string' || !p.startsWith('/') || !p.endsWith('/'))) {
+    throw new Error('site.json social.articles must be a list of path prefixes like "/ghiduri/"');
+  }
+  return list;
+}
+
+/**
+ * A run has work when a new page may go out today, or when fewer than ARTICLES_LOW article posts are still ahead and an
+ * article is left (`articlesLeft`).
+ */
+export const isDue = (share, ahead, articlesLeft) => share.length > 0 || (ahead < ARTICLES_LOW && articlesLeft > 0);
 
 async function main(argv) {
   const site = loadSite(argv);
   const social = site.social;
-  const flags = ['--site', '--sitemap'];
+  const flags = ['--site', '--sitemap', '--on'];
   const [cmd, ...rest] = argv.filter((a, i) => !flags.includes(a) && !flags.includes(argv[i - 1]) && a !== '--json');
   if (!social?.business) {
     console.log('social: site.json has no social.business: no page posts for this site');
@@ -104,14 +174,16 @@ async function main(argv) {
 
   if (cmd === 'record') {
     const [url, result] = rest;
-    if (!url || !RESULTS.includes(result)) throw new Error('usage: social.mjs record <url> posted|skipped');
+    const on = option(argv, '--on');
+    if (!url || !RESULTS.includes(result)) throw new Error('usage: social.mjs record <url> posted|skipped|article --on <YYYY-MM-DD>');
     if (!url.startsWith(site.origin)) throw new Error(`${url} is not on ${site.host}`);
-    state[url] = `${today} ${result}`;
+    if (result === 'article' && !/^\d{4}-\d{2}-\d{2}$/.test(on || '')) throw new Error('record <url> article needs --on <the day its post is scheduled for>');
+    state[url] = result === 'article' ? `${today} article ${on}` : `${today} ${result}`;
     writeJson(stateFile, state);
     console.log(`social: ${url} ${state[url]}`);
     return 0;
   }
-  if (!['pending', 'due', 'now'].includes(cmd)) throw new Error('usage: social.mjs pending [--json] | due | record <url> posted|skipped | now');
+  if (!['pending', 'due', 'now'].includes(cmd)) throw new Error('usage: social.mjs pending [--json] | due | record <url> posted|skipped|article --on <day> | now');
 
   const pages = await readSitemap(option(argv, '--sitemap') || site.sitemap);
   if (!existsSync(seenFile)) {
@@ -123,17 +195,27 @@ async function main(argv) {
   const max = dailyMax(social);
   const share = todaysShare(pending, state, today, max);
   const later = pending.length - share.length;
+  const ahead = articlesAhead(state, today);
+  const ledgerFile = join(site.dir, 'ledger.tsv');
+  const left = pendingArticles(pages, {
+    seen: readJson(seenFile, { pages: [] }), state, ...where, today, articles: articlePrefixes(social),
+    ledger: readTsv(ledgerFile).rows, named: social.pages || [], impressions: impressionsOf(site.work),
+  });
+  // a run writes up to ARTICLE_BATCH articles, and only when fewer than ARTICLES_LOW article posts are still ahead
+  const articles = ahead < ARTICLES_LOW ? left.slice(0, ARTICLE_BATCH) : [];
 
   if (cmd === 'pending') {
-    if (argv.includes('--json')) console.log(JSON.stringify({ business: social.business, dailyMax: max, postedToday: postedToday(state, today), pages: share }, null, 1));
-    else console.log(share.length ? share.map((p) => `${p.url}\t${p.lastmod || ''}`).join('\n') : 'social: no new page to post today');
+    if (argv.includes('--json')) console.log(JSON.stringify({ business: social.business, dailyMax: max, postedToday: postedToday(state, today), pages: share, articlesAhead: ahead, articles }, null, 1));
+    else {
+      console.log(share.length ? share.map((p) => `${p.url}\t${p.lastmod || ''}`).join('\n') : 'social: no new page to post today');
+      if (articles.length) console.log(`social: articles for this run (one a day, never Google Business):\n${articles.map((p) => `${p.url}\t${p.why}`).join('\n')}`);
+    }
     if (later) console.error(`social: ${later} more new page(s) wait for the next days (at most ${max} a day)`);
     return 0;
   }
   if (cmd === 'due') {
-    const unposted = [...pages.keys()].filter((url) => !state[url] && inPrefix(url, where)).length;
-    const due = isDue(share, state, today, unposted);
-    console.log(`social: ${share.length} new page(s) to post today; ${due ? 'a run has work' : 'nothing new today, and a page was posted in the last 7 days or none is left'}`);
+    const due = isDue(share, ahead, left.length);
+    console.log(`social: ${share.length} new page(s) to post today; ${ahead} article post(s) ahead, ${left.length} article(s) left; ${due ? 'a run has work' : 'nothing to do'}`);
     return due ? 0 : 1;
   }
   // now
