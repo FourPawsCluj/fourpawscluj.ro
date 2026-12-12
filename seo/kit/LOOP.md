@@ -64,7 +64,7 @@ Recent events tab and not yet a key event, mark it as a key event (the star or t
 it back on the Key events tab. Change nothing else. Stop at any sign-in, code or access screen and say so. One report
 line per name: key event done today, already done, or not received yet.
 
-**Leads.** `node seo/kit/leads.mjs` (last 7 days to yesterday). Keep its output for the report.
+**Leads.** `node seo/kit/leads.mjs` (last 7 days to yesterday; Google Analytics, or GoatCounter when site.json has a `goatcounter` block). Keep its output for the report; an error line (no key yet) goes in the report as it is.
 
 **Indexing.** `node seo/kit/index-push.mjs status` (counts only, no Google calls; never `inspect` here: the daily indexing
 run does that) and keep its one line. `index-push.mjs` is the one indexing capture of every site: this loop runs no

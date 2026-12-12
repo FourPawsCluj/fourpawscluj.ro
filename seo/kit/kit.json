@@ -1,9 +1,9 @@
 {
- "version": "1.6.1",
- "commit": "7766049",
+ "version": "1.7.0",
+ "commit": "025abe6",
  "files": {
   "KEYWORDS.md": "41087f8f9e2a6310baf849927c42df353d9b5f0aa36d5b0d0bef52b9c533a6d3",
-  "LOOP.md": "bc1081e262c87a5633800a485d8791ab02c2c1a50bffa4b18e7a972ed05a6864",
+  "LOOP.md": "c79d1c36f75aac660434fcc95c825bd618b3052f3eacbf78b204aa33f7916394",
   "REQUEST.md": "0f10b3926dceffc6c7264d8a7e2faaf51682ea1de3c94bded26bec7f6b5edc7c",
   "REVIEW.md": "d31382ff5ab2ed42a4b4b3b21381267575a59e64e9813748088beb8262148bef",
   "SOCIAL.md": "eae2bc0e50751a7f95ef02662dd0bf10c9cc220da06d6b99e41139dcf674d031",
@@ -11,7 +11,7 @@
   "index-push.mjs": "bfb7ccced2408902909fdb7711606a131c43f40df0101b0c6b39e54fa8dd0056",
   "indexnow.mjs": "b0f9067729176db99fdcae8d67cdd1f2b515b34f65ababe139f83f53637a3430",
   "keywords-check.mjs": "b63cc575065b9dc8d55b19f84203767d53b08a8a5c1c302c086e617b8fede7fb",
-  "leads.mjs": "c66adcb4c6f20bc311e475126a98c289c40feb02690c041c2c52754429ee286e",
+  "leads.mjs": "ed085185ea2d6dbe0a995bf891f7db96c67fc40b12b8f232efa2b9be2ed38406",
   "ledger.mjs": "7ac0244d4ad6b971890ae1e44907a43e739b3939c491597695368a2734a5a721",
   "lib/bing.mjs": "1183ece5108c481894c6bf01053ff451c96de4d6acded142f7fdbedf75abdcc0",
   "lib/google.mjs": "efa9f6a9036894ad65e8bfc487d4c27f484b66eaadbd62540672135657768ee5",

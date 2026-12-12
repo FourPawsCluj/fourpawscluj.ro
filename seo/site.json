@@ -28,6 +28,14 @@
       "mobile"
     ]
   },
+  "goatcounter": {
+    "code": "fourpawscluj",
+    "events": [
+      "whatsapp",
+      "telefon"
+    ],
+    "keyFile": "~/.config/goatcounter/fourpawscluj.key"
+  },
   "languages": {
     "/en/": {
       "language": "en",

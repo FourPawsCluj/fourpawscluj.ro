@@ -10,12 +10,22 @@
  * event still shows). Each is credited to the first page of the visit (landingPage) and to where the visit came from
  * (sessionSource / sessionMedium).
  *
+ * A site without Google Analytics that counts with GoatCounter (no cookies, no banner) names it instead:
+ * site.json "goatcounter": { "code": "fourpawscluj", "events": ["whatsapp", "telefon"], "keyFile": "~/…/goatcounter.key" }
+ * code is the account name (<code>.goatcounter.com); events are the starts of the click-event names that are leads (a click
+ * counted with data-goatcounter-click="whatsapp/contact" is the event "whatsapp/contact", counted under "whatsapp"); keyFile
+ * holds one GoatCounter API token (Settings, API, read statistics), outside every repo; GOATCOUNTER_KEY_FILE overrides it.
+ * GOATCOUNTER_URL replaces https://<code>.goatcounter.com (a trial against a fake server). GoatCounter counts visitors per
+ * event, not clicks. A missing or refused key is an error (exit 1), never a 0. A site names one counter; "goatcounter" wins.
+ *
  * Usage: node seo/kit/leads.mjs [--days 7] [--json] [--site <site.json>]
  * Prints Markdown for the last N days up to yesterday; --json prints the same numbers as JSON for another program
  * (the Content Engine business page): { days, events, totals: { event: n }, byPage: { page: { event: n } },
- * bySource: { "source / medium": { event: n } } }, or { ga: null } when the site has no Analytics set up.
+ * bySource: { "source / medium": { event: n } } }, or { ga: null } when the site has no Analytics set up. A GoatCounter
+ * site prints the same shape (bySource empty, byPage keyed by the rest of the event name) plus "counter": "goatcounter".
  * Exit 1 with the API's message on any API error.
  */
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { home, loadSite, option } from './lib/site.mjs';
 import { SCOPES, token } from './lib/google.mjs';
@@ -99,6 +109,67 @@ export async function leadsData(site, { days = 7, env = process.env, fetchImpl =
   return { days, events, totals: byEvent.get('') || {}, byPage, bySource };
 }
 
+/** One page of GoatCounter's hit list (GET /api/v0/stats/hits, Bearer key, at most 100 paths a page; the next page leaves out the path ids already read). */
+async function goatPage(base, key, start, end, seen, fetchImpl) {
+  const url = new URL(`${base}/api/v0/stats/hits`);
+  url.searchParams.set('start', start);
+  url.searchParams.set('end', end);
+  url.searchParams.set('limit', '100');
+  for (const id of seen) url.searchParams.append('exclude_paths', id);
+  const res = await fetchImpl(url, { headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15_000) });
+  if (!res.ok) throw new Error(`GoatCounter answered ${res.status}${res.status === 401 || res.status === 403 ? ': the key is not accepted' : ''}`);
+  return res.json();
+}
+
+/** The GoatCounter numbers: { days, events, totals, byPage, bySource } like leadsData (the visitors of each event whose name starts with one of goatcounter.events). */
+export async function goatData(site, { days = 7, env = process.env, fetchImpl = globalThis.fetch, now = new Date() } = {}) {
+  const g = site.goatcounter;
+  const events = (g.events || []).filter((e) => typeof e === 'string' && e);
+  if (!events.length) throw new Error('site.json goatcounter.events names no events: the site\'s lead clicks are not chosen');
+  const keyFile = home(env.GOATCOUNTER_KEY_FILE || g.keyFile);
+  let key = '';
+  try { key = readFileSync(keyFile || '', 'utf8').trim(); } catch { /* said below */ }
+  if (!key) throw new Error(`no GoatCounter key: save the token in ${keyFile || 'site.json goatcounter.keyFile (or GOATCOUNTER_KEY_FILE)'} (GoatCounter: Settings, API, Create new token, read statistics)`);
+  const base = (env.GOATCOUNTER_URL || `https://${g.code}.goatcounter.com`).replace(/\/+$/, '');
+  const dayStart = (n) => `${new Date(now.getTime() - n * 86400000).toISOString().slice(0, 10)}T00:00:00Z`;
+  const [start, end] = [dayStart(days), dayStart(0)];
+  const totals = Object.fromEntries(events.map((e) => [e, 0]));
+  const byPage = new Map();
+  const seen = [];
+  for (let page = 0; page < 20; page += 1) {
+    const body = await goatPage(base, key, start, end, seen, fetchImpl);
+    const hits = Array.isArray(body.hits) ? body.hits : [];
+    for (const h of hits) {
+      if (h.path_id !== undefined && h.path_id !== null) seen.push(String(h.path_id));
+      const name = typeof h.path === 'string' ? h.path.replace(/^\//, '') : '';
+      const event = events.find((e) => name.startsWith(e));
+      if (h.event !== true || !event) continue;
+      const n = Number(h.count) || 0;
+      totals[event] += n;
+      const label = `/${name.slice(event.length).replace(/^\//, '')}`;
+      const entry = byPage.get(label) || {};
+      entry[event] = (entry[event] || 0) + n;
+      byPage.set(label, entry);
+    }
+    if (body.more !== true || !hits.length) break;
+  }
+  return { days, events, totals, byPage, bySource: new Map() };
+}
+
+/** The GoatCounter numbers as Markdown for the weekly report. */
+export async function goatReport(site, opts = {}) {
+  const { days, events, totals, byPage } = await goatData(site, opts);
+  return [
+    `## Leads from the site, last ${days} days to yesterday (GoatCounter)`,
+    '',
+    `### Totals\n\n${['| event | visitors |', '| --- | --- |', ...events.map((e) => `| ${e} | ${totals[e] || 0} |`)].join('\n')}`,
+    '',
+    table('By the page the click was on', 'page', events, byPage),
+    '',
+    'GoatCounter counts visitors per event, not clicks; no cookies are used, so nobody is left out.',
+  ].join('\n');
+}
+
 /** The data with the Maps as plain objects, ready for JSON.stringify. */
 export const asJson = ({ days, events, totals, byPage, bySource }) =>
   ({ days, events, totals, byPage: Object.fromEntries(byPage), bySource: Object.fromEntries(bySource) });
@@ -124,7 +195,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const argv = process.argv.slice(2);
   const site = loadSite(argv);
   const json = argv.includes('--json');
-  if (!site.ga?.property) {
+  if (site.goatcounter?.code) {
+    const days = Number(option(argv, '--days') || 7);
+    if (!Number.isInteger(days) || days < 1) {
+      console.error('leads: --days must be a whole number of days, 1 or more');
+      process.exit(2);
+    }
+    try {
+      console.log(json ? JSON.stringify({ ...asJson(await goatData(site, { days })), counter: 'goatcounter' }, null, 1) : await goatReport(site, { days }));
+    } catch (e) {
+      console.error(`leads: ${e.message}`);
+      process.exit(1);
+    }
+  } else if (!site.ga?.property) {
     console.log(json ? JSON.stringify({ ga: null }) : 'Analytics: not set up for this site (site.json has no "ga.property").');
   } else {
     const days = Number(option(argv, '--days') || 7);
