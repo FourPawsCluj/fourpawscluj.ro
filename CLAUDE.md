@@ -1,5 +1,9 @@
 # fourpawscluj.ro
 
+**Agents and procedures: read `TEAM.md` and `clients/fourpaws/` in the content-engine project.** Everything used to produce
+content is there, and anything new you download or learn for content is saved there. This project holds only the website: its
+pages, design, map and release.
+
 One-page website for dog walking and pet home visits (cats, birds, rabbits, hamsters, reptiles) in Cluj-Napoca; the "Despre mine" section presents Emilia. Visitors book by WhatsApp; there is no form, no account, no backend. Hosted on GitHub Pages at https://fourpawscluj.ro.
 
 Before any visual or text change, read `DESIGN.md`: it holds the colors, type, page order, map behavior, prices and copy.
