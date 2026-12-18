@@ -146,6 +146,15 @@ taking the slot of a month post when the week is full (the scheduler does that r
 itself); and it keeps a ledger so a run that died never posts twice. Run it again after a failure; it makes only what is
 missing.
 
+**A post that cannot wait.** Most pages can wait for the normal days. A page about something that ends (a funding call that
+closes, an event, an offer with an end day) may not: decide, as a person who knows the reader would, the last day the post
+still helps, with time left for the reader to act (a call that takes weeks to prepare needs the post weeks before it closes),
+and add `--by <that day>` to the scheduler call. A network whose normal time is after that day then goes out at the first free
+place (up to 10 posts a day on the account, Google Business on any day; LinkedIn still on a weekday that is not a holiday), and
+the run prints both times. Several such pages: schedule the one that ends first first. A retry of the page keeps its `--by`.
+When the run prints "STILL AFTER", say so in the report. A post already scheduled too late: the same call with `--move <network> --by <day>`. No end day, or one
+far enough away: no `--by`.
+
 ## 5. Record and report
 When the page step failed or the scheduler exited 2 (or made no post): record nothing, so the page stays pending for the next
 run, and report the page and the message first. When the scheduler made at least one post of a new page: `node <repo>/seo/kit/social.mjs record <page> posted`;

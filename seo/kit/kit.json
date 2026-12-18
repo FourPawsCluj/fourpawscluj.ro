@@ -1,12 +1,12 @@
 {
- "version": "1.7.0",
- "commit": "025abe6",
+ "version": "1.7.1",
+ "commit": "b4bfa79",
  "files": {
   "KEYWORDS.md": "41087f8f9e2a6310baf849927c42df353d9b5f0aa36d5b0d0bef52b9c533a6d3",
   "LOOP.md": "c79d1c36f75aac660434fcc95c825bd618b3052f3eacbf78b204aa33f7916394",
   "REQUEST.md": "0f10b3926dceffc6c7264d8a7e2faaf51682ea1de3c94bded26bec7f6b5edc7c",
   "REVIEW.md": "d31382ff5ab2ed42a4b4b3b21381267575a59e64e9813748088beb8262148bef",
-  "SOCIAL.md": "eae2bc0e50751a7f95ef02662dd0bf10c9cc220da06d6b99e41139dcf674d031",
+  "SOCIAL.md": "2582174edaa291c0697b6333ae9c23aec45d4ad72cbb6859bf23fe13dd31f0f8",
   "brief.mjs": "9e2868a7bf742743263c29f01e6386c3895017f0e8fc01675284a6e34a74212b",
   "index-push.mjs": "bfb7ccced2408902909fdb7711606a131c43f40df0101b0c6b39e54fa8dd0056",
   "indexnow.mjs": "b0f9067729176db99fdcae8d67cdd1f2b515b34f65ababe139f83f53637a3430",
