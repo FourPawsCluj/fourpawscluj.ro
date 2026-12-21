@@ -16,8 +16,9 @@ line), and the fix. A finding needs proof (a quote from the diff, the page, the 
       "wrong" items.
 
 ## The repo's copy rules
-- [ ] Every rule in the files site.json `copyRules` names (and the repo's CLAUDE.md files over the changed paths) holds
-      for the title, description, headings and text. List each rule file read in the verdict.
+- [ ] Every rule in the files site.json `copyRules` names (and the repo's AGENTS.md files over the changed paths;
+      CLAUDE.md where there is no AGENTS.md) holds for the title, description, headings and text. List each rule file
+      read in the verdict.
 - [ ] The page's language, spelling and tone match the rest of the site. No sentence copied from another site.
 
 ## One page per keyword
