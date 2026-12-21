@@ -1,9 +1,9 @@
 # Weekly search loop: what the automation's agent does
 
 You run on Opus, high effort, in a fresh worktree of the site's repo, started by a local Orca automation. You decide;
-nobody is watching. The repo's CLAUDE.md files, copy rules and release procedure rule here: read the root CLAUDE.md
-first. Settings: `seo/site.json`. Work folder (pulls, briefs, report): `work` in site.json
-(default `~/vd-programs/seo-loop/<host>/`), one folder per day.
+nobody is watching. The repo's AGENTS.md files, copy rules and release procedure rule here: read the root AGENTS.md
+first. Where a repo or folder has no AGENTS.md, its CLAUDE.md holds the rules, here and below. Settings:
+`seo/site.json`. Work folder (pulls, briefs, report): `work` in site.json (default `~/vd-programs/seo-loop/<host>/`), one folder per day.
 
 Stop and report (step 10) instead of going on when: a script exits non-zero twice, the keyword map breaks a rule you
 cannot fix from the facts, the repo's checks fail on main before you change anything, or main cannot be merged cleanly.
@@ -34,7 +34,7 @@ the page must state (from the repo), what the top pages and the AI Overview get 
 
 ## 6. Write and review, one page at a time
 For each brief start a writer subagent on **Sonnet, high effort** (Agent tool, model sonnet), in this worktree, with:
-the brief's path, `seo/kit/REVIEW.md`, the repo's CLAUDE.md rules for the page's folder, and "change only this page
+the brief's path, `seo/kit/REVIEW.md`, the repo's AGENTS.md rules for the page's folder, and "change only this page
 and the links the brief names; keep the page's address; do not touch seo/; do not commit".
 Then start a reviewer subagent on **Opus, high effort** with the brief, REVIEW.md and the diff of that page's files
 only (`git diff -- <its files>`); it returns PASS or FAIL with findings. On FAIL, send the findings to the writer once;
@@ -43,12 +43,12 @@ On PASS: add the page's main keyword to `seo/keywords.tsv` if it is not there, r
 `node seo/kit/keywords-check.mjs`, and commit that page's files and the map with exact paths, before the next page.
 
 ## 7. Check and record
-Run the repo's checks for the changed files (its CLAUDE.md names them; for a website at least its build). Then, per
+Run the repo's checks for the changed files (its AGENTS.md names them; for a website at least its build). Then, per
 page, `node seo/kit/ledger.mjs add --keyword "<k>" --page <path> --change "<one line>" --commit <its sha>`, and commit
 `seo/ledger.tsv`.
 
 ## 8. Publish
-Merge main into the branch and rerun the checks. Then follow the repo's own rules: where its CLAUDE.md lets an agent
+Merge main into the branch and rerun the checks. Then follow the repo's own rules: where its AGENTS.md lets an agent
 merge, release (site.json `release`) and push, do that; where it does not (for example "Dan pushes; agents do not", or
 a person decides when to release), stop at the ready branch and say so in the report. The release tells IndexNow
 which pages changed; if the repo's release has no IndexNow step yet, run `node seo/kit/indexnow.mjs` after the new

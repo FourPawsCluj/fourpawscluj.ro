@@ -88,6 +88,8 @@ export async function writeBriefs({ site, dir }) {
     .flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
   rmSync(join(dir, 'briefs'), { recursive: true, force: true }); // briefs of an earlier pick of the same day
   mkdirSync(join(dir, 'briefs'), { recursive: true });
+  // Sites whose rules are not moved to AGENTS.md yet still keep them in CLAUDE.md.
+  const rulesFile = existsSync(join(site.dir, '..', 'AGENTS.md')) ? 'AGENTS.md' : 'CLAUDE.md';
   const written = [];
   for (const [n, p] of picks.entries()) {
     const url = `${site.origin}${p.page}`;
@@ -145,7 +147,7 @@ export async function writeBriefs({ site, dir }) {
       '3. Title: starts with the keyword wording, then the one fact a searcher wants (a number, a year, what it does). Description: the keyword wording and three nouns of what the page answers. The H1 differs from the title and reads human.',
       '4. The first sentence answers the keyword completely, so an AI Overview can lift it. Correct, with the true fact, anything the AI Overview or the top pages get wrong about us or the topic; do not name competitors.',
       '5. Answer the questions above (People also ask, related searches) that this page should answer; each FAQ answer stands alone.',
-      '6. Every claim is true of the site today. Keep the repo\'s copy rules: ' + ((site.copyRules || []).join(', ') || 'the repo\'s CLAUDE.md') + '.',
+      '6. Every claim is true of the site today. Keep the repo\'s copy rules: ' + ((site.copyRules || []).join(', ') || `the repo's ${rulesFile}`) + '.',
       '7. Links: link to this page from the pages that compete for its keyword or rank for nearby ones; check every link you add works.',
       '8. The review checklist the change must pass: seo/kit/REVIEW.md.',
     ];
