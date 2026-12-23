@@ -57,7 +57,7 @@ site answers. Check each changed page on the live site (title and description in
 ## 9. Leads, key events and indexing
 **Key events in Google Analytics.** Only when site.json has `ga.measurementId` and `ga.events` is not empty (else say
 "no key events set up" in the report and go on). With the browser MCP server (Playwright on Dan's Chrome profile; one tab,
-closed at the end): open Google Analytics, Admin, Data streams, and find the web stream whose measurement ID is exactly
+closed at the end, also when a screen or an error stops the work; only a sign-in, code or access screen leaves it open for Dan): open Google Analytics, Admin, Data streams, and find the web stream whose measurement ID is exactly
 `ga.measurementId`. Confirm that ID on screen before any change; the property that owns it is the only one you touch,
 never another property of the account. Then Admin, Data display, Events: for each name in `ga.events` that is in the
 Recent events tab and not yet a key event, mark it as a key event (the star or the row menu "Mark as key event"), and read

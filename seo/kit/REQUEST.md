@@ -25,8 +25,14 @@ Search Console. For each address in `request.json`:
    When the second press fails too, `record <url> failed` and go on to the next address;
 4. when the page is already on Google, press nothing and `record <url> indexed`.
 
-Record the exact address as `request.json` has it. On "Quota exceeded": `record <url> quota` and stop. At any sign-in,
-code, captcha or access screen, stop: never try to pass one.
+Record the exact address as `request.json` has it. On "Quota exceeded": `record <url> quota` and stop. This is a normal
+end of the day, not a problem: the pages not asked for stay on the list and the next day's run takes them, so nothing
+waits for Dan. At any sign-in, code, captcha or access screen, stop: never try to pass one.
+
+## Closing the browser tab
+Every end of the run, whether all pages were asked, quota came, or a screen stopped it, closes the browser tab before the
+report: `browser_tabs` with action `close` on the tab the session used (leave the quota or error message as it is; closing
+the tab removes it). Only a sign-in, code, captcha or access screen leaves the tab open, because Dan has to act in it.
 
 ## 4. Report
 How many were requested, which addresses, the line from `node seo/kit/index-push.mjs status`, and anything that stopped

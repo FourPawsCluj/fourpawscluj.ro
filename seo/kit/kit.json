@@ -1,10 +1,10 @@
 {
- "version": "1.7.2",
- "commit": "f11fb68",
+ "version": "1.7.3",
+ "commit": "8d0f4ee",
  "files": {
   "KEYWORDS.md": "41087f8f9e2a6310baf849927c42df353d9b5f0aa36d5b0d0bef52b9c533a6d3",
-  "LOOP.md": "24e9e4f0a9f0085564fc823710bca83532e755903681f31a84a24ce8c06c128a",
-  "REQUEST.md": "0f10b3926dceffc6c7264d8a7e2faaf51682ea1de3c94bded26bec7f6b5edc7c",
+  "LOOP.md": "089e6cdd2ad937a15c46da5f5111b06181e8e8d569846483d1a666b2846b72e0",
+  "REQUEST.md": "9ba96b7fbd996bef1a2bea35c44d43c4c6b325f7b4e2bfed65b3a3d3f208d36d",
   "REVIEW.md": "c5869a988a30e27f05bf0223d871c0371242e1ee6a44925d78f08311870d5321",
   "SOCIAL.md": "2582174edaa291c0697b6333ae9c23aec45d4ad72cbb6859bf23fe13dd31f0f8",
   "brief.mjs": "69f16964809eeb9e0c918d80f41b7eb9aab127b9b3737202bc5138b1f1a7a47e",
