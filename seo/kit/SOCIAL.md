@@ -28,7 +28,8 @@ report (someone must reconnect it in SocialKit). What each account gets, by `pro
 
 | provider | the post |
 |---|---|
-| `facebook_page`, `linkedin_page`, `linkedin`, `threads`, `twitter`, `mastodon`, `bluesky` | text with the page link |
+| `facebook_page`, `threads`, `twitter`, `mastodon`, `bluesky` | text with the page link |
+| `linkedin_page`, `linkedin` | text without a link; the scheduler puts the page link in the first comment |
 | `instagram`, `instagram_standalone`, `pinterest`, `gbp` | the page picture (`picture.png`; `pin.png` for Pinterest, `gbp.png` for Google Business) with the text |
 | `youtube`, `tiktok` | the short video (`video.mp4`) with the text |
 
@@ -98,10 +99,11 @@ for that network) and fit it to the limits below; when `texts.json` has no entry
 from the page. Two accounts of the same network may carry the same text. The reviewed texts (section 3b) go back into
 the page folder with `bash kits/feed/feed.sh <business> page <page address> --texts <file>`, where `<file>` is the full
 `texts.json` the text writer produced (every field, with the picture words and titles), never a plain list of texts and
-never an edit of `texts.json` by hand. The text fits the network:
+never an edit of `texts.json` by hand. The text fits the network. LinkedIn follows the LinkedIn rule of
+`~/Documents/dev/content-engine/kits/feed/page-texts.md` (its first line, parts, length and link), not the first three points here:
 - link: the page address plus `?utm_source=<network>&utm_medium=social&utm_campaign=page-posts`;
 - X: at most 280 characters (a link counts 23); Bluesky: at most 300 characters counting the whole link; Threads and
-  Mastodon: at most 500; LinkedIn and Facebook: up to about 1,300, with short paragraphs or a numbered list;
+  Mastodon: at most 500; Facebook: up to about 1,300, with short paragraphs or a numbered list;
 - open with what the reader can do or learn, then 2 to 4 facts from the page, then the link; at most 3 hashtags, none
   on X and Bluesky;
 - the repo's copy rules (`copyRules` in site.json); always: no em dash or spaced en dash as punctuation.
@@ -116,7 +118,7 @@ like someone who does the reader's job, talking to a peer: one concrete scene or
 
 ## 3b. Three review rounds before anything is scheduled
 Start three reviewer subagents one after another, each fresh (Agent tool, model opus, high effort), never one that saw
-an earlier round. Give each the drafts, the two rules files above, the copy rules and the page addresses; each checks
+an earlier round. Give each the drafts, the two rules files above, the LinkedIn rule, the copy rules and the page addresses; each checks
 every post for AI tells, facts the page does not state, lengths and links, and returns findings per post. Apply each
 round's findings (or note why not) before the next round starts. Schedule only after round 3; a post still failing
 after round 3 is dropped and named in the report; when every post of a page is dropped,
