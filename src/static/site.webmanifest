@@ -1,6 +1,7 @@
 {
   "name": "Four Paws Cluj",
   "short_name": "Four Paws",
+  "description": "Plimbări câini și pet sitter în Cluj-Napoca, cu preluare de acasă inclusă.",
   "lang": "ro",
   "start_url": "/",
   "display": "browser",
