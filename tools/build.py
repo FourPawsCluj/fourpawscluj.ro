@@ -36,6 +36,9 @@ def social_links():
                    f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg></a>' for n, u in SOCIAL)
 
 
+# where a person writes a recommendation on the Four Paws Facebook page (the page has no short name yet)
+FB_REVIEW = 'https://www.facebook.com/profile.php?id=61595916155746&sk=reviews'
+
 GOATCOUNTER = 'fourpawscluj'  # account name at goatcounter.com (Dan makes it); empty = no counting at all
 
 
@@ -240,13 +243,14 @@ def build():
     shutil.copytree(os.path.join(ROOT, 'src', 'static'), OUT)
     for lang, path in (('ro', ''), ('en', 'en/')):
         url = f'{SITE}/{path}'
-        hello = 'Bună! Aș vrea o plimbare pentru câinele meu.' if lang == 'ro' else "Hi! I'd like a walk for my dog."
+        hello = 'Bună ziua! Aș vrea o întâlnire pentru a discuta despre animalul meu.' if lang == 'ro' else "Hello! I'd like to meet to talk about my pet."
         pens_svg, pen_chips = pen_marks(m, pens, lang)
         vals = {
             'URL': url, 'SITE': SITE, 'ROOT': '/', 'HOME': '/' + path,
             'OTHER': '/en/' if lang == 'ro' else '/', 'WA': html.escape(wa(hello)),
             'WAVISIT': html.escape(wa('Bună! Aș vrea o vizită la domiciliu pentru animalul meu.' if lang == 'ro'
                                       else "Hi! I'd like a home visit for my pet.")),
+            'FBREVIEW': html.escape(FB_REVIEW), 'FBICON': ICONS['Facebook'],
             'VIEWBOX': ' '.join(map(str, VIEWBOX)), 'ROUTEDEFS': defs, 'ROUTES': routes,
             'SPOTS': marks, 'PENS': pens_svg, 'PENCHIPS': pen_chips, 'PENSJSON': json.dumps(pens, ensure_ascii=False), 'CHIPS': chips, 'PAW': PAW, 'SOCIALLINKS': social_links(),
             'SPOTSJSON': json.dumps(spots, ensure_ascii=False),
