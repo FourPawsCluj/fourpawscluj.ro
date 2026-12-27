@@ -2,6 +2,9 @@
  "central": {
   "name": "Parcul Central",
   "price": 40,
+  "phone": "l",
+  "tablet": "r",
+  "wide": "r",
   "ro": {
    "dur": "30 min",
    "tags": [
@@ -24,6 +27,9 @@
  "babes": {
   "name": "Parcul Babeș",
   "price": 60,
+  "phone": "l",
+  "tablet": "t",
+  "wide": "b",
   "ro": {
    "dur": "60 min",
    "tags": [
@@ -46,6 +52,9 @@
  "feroviarilor": {
   "name": "Parcul Feroviarilor",
   "price": 40,
+  "phone": "l",
+  "tablet": "l",
+  "wide": "l",
   "ro": {
    "dur": "30 min",
    "tags": [
@@ -66,6 +75,9 @@
  "armatura": {
   "name": "Parcul Armătura",
   "price": 40,
+  "phone": "e",
+  "tablet": "r",
+  "wide": "r",
   "ro": {
    "dur": "30 min",
    "tags": [
@@ -86,6 +98,9 @@
  "iulius": {
   "name": "Iulius Parc",
   "price": 40,
+  "phone": "u",
+  "tablet": "l",
+  "wide": "l",
   "ro": {
    "dur": "30 min",
    "tags": [
@@ -108,6 +123,9 @@
  "vlaicu": {
   "name": "Parcul Aurel Vlaicu",
   "price": 60,
+  "phone": "e",
+  "tablet": "e",
+  "wide": "r",
   "ro": {
    "dur": "60 min",
    "tags": [
@@ -125,12 +143,14 @@
     "long walk"
    ],
    "desc": "Among the Gheorgheni lakes, with long paths along the water. Good for a long walk."
-  },
-  "label": "below"
+  }
  },
  "detunata": {
   "name": "Parcul Detunata",
   "price": 40,
+  "phone": "l",
+  "tablet": "b",
+  "wide": "b",
   "ro": {
    "dur": "30 min",
    "tags": [
@@ -153,6 +173,9 @@
  "colina": {
   "name": "Parcul Colina",
   "price": 40,
+  "phone": "r",
+  "tablet": "r",
+  "wide": "r",
   "ro": {
    "dur": "30 min",
    "tags": [
@@ -173,6 +196,9 @@
  "somes": {
   "name": "Malul Someșului",
   "price": 60,
+  "phone": "u",
+  "tablet": "u",
+  "wide": "u",
   "ro": {
    "dur": "60 min",
    "tags": [

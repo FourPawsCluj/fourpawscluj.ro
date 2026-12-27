@@ -1,118 +1,74 @@
 # DESIGN.md: fourpawscluj.ro
 
-Visual and content spec for the site. The approved look is `design/prototype.html` (map style C, watercolor). Open it in a browser next to this file: where the two disagree, this file wins and the prototype gets fixed.
-
-Approved by Dan on 2026-11-04: map style C, dog's-eye hero, walk report, paw trail, the prices below.
+Visual and content spec for the site: `src/page.html` (home, RO and EN), `src/guide.html` (dog pens and parks, RO and EN) and `src/static/404.html`. Dan chose this look on 2026-12-27 from pictures; its mock is `own/fourpaws/look-b` in `~/Documents/dev/apps`.
 
 ## Idea in one line
 
-A one-page dog-walking site for Cluj-Napoca built around a top-down watercolor map of the city with walk routes through public parks and along the Someș. Calm, warm and fast. Motion lives on the map; outside it only the paw trail changes color and in-page links scroll smoothly.
-
-Style source: [Pawluxe](https://pawluxe-pets.framer.website/services/pet-grooming) colors and type, with its effects removed. Map idea: our own. [My Dog Company](https://www.mydogcompany.com/) was liked for its look and rejected for being slow; nothing heavy from it.
+"Cluj, văzut de la 30 cm": the city is painted on the ground and the animals stand on it, cut out, at their own height. Not a cream page with paw prints, rounded cards and a dog in a frame.
 
 ## Colors
 
+The color says where the animal is.
+
 | Token | Hex | Use |
 |---|---|---|
-| `--olive` | `#1B2F04` | headings, main buttons, map dots, dark price card |
-| `--lime` | `#C1F585` | highlights, button text on olive, dot rings |
-| `--orange` | `#FF8200` | WhatsApp booking buttons, walk routes, walking paw |
-| `--cream` | `#FFF7F0` | page background |
-| `--ink` | `#1F2937` | body text |
-| `--muted` | `#5B6152` | secondary text |
-| WhatsApp green | `#25D366` | floating WhatsApp button only |
+| `--out` | `#CBF595` | outside: walks, parks, walk prices |
+| `--grass` | `#D3F5A4` | ground behind the painted map while it loads |
+| `--home` | `#FFAE4A` | at home: visits, visit prices |
+| `--sky` | `#93D6F3` | the end of a page: feedback, last call |
+| `--olive` | `#1B2F04` | text, and the dark ground (pens, report, footer) |
+| `--lime` | `#C1F585` | headings, links and icons on olive; dog pen paws |
+| `--orange` | `#FF8200` | the WhatsApp button and what is chosen on the map; always with olive text |
 
-Map, style C:
-
-| Layer | Hex |
-|---|---|
-| land | `#FBF3E6` |
-| parks | `#B9E58C` |
-| forests | `#8CCB6A` |
-| river, lakes | `#8FCBE6` |
-| roads | `#FFFAF2` at 55% opacity |
-
-Light theme only.
+Reading sections (about, before you book, questions, pens list) are white. Light theme only. Text is olive on every light ground, white or lime on olive; no gray.
 
 ## Typography
 
-Google Fonts with `display=swap`: **Bricolage Grotesque** (600, 800) for headings, the logo and big numbers; **DM Sans** (400, 500, 700) for everything else. Later: self-host as woff2, both families, Latin + Latin Extended subsets (Romanian ă â î ș ț).
+Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters, 56 KB for all four, preloaded): `display` is Bricolage Grotesque condensed (width 75, weight 800) for H1, H2 and price figures; `title` is Bricolage Grotesque 800 for H3, the logo and small prices; `text` and `bold` are DM Sans 400 and 700. While they load, the phone's own font is stretched to the same width (`Fallback`, `Fallback Condensed`), so nothing moves. A character outside the subset needs new files from Google Fonts (`&text=`).
 
-| Role | Font | Size and style |
-|---|---|---|
-| Hero headline | Bricolage 800 | `clamp(46px, 7.4vw, 104px)`, -0.03em |
-| Section heading | Bricolage 800 | `clamp(34px, 5vw, 60px)`, -0.02em |
-| Card title | Bricolage 800 | 22px; park card name 30px |
-| Price sub-heading | Bricolage 600 | 26px |
-| Price figure | Bricolage 800 | 44px with "lei" at 18px; park card 38px |
-| Body | DM Sans 400 | 16px, line-height 1.55 |
-| Lead text | DM Sans 400, muted | hero 19px; report, visits and about 18px |
-| Buttons, chips, tags | DM Sans 700 | buttons 16px, chips 14px, tags 13px |
+| Role | Size |
+|---|---|
+| H1 | 20vw on a phone (two lines), up to 180px on a computer |
+| H2 | `clamp(50px, 6.2vw, 92px)`, line-height .9 |
+| H3 | 21px (28px for the price lists on a computer) |
+| Price figure | 40px, 56px on a computer |
+| Body | 17px, 18px on a computer; lead 18px / 20px |
 
-Headings are olive (lime on olive blocks) with line-height 1.02. The dog pens page has its own heading sizes: H1 `clamp(38px, 6vw, 76px)`, section headings `clamp(30px, 4.4vw, 52px)`, olive box heading `clamp(26px, 3.6vw, 40px)`.
+## Shapes and parts
 
-## Shapes
+- **Painted fields** (`.paint` with `.out-f`, `.home` or `.sky`): flat color, uneven pigment (`pool.webp`), and a wet, wandering upper edge (`edge-*.webp`) that lies over the section before it, which leaves 84 to 150px of room at its foot. Never a rounded colored card.
+- **Cut-outs** (`<x-pic>`, built into a `<picture>` with AVIF and WebP): animals and Emilia with no frame and no shadow. The five animals of the visits section keep their real sizes beside each other.
+- **Photos** in a frame: radius 14px; Emilia's in "Despre mine" are square with no radius.
+- **Buttons** (`.btn`): 52px high, full round. `.hot` orange is WhatsApp in general and "Vreau plimbarea asta"; `.dark` olive is for one thing (a visit, a park on the pens page); `.ring` outline is for Facebook.
+- **Bar** (`.bar`): on a phone and a tablet fixed at the foot: Emilia's face, WhatsApp with the number, call. On a computer it is a pill at the lower right that comes in after the first screen.
+- **Lines**: dotted orange is a walk on the map. Under a price, the olive line is as long as the time (1.9px a minute; dots for "oră în plus").
+- **Focus**: 3px olive outline, lime on olive.
+- **Touch**: 44px at least.
 
-- Corner radius 22px (`--r`) on large blocks (map, hero image, cards, olive box), 10–18px on small ones (park card, hover card, photos), 28px on the phone frame, full pill on buttons, chips and tags.
-- Borders: 1.5px olive on the language button and the chips, 2px olive on the legend paw, 8px olive around the phone frame. None on cards.
-- Shadows only on things that float (floating WhatsApp button, hover card, park card) and a 1px one under the report's message bubble.
+## Home page, top to bottom
 
-## Components
-
-Class names are those in `src/page.html`; the dog pens page reuses that CSS and adds its own in `src/guide.html`.
-
-- **Buttons** (`.btn`): pill, bold, 14px 22px, optional 20px icon. Olive with lime text; `.orange` (orange with white text) for booking on WhatsApp. No hover style.
-- **Language button** (`.lang`): outline pill, 13px bold olive, shows the other language.
-- **Focus**: every control gets a 3px orange outline, 3px off. A skip link to the map appears on focus (home page).
-- **Nav**: logo (paw in a 34px lime circle + "Four Paws Cluj", Bricolage 800 22px) left; language button and "Programează pe WhatsApp" button right.
-- **Chips** (`.chips button`): park buttons are white pills with olive text, olive with lime text when selected. Pen buttons are lime with a paw, olive with lime text when selected.
-- **Tags**: small pills, 13px bold olive; cream in park cards, pale green (`#eaf9d9`) in the walk report.
-- **Cards** (`.card`): white, radius 22px, padding 22px, no border or shadow, in a grid with 14px gaps. Used for prices, visit checklist, experience, booking rules, pen areas and questions. `.hi` is the highlighted price: olive, lime title and figure.
-- **Checklist** (`.checks`): a ✓ in a 20px lime circle before each line.
-- **Map marks**: park dot (lime ring, olive core, grows on hover, focus and selection) and dog pen paw (small lime circle). See Map.
-- **Hover card** (`.tip`): 210px white, radius 16px: photo, name, length and price.
-- **Park card** (`.panel`): white, radius 18px, close button in a 36px cream circle; side panel on wide screens, bottom sheet at 820px and below. Pen mode hides photos and price.
-- **Walk report** (`.phone`): beige frame `#e9dfd3` with olive border, white message bubble with photo, pills, note, time and blue ticks.
-- **Photos**: cover crop, rounded corners, a blurred preview behind until the photo loads. Pet photos are square with a bold olive caption.
-- **Park list card** (`.pk`, dog pens page): 3:2 photo, name, tags, description, price and length, orange button.
-- **Olive box** (`.cta`, dog pens page): heading in lime, pale text `#e9f3dc`, orange button.
-- **Footer**: 44px round olive social buttons with lime icons, then one muted line with bold olive links.
-- **Floating WhatsApp button**: 60px green circle, bottom right.
-
-## Page, top to bottom
-
-1. **Nav**: paw logo in a lime circle + name; RO/EN switch; "Programează pe WhatsApp" button (hidden on phones because the floating button covers it).
-2. **Hero, dog's-eye view**: headline "Cluj, văzut de la *30 cm.*" with "30 cm." on a lime highlight. A short paragraph under it (what a walk is, its lengths, the starting price, a link to home visits), then the orange WhatsApp button showing the number. Right side: a photo taken at dog height (30 cm off the ground).
-3. **Map, "Traseele noastre"**: see the Map section below.
-4. **Walk report, "Raport după fiecare plimbare"** (no route map or distance: Dan has no GPS tracking): text on the left; on the right, a phone frame showing a sample WhatsApp message with a photo from the walk, dog name, park, time, pills "Pipi ✓ Caca ✓ Apă ✓", a short note, and blue ticks.
-5. **Home visits, "Vizite la domiciliu"** (`#vizite`, added 2026-11-05 at Emilia's request): text on the left, orange "Vreau o vizită" button (WhatsApp: "Bună! Aș vrea o vizită la domiciliu pentru animalul meu."); on the right a white card "Ce fac la o vizită" with a checklist; below both, a row of 5 photos with captions (pisici, păsări, iepuri, hamsteri, reptile; 3 per row on phones). The hero line links to it.
-6. **About, "Despre mine"** (`#despre`): Emilia's short bio (2 paragraphs, from her own text) + 4 experience cards (câini și pisici, păsări 16 ani, iepuri, reptile). Photos: `emilia-1..4.webp`, her real photos (one large, three small, all square) edited with gpt-image-2 on 2026-11-05 at Dan's request: clothes recolored olive with logos removed, backgrounds cream and green; face, pose and animals kept. Metadata stripped. Never an AI-made photo of her from nothing. Desktop: photos left, text and cards (2×2) right; phone: photos first.
-7. **Prices**: two rows of cards, "Plimbări câini" and "Vizite la domiciliu", see Content. The "Plimbare lungă" card is olive with lime text (the one to look at first).
-8. **Before you book, "Înainte să rezervi"** (`#rezervare`, added 2026-11-06, rules taken from other pet sitters' Instagram, only those not already on the site): 3 white cards: bookings confirmed by availability; free meet-and-greet before home visits (routine, temperament, special needs, keys); home visits paid in full at the meet-and-greet, no refund if the owner comes back early. Left out on purpose: last-minute/holiday fees (Dan: none), leash-only rule (Dan: not until there are some clients), boarding (not offered).
-9. **Feedback, "Părerea ta"** (`#parerea-ta`, added 2026-12-27 at Emilia's request): one sentence and an olive "Lasă o recenzie pe Facebook" button to the review tab of the Four Paws Facebook page (`FB_REVIEW` in `tools/build.py`). No reviews, names or stars are shown, and no rating data for Google, until there are real ones.
-10. **Footer**: Instagram and LinkedIn icons, then © year, name, "Cluj-Napoca", phone, a link to the dog pens page, "Date hartă © contribuitorii OpenStreetMap" (required by the map data license) and "Site făcut de Northdan Soft".
-11. **Floating WhatsApp button**: bottom right, always visible.
-12. **Paw trail**: small paws down the right edge of the page, every 70px, alternating left/right, turned 180° ±12° so the toes point down (the animal walks down the page as you scroll). Gray `#CFCFCF` by default; a paw turns black `#111` once it is above 60% of the screen height, and goes back to gray when you scroll up. 0.35s color change. Decoration only (`aria-hidden`).
+1. **First screen** (`.stage`): the map, H1, the dog with its leash, the cat, and two doors: walks (olive) and visits (orange), each with "de la 40 lei pentru 30 de minute". The dog stands on the walks door, the cat on the visits door. The introduction follows under it on a phone and stands under the H1 on a computer.
+2. **"Traseele noastre"** (`#map`), see Map. Under it on olive: what the pens are, the link to the pens page on its own line (regular weight), and all pens by name, each linking to its place on that page.
+3. **Report** (olive): a sample WhatsApp message, labelled as an example. No route map or distance: there is no GPS tracking.
+4. **Home visits** (`#vizite`): the five animals, text, "Vreau o vizită" with the starting price beside it, the checklist.
+5. **About** (`#despre`): Emilia's photos, bio and experience.
+6. **Prices** (`#preturi`): walks on green, visits on orange; side by side on a computer.
+7. **Before you book** (`#rezervare`). Left out on purpose: last-minute and holiday fees (none), a leash-only rule (not until there are clients), boarding (not offered).
+8. **Feedback, "Părerea ta"** (`#parerea-ta`): one sentence and a button to the review tab of the Facebook page (`FB_REVIEW` in `tools/build.py`). No reviews, names or stars are shown, and no rating data for Google, until there are real ones.
+9. **End**: "Un mesaj pe WhatsApp și pornim." with Emilia, then the footer: Instagram and LinkedIn, phone, pens page, OpenStreetMap credit (required by the license), Northdan.
 
 ## Dog pens page
 
-`/tarcuri-caini-cluj/` (EN `/en/dog-parks-cluj/`), added 2026-11-12 to be found for "țarc câini Cluj" and "unde plimb câinele Cluj": breadcrumb, H1, one paragraph; the map still (routes drawn, no walking paw, no pulse), pen paws and park dots link down to their place in the list; pens grouped by neighborhood (white cards, Google Maps link, "poziție aproximativă" for the 3 from the Primăria list only); one card per park (photo 1, tags, description, price/length, WhatsApp button with the same message as the map card); 3 questions; olive WhatsApp box. Same nav, footer, colors and type as the home page. Only facts from `src/pens.json` and `src/spots.json`: no rules, opening hours or amenities nobody checked.
+`/tarcuri-caini-cluj/` (EN `/en/dog-parks-cluj/`), made to be found for "țarc câini Cluj" and "unde plimb câinele Cluj": breadcrumb, H1, one paragraph on green; the same map, where a tap jumps to the pen or park in the lists below; pens by neighborhood with Google Maps links ("poziție aproximativă" for the 3 from the Primăria list only); one entry per park with its own WhatsApp message; 3 questions; the end with the dog. Only facts from `src/pens.json` and `src/spots.json`: no rules, opening hours or amenities nobody checked.
 
 ## Map
 
-- **Drawing**: made from OpenStreetMap data (river Someșul Mic, named parks, forests, lakes, main and secondary roads), simplified to about 95 KB, cropped to the city (viewBox `100 30 880 490`). No map library, no map images from other servers, no API key. Built with `tools/map/` (see AGENTS.md). The watercolor layer is shown as a still image drawn from that SVG (`tools/map/bake.mjs`), because its filters were slow to repaint on phones; routes, dots and pens stay inline SVG on top.
-- **Style C watercolor**: the fills (forests, parks, water, river) get an SVG filter: `feTurbulence` (fractal noise, base frequency 0.035, 3 octaves) → `feDisplacementMap` (scale 9) → slight blur blended back in. A paper grain layer (fine noise, multiply, 50%) sits over the whole map. Roads stay sharp. Parks and roads fade under the watercolor.
-- **Routes**: one dotted orange loop per spot (2px dots, 9px gaps, 4px wide). Each loop follows the park shape; small parks get a larger loop so it reads at full map size.
-- **Motion**:
-  - When 35% of the map is on screen, all routes draw themselves in 2.6s (CSS `stroke-dashoffset` through a mask).
-  - After that, an orange circle with a white paw walks each loop (SVG `animateMotion`, 12–26s per loop, each loop a different speed; 56s there and back along the Someș).
-  - The park dots pulse softly all the time (2.4s).
-  - With `prefers-reduced-motion`, routes are drawn at once, no walking paw, no pulse.
-- **Dots**: olive center, lime ring, park name next to it with a land-colored halo. Hit area 34 units so fingers can tap it. Keyboard focusable; Enter or Space opens the card.
-- **Hover** (mouse only, screens wider than 820px): small white card above the dot (below when there is no room) with a photo, name, length and price.
-- **Click or tap**: park card. On a computer it slides in on the right inside the map; on a phone it rises from the bottom of the screen. It shows: name, 2–3 tags, 3 photos (one large, two small), one-line description, price + length, and an orange "Vreau plimbarea asta" button that opens WhatsApp with the message already filled in ("Bună! Aș vrea o plimbare în {park} ({length}).", English version when the page is in English). Closes with ×, Esc, or by opening another park. The page never moves by itself: no double-tap zoom on the map and the place buttons (iOS moves the page with it; pinch still zooms), and a finger sliding on the card does not scroll the page behind it.
-- **Dog pens** (added 2026-11-05): 16 small lime circles with an olive paw (r 11), 13 from OpenStreetMap `leisure=dog_park` (named after the Primăria list where they match) + 3 from the Primăria list only (Cetățuia, Kovari Laszlo, Parcul Rozelor; position from the street or park, approximate), under the park dots and without names or routes. Tap or Enter opens the same card in "pen mode": name "Țarc câini · {street}", tags (neighborhood, țarc împrejmuit, fără lesă), one line, WhatsApp button; no photos, no price. A legend line under the park buttons explains them, with the link to the dog pens page on its own line below, regular weight; under it, one lime pill button per pen (paw + street, A–Z) opens the same card. Data: `src/pens.json` (lat/lon from OSM, street names from Nominatim); `dx`/`dy` there moves a paw that a park name covers.
-- **Park buttons**: a row of pill buttons under the map, one per park, doing the same as the dots. Needed on phones, where the whole map is shown small.
+- **One picture, two ways**: `map-*.{avif,webp}` is painted once from OpenStreetMap data (`src/map-base.svg`, `tools/map/bake.mjs`). From 640px up it lies north up. On a phone it is turned a quarter with CSS (west at the top, north at the right), so the Someș runs down the screen and the whole city fits one screen.
+- **Marks** are HTML buttons over the picture. Each carries its place in map units (`--x`, `--y`; pens `--tx`, `--ty` for a tablet and `--wx`, `--wy` for a computer) and CSS turns it into pixels for each view (`--u` is the size of one unit). A park shows its name, length and price at all times; where the name stands is `"phone"`, `"tablet"` and `"wide"` in `src/spots.json`: r, l, u (right and higher), b (below), t (above), e (below, to the left).
+- **Dog pens**: 16 lime paws. `pen_places` in `tools/build.py` moves a paw as little as needed so that it is off the names and a finger hits it alone; the build stops if there is no room. The exact place is the Google Maps link.
+- **Tap or click**: a small white card in the map beside the mark: photos (slide sideways), name, tags, price, "Vreau plimbarea asta"; the description too from 640px up. A pen's card has text only. Closes with ×, Esc, another mark, a second tap on the same mark, or when the map leaves the screen.
+- **The page never moves by itself**: no double-tap zoom on the map and the card (iOS moves the page with it; pinch still zooms), and a finger sliding on the card does not scroll the page behind it.
+- **Motion**: the walks draw themselves when the map comes on screen, then an orange paw walks each one (it stands still off screen). The only other motion is the dog's short step forward on load. With `prefers-reduced-motion` nothing moves.
 - **Spots**, public places only, never a home address:
 
 | Spot | Length | Price | Tags |
@@ -127,7 +83,7 @@ Class names are those in `src/page.html`; the dog pens page reuses that CSS and 
 | Parcul Colina | 30 min | 40 lei | Mănăștur, umbră |
 | Malul Someșului | 60 min | 60 lei | pe malul râului, dus-întors, câini energici |
 
-  City only: Dan does not walk in Hoia or Făget forests (2026-11-04). "Malul Someșului" is an open path (there and back), so its walking paw goes out and back instead of looping. Park texts live in `src/spots.json`; `"label": "left"` or `"below"` moves the name where the default (right of the dot) would overlap or run off the map.
+  City only: Dan does not walk in Hoia or Făget forests (2026-11-04). "Malul Someșului" is an open path, so its paw goes out and back. Park texts live in `src/spots.json`.
 
 ## Content
 
@@ -157,15 +113,14 @@ Class names are those in `src/page.html`; the dog pens page reuses that CSS and 
 
 ## Photos
 
-- Now: 28 AI dog photos (OpenAI gpt-image-2, Dan's call on 2026-11-04) of one golden-red English Cocker Spaniel with an olive-green harness and leash: `hero` (dog's-eye view) and `{park}-1…3` for each map spot. Files: `src/static/img/*.webp`; prompts and the generator: `tools/images/generate.py`.
-- Home-visit photos `pet-{cat,bird,rabbit,hamster,reptile}.webp` (480 px, AI, 2026-11-05): indoors, hands only, no street view through windows. Replace with Emilia's real photos of her own animals under the same names.
-- Same dog, same harness in every dog photo; people only as hands or legs, never faces; late spring, natural light.
-- Replace them with real photos from Dan's walks as they come in, same file names: an AI photo read as a real client costs visitor trust if found out.
-- Size: square, WebP, hero 900 px, park photos 720 px, each under 120 KB. On the home page, park photos load only when a park card or hover card opens (the walk report reuses `central-1`); the dog pens page shows each park's first photo. Photos below the hero load lazily, and each has a blurred preview (`tools/images/previews.py`).
+- **Cut-outs**: masters in `src/cutouts/` (not published), published sizes in `src/static/img/cut/` by `tools/images/cutouts.sh`. The six animals are AI (gpt-image-2, `tools/images/generate_cutouts.py`, made from the site's own AI photos of the same animals). `emilia` is her real photo `emilia-1` with the background taken away; face, pose and dog are untouched. A new one from a real photo: `swift tools/images/cut.swift in.jpg out.png` (macOS), `node tools/images/clean.mjs <dir>`, then `cutouts.sh`.
+- **Emilia**: `emilia-1..4.webp`, her real photos, edited on 2026-11-05 at Dan's request (clothes olive, logos removed, backgrounds cream and green; face, pose and animals kept). Metadata stripped. Never an AI-made photo of her from nothing.
+- **Parks**: `{park}-1…3.webp`, AI photos of one golden-red English Cocker Spaniel with an olive-green harness and leash (`tools/images/generate.py`), 720px square. Replace them with real photos from the walks under the same names: an AI photo read as a real client costs trust if found out.
+- `hero.webp` and `pet-*.webp` are no longer on a page; they stay published because the Four Paws posts in content-engine and image search use them.
+- Framed photos load lazily, each with a tiny blurred preview (`tools/images/previews.py`).
 
 ## Speed and access
 
-- Whole page under 300 KB before photos; no JavaScript framework; one small inline script, plus the GoatCounter visit counter (no cookies).
-- No horizontal scroll at 400px width; 20px side padding.
-- Text contrast at least 4.5:1 (olive on cream and lime on olive both pass).
-- Every control reachable by keyboard; the map has an `aria-label`, and each dot has a role and a name.
+- The first screen on a phone loads about 310 KB before compression (dog 59 KB, map 44 KB, fonts 56 KB) and paints its largest part in under 2 s on slow 4G; layout shift is 0. Every published picture is under 120 KB.
+- No framework; one small inline script, plus the GoatCounter visit counter (no cookies).
+- No horizontal scroll from 320px up. Text contrast at least 4.5:1. Every control reachable by keyboard with a name.

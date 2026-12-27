@@ -17,13 +17,13 @@ python3 -I tools/build.py                                # → _site/index.html,
 python3 -m http.server 8765 --bind 127.0.0.1 --directory _site   # preview at http://127.0.0.1:8765/
 ```
 
-- `src/page.html`: the one template for both languages. Text is written `{{Romanian||English}}` (works in text and attributes); `@@NAME@@` marks values `tools/build.py` fills in (map shapes, routes, links, JSON-LD).
-- `src/guide.html`: the dog pens and parks page, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/` (for searches like "țarc câini Cluj"). It takes its CSS and icons from `src/page.html`; the build fills in the map (still, no motion), the pens grouped by neighborhood with Google Maps links, and one card per park from `src/spots.json`. The home page links to it from the map legend and the footer.
+- `src/page.html`: the one template for both languages. Text is written `{{Romanian||English}}` (works in text, attributes and the CSS); `@@NAME@@` marks values `tools/build.py` fills in (map walks and marks, links, JSON-LD).
+- `src/guide.html`: the dog pens and parks page, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/` (for searches like "țarc câini Cluj"). It takes its fonts, CSS, icons and the bar at the foot from `src/page.html`; the build fills in the map (still, no motion), the pens grouped by neighborhood with Google Maps links, and one card per park from `src/spots.json`. The home page links to it from under the map and the footer.
 - `src/pens.json`: the 16 city dog pens shown as small paws on the map (OSM `leisure=dog_park` + the Primăria list). Optional `"notes": {"ro": …, "en": …}` per pen (fence, water, benches, shade, how busy, from Emilia's visits) shows under the pen on the dog pens page.
 - Visit counting: `GOATCOUNTER` in `tools/build.py` holds the goatcounter.com account name (no cookies, so no cookie banner). Empty means no counter. When set, every WhatsApp and phone link counts its clicks as `whatsapp<page path>` / `telefon<page path>`.
-- `src/spots.json`: the map parks (name, price, RO/EN length, tags, description). Its keys must match the routes in `tools/map/map.json`; the build stops if they differ.
+- `src/spots.json`: the map parks (name, price, where the name stands on the phone and the wide map, RO/EN length, tags, description). Its keys must match the routes in `tools/map/map.json`; the build stops if they differ.
 - `src/static/`: copied as is: icons, `og-image.png` (share preview), `site.webmanifest`, `robots.txt`, `404.html`, `CNAME`, `.nojekyll`.
-- Prices are in two places that must agree: the price cards in `src/page.html` and `PRICES` in `tools/build.py` (structured data for Google).
+- Prices are in two places that must agree: the price lists in `src/page.html` and `PRICES` in `tools/build.py` (structured data for Google).
 - `_site/` is never committed; GitHub Actions builds it.
 
 ## Deploy
@@ -42,9 +42,10 @@ Release with `tools/release.sh` (from the `main` branch; `--dry-run` builds and 
 - **Location**: write only "Cluj-Napoca" (and "Florești" as a place where travel is free). No street, address or home location anywhere: text, map, structured data or photo metadata (strip EXIF GPS from photos).
 - **Contact**: phone and WhatsApp `0746 048 445`; links `https://wa.me/40746048445?text=<url-encoded message>` and `tel:+40746048445`. Every booking button opens WhatsApp with a message already filled in.
 - **Map credit**: the footer keeps the © OpenStreetMap contributors link; the map data license requires it.
-- **Motion lives on the map only** (routes drawing, walking paw, dot pulse) plus the paw trail color change. Every animation has a `prefers-reduced-motion` fallback.
-- **Map layers**: the watercolor map is a still image (`src/static/img/map-{800,1400,2280}.webp` + the repeating paper grain `map-grain.webp`), drawn once from `src/map-base.svg` by `node tools/map/bake.mjs` (needs Chrome, Playwright, cwebp); its SVG filters took 270 ms to repaint in Safari each time the map came back on screen, the image takes 25 ms. Routes and dots are an SVG on top. Keep anything that moves in the top SVG. After changing `src/map-base.svg` or `tools/map/map.json`, run `bake.mjs` then `tools/images/previews.py`; the build stops if the images are out of date.
-- **Speed**: each page under 300 KB before photos (now ~75 KB); photos WebP/AVIF under 120 KB, lazy below the hero.
+- **Motion lives on the map only** (walks drawing, walking paw) plus the dog's short step forward on load. With `prefers-reduced-motion` nothing moves.
+- **Map layers**: the painted map is a still image (`src/static/img/paint/map-<width>.{avif,webp}`), drawn once from `src/map-base.svg` by `node tools/map/bake.mjs` (needs Chrome, playwright-core from a project named in `PLAYWRIGHT_DIR`, cwebp, avifenc), together with the paint edges and the pigment of the colored fields. Walks are an SVG on top, parks and pens are HTML buttons. After changing `src/map-base.svg` or `tools/map/map.json`, run `bake.mjs`; the build stops if the images are out of date.
+- **Cut-outs**: animals and Emilia are `<x-pic src="cut/<name>" widths="…" sizes="…">` in the templates; the build makes a `<picture>` of it. Masters in `src/cutouts/`, sizes by `bash tools/images/cutouts.sh` (see DESIGN.md, Photos).
+- **Speed**: each page under 300 KB before photos (now ~80 KB); photos WebP/AVIF under 120 KB, lazy below the hero.
 - Photos: `src/static/img/{hero,<park>-1..3}.webp`, made by `tools/images/generate.py` (gpt-image-2; key `OPENAI_API_KEY`, Dan uses the one in `~/Documents/dev/products/resortbuggy/.env`). Real photos replace them under the same names.
 - Every photo has a tiny blurred preview in `src/previews.json` (made by `python3 -I tools/images/previews.py`, needs `cwebp`); the build puts it behind each `<img src="/img/…">` and the park card sets it in JS, so a photo still loading shows its preview, not an empty box. Rerun the script after adding or replacing a photo; the build stops if a preview is missing.
 
@@ -55,12 +56,11 @@ Release with `tools/release.sh` (from the `main` branch; `--dry-run` builds and 
 ```bash
 tools/map/fetch.sh                                            # OpenStreetMap layers → tools/map/osm/ (gitignored)
 python3 -I tools/map/gen.py tools/map/osm tools/map/map.json      # simplify into SVG paths + walk routes
-node tools/map/bake.mjs && python3 -I tools/images/previews.py     # draw the map images again
+node tools/map/bake.mjs                                            # draw the map images again
 ```
 
 - `fetch.sh`: the Overpass server often answers "at capacity"; the script retries small queries, so give it a few minutes.
 - `gen.py` holds the map area (`LON0…LAT1`) and the walk spots (`spots`). To add a park: add it there with its exact OSM name, regenerate, then add the same key to `src/spots.json`.
-- `make.py` + `template.html` rebuild only `design/prototype.html` (the approved prototype, kept for reference).
 
 ## Images
 
@@ -69,4 +69,4 @@ node tools/map/bake.mjs && python3 -I tools/images/previews.py     # draw the ma
 
 ## Check before pushing
 
-At 1360px and 400px wide, on `/`, `/en/`, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/`: no horizontal scroll, routes draw, map dots and park buttons open the park card (bottom sheet on phone), WhatsApp links carry the right language, no console errors.
+At 1360px, 768px, 390px and 320px wide, on `/`, `/en/`, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/`: no horizontal scroll, walks draw, every park and pen opens its card and the page does not move, WhatsApp links carry the right language, no console errors.

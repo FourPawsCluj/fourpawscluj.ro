@@ -53,8 +53,7 @@
   "area": "Mănăștur",
   "osm": "way/907280934",
   "lat": 46.75893,
-  "lon": 23.55262,
-  "dy": 24
+  "lon": 23.55262
  },
  "pen-921277289": {
   "name": "Piața 1 Mai",
@@ -82,17 +81,14 @@
   "area": "Între Lacuri",
   "osm": "way/1232875238",
   "lat": 46.77478,
-  "lon": 23.63449,
-  "dx": 34,
-  "dy": -4
+  "lon": 23.63449
  },
  "pen-1554764351": {
   "name": "Str. Anina",
   "area": "Mărăști",
   "osm": "way/1554764351",
   "lat": 46.78482,
-  "lon": 23.61547,
-  "dy": -22
+  "lon": 23.61547
  },
  "pen-cetatuia": {
   "name": "Dealul Cetățuia",

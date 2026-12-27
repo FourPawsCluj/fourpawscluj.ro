@@ -1,32 +1,17 @@
-<!-- The watercolor map under the routes. tools/map/bake.mjs draws it once into src/static/img/map-*.webp;
-     the paper grain is a separate tile (map-grain.webp) laid over it. The page shows those images, never this SVG (its filters are slow to repaint on phones). -->
-<svg class="map" viewBox="@@VIEWBOX@@" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <style>
-.land{fill:#FBF3E6}
-.woods{fill:#8CCB6A} .parks{fill:#B9E58C} .water{fill:#8FCBE6}
-.river{fill:none;stroke:#8FCBE6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.roads1,.roads2,.roads3{fill:none;stroke:#FFFAF2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
-.roads1{stroke-width:4} .roads2{stroke-width:2.4} .roads3{stroke-width:1.3}
-.wc{filter:url(#wc)}
-.city-lbl{font:800 15px "DM Sans",sans-serif;letter-spacing:.35em;fill:#1B2F04;opacity:.35}
-</style>
-<defs>
-    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
-      <feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
-      <feComposite in="b" in2="d" operator="arithmetic" k2=".55" k3=".55"/>
-    </filter>
+<!-- The painted map of Cluj: the ground of the first screen and of the walks. tools/map/bake.mjs draws it once into
+     src/static/img/paint/map-*.{avif,webp}; the page shows those images, never this SVG (its filters are slow to repaint on phones).
+     A wash: the shape's edge wanders, pigment gathers at the rim, the middle dries unevenly. -->
+<svg viewBox="@@VIEWBOX@@" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="w1" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="s"/><feGaussianBlur in="s" stdDeviation="5" result="b"/><feComposite in="s" in2="b" operator="arithmetic" k1="-.62" k2="1" result="edge"/><feComposite in="edge" in2="s" operator="in" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.25" result="p"/><feComposite in="s" in2="p" operator="in" result="pool"/><feColorMatrix in="s" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .55 0" result="base"/><feMerge><feMergeNode in="base"/><feMergeNode in="pool"/><feMergeNode in="e"/></feMerge></filter>
+    <filter id="w2" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="s"/><feGaussianBlur in="s" stdDeviation="3" result="b"/><feComposite in="s" in2="b" operator="arithmetic" k1="-.62" k2="1" result="edge"/><feComposite in="edge" in2="s" operator="in" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="16"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.25" result="p"/><feComposite in="s" in2="p" operator="in" result="pool"/><feColorMatrix in="s" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .55 0" result="base"/><feMerge><feMergeNode in="base"/><feMergeNode in="pool"/><feMergeNode in="e"/></feMerge></filter>
+    <filter id="w3" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="s"/><feGaussianBlur in="s" stdDeviation="2.2" result="b"/><feComposite in="s" in2="b" operator="arithmetic" k1="-.62" k2="1" result="edge"/><feComposite in="edge" in2="s" operator="in" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="28"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.25" result="p"/><feComposite in="s" in2="p" operator="in" result="pool"/><feColorMatrix in="s" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .55 0" result="base"/><feMerge><feMergeNode in="base"/><feMergeNode in="pool"/><feMergeNode in="e"/></feMerge></filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .60 0 0 0 0 .86 0 0 0 0 .33 1.7 0 0 0 -.62"/></filter>
   </defs>
-  <rect class="land" x="-200" y="-200" width="1400" height="1400"/>
-  <g class="wc">
-    <path class="woods" id="L-woods" d="@@L_woods@@"/>
-    <path class="parks" id="L-parks" d="@@L_parks@@"/>
-    <path class="water" id="L-water" d="@@L_water@@"/>
-    <path class="river" id="L-river" d="@@L_river@@"/>
-  </g>
-  <path class="roads3" d="@@L_roads3@@"/>
-  <path class="roads2" id="L-roads2" d="@@L_roads2@@"/>
-  <path class="roads1" id="L-roads1" d="@@L_roads1@@"/>
-  <text class="city-lbl" x="560" y="330">CLUJ-NAPOCA</text>
+  <rect x="-900" y="-900" width="3000" height="3000" fill="#D9F7AE"/>
+  <rect x="-400" y="-400" width="1900" height="1900" filter="url(#paper)" opacity=".55"/>
+  <g style="mix-blend-mode:multiply"><path d="@@L_woods@@" fill="#7CC653" filter="url(#w1)"/><path d="@@L_parks@@" fill="#8FD85C" filter="url(#w2)"/></g>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" opacity=".62"><path d="@@L_roads3@@" stroke-width="1.2"/><path d="@@L_roads2@@" stroke-width="2.2"/><path d="@@L_roads1@@" stroke-width="3.6"/></g>
+  <path d="@@L_water@@" fill="#55B6E8" filter="url(#w3)"/>
+  <path d="@@L_river@@" fill="none" stroke="#55B6E8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#w3)"/>
 </svg>

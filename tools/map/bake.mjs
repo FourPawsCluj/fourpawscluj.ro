@@ -1,64 +1,49 @@
-// Draws the watercolor map (src/map-base.svg + tools/map/map.json) once into images:
-// src/static/img/map-<w>.webp for each width in MAP_WIDTHS (tools/build.py), and src/map-base.sha256
-// so the build can tell when the images are out of date; plus map-grain.webp, the paper grain tile. The page shows these images, not the SVG:
-// the watercolor filters took 270 ms to repaint in Safari each time the map came back on screen.
+// Draws the painted grounds once into src/static/img/paint/ and writes src/map-base.sha256, which
+// tools/build.py checks. The page shows these images, not the SVG: watercolor filters are slow to repaint on phones.
+//   map-<w>          the map of Cluj (AVIF + WebP) from src/map-base.svg (widths: MAP_WIDTHS in tools/build.py)
+//   edge-<colour>    the wet upper edge of a field of paint; it ends in the field's flat colour
+//   pool             the uneven pigment laid over a field, one seamless tile
 //
 //     node tools/map/bake.mjs
 //
-// Needs Google Chrome, Playwright (here: the global @playwright/cli), cwebp (Homebrew `webp`)
-// and the internet (DM Sans for the "CLUJ-NAPOCA" label). Afterwards run tools/images/previews.py.
+// Needs Google Chrome, playwright-core (see below), cwebp and avifenc (Homebrew `webp`, `libavif`).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const py = args => execFileSync('python3', ['-I', join(ROOT, 'tools', 'build.py'), ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
-const widths = execFileSync('python3', ['-I', '-B', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import build; print(*build.MAP_WIDTHS)', join(ROOT, 'tools')], { encoding: 'utf8' }).trim().split(' ').map(Number);
-const svg = py(['--map-base']);
-const GRAIN_PX = 260;  // 100 map units at 2.6 px each: the largest map image is 2280 px for 880 units
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), OUT = join(ROOT, 'src', 'static', 'img', 'paint');
+const py = args => execFileSync('python3', ['-I', '-B', ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const [widths, vb] = JSON.parse(py(['-c', 'import sys, json; sys.path.insert(0, sys.argv[1]); import build; print(json.dumps([build.MAP_WIDTHS, build.VIEWBOX]))', join(ROOT, 'tools')]));
+const svg = py([join(ROOT, 'tools', 'build.py'), '--map-base']);
 
-let chromium;
-try { ({ chromium } = await import('playwright')); } catch {
-  const g = execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim();
-  ({ chromium } = createRequire(join(g, '@playwright', 'cli', 'package.json'))('playwright-core'));
-}
+// playwright-core is not installed here: PLAYWRIGHT_DIR names any project on this computer that has it
+const { chromium } = createRequire(join(process.env.PLAYWRIGHT_DIR || join(process.env.HOME, 'Documents/dev/products/resortbuggy'), 'package.json'))('playwright-core');
 
-const html = `<!doctype html><html><head>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=block" rel="stylesheet">
-<style>html,body{margin:0;background:#FBF3E6}svg{display:block;width:100vw;height:100vh}</style></head><body>${svg}</body></html>`;
+const EDGES = { orange: ['#FFAE4A', '#FF9421'], lime: ['#CBF595', '#A9E363'], blue: ['#93D6F3', '#62BCE6'] };  // [field, rim]: the fields are --home, --out, --sky in page.html
+const edge = (flat, rim) => `<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="180" viewBox="0 0 1000 90"><filter id="f" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1120" height="260" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".011 .02" numOctaves="3" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="52" xChannelSelector="R" yChannelSelector="G" result="s"/><feGaussianBlur in="s" stdDeviation="6" result="b"/>
+<feFlood flood-color="${rim}"/><feComposite in2="s" operator="in" result="k"/><feComposite in="k" in2="b" operator="arithmetic" k1="-1.15" k2="1" result="r"/><feComposite in="r" in2="s" operator="in" result="rim"/><feMerge><feMergeNode in="s"/><feMergeNode in="rim"/></feMerge></filter>
+<rect x="-200" y="36" width="1400" height="400" fill="${flat}" filter="url(#f)"/></svg>`;
+const pool = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480"><filter id="p" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".00625" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 0 .42 0 0 0 -.16"/></filter><rect width="480" height="480" filter="url(#p)"/></svg>`;
 
-const tmp = mkdtempSync(join(tmpdir(), 'bake-'));
-const browser = await chromium.launch({ channel: 'chrome' });
+const jobs = [...widths.map(w => [`map-${w}`, w, Math.round(w * vb[3] / vb[2]), svg, 56, 74]),
+  ...Object.entries(EDGES).map(([n, c]) => [`edge-${n}`, 2000, 180, edge(...c), 0, 80]), ['pool', 120, 120, pool, 0, 50]];
+mkdirSync(OUT, { recursive: true });
+const tmp = mkdtempSync(join(tmpdir(), 'bake-')), browser = await chromium.launch({ channel: 'chrome' });
 try {
-  for (const w of widths) {
-    const h = Math.round(w * 490 / 880);
-    const page = await browser.newPage({ viewport: { width: w, height: h } });
-    await page.setContent(html, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
-    const png = join(tmp, `map-${w}.png`);
-    await page.screenshot({ path: png });
-    const out = join(ROOT, 'src', 'static', 'img', `map-${w}.webp`);
-    execFileSync('cwebp', ['-quiet', '-q', '72', '-m', '6', png, '-o', out]);
-    console.log(`map-${w}.webp`);
+  for (const [name, width, height, body, qa, qw] of jobs) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:100vw;height:100vh}</style>${body}`);
+    const png = join(tmp, name + '.png');
+    await page.screenshot({ path: png, omitBackground: true });
+    execFileSync('cwebp', ['-quiet', '-q', String(qw), '-alpha_q', name === 'pool' ? '40' : '90', '-m', '6', png, '-o', join(OUT, name + '.webp')]);
+    if (qa) execFileSync('avifenc', ['-q', String(qa), '-s', '4', '-j', '4', png, join(OUT, name + '.avif')], { stdio: 'ignore' });
     await page.close();
   }
-  // the paper grain: one seamless tile, 100 map units square, laid over the map by CSS (multiply, 50%)
-  const page = await browser.newPage({ viewport: { width: GRAIN_PX, height: GRAIN_PX } });
-  await page.setContent(`<style>html,body{margin:0;background:transparent}</style>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${GRAIN_PX}" height="${GRAIN_PX}" style="display:block">
-<filter id="g" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" stitchTiles="stitch"/>
-<feColorMatrix values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 -1.4 1.05"/></filter>
-<rect width="100" height="100" filter="url(#g)"/></svg>`);
-  const png = join(tmp, 'grain.png');
-  await page.screenshot({ path: png, omitBackground: true });
-  execFileSync('cwebp', ['-quiet', '-q', '70', '-alpha_q', '70', '-m', '6', png, '-o', join(ROOT, 'src', 'static', 'img', 'map-grain.webp')]);
-  console.log('map-grain.webp');
-} finally {
-  await browser.close();
-  rmSync(tmp, { recursive: true, force: true });
-}
+} finally { await browser.close(); rmSync(tmp, { recursive: true }); }
 writeFileSync(join(ROOT, 'src', 'map-base.sha256'), createHash('sha256').update(svg).digest('hex') + '\n');
+console.log(jobs.map(j => j[0]).join(' '));
