@@ -54,7 +54,7 @@ Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters
 5. **About** (`#despre`): Emilia's photos, bio and experience.
 6. **Prices** (`#preturi`): walks on green, visits on orange; side by side on a computer.
 7. **Before you book** (`#rezervare`). Left out on purpose: last-minute and holiday fees (none), a leash-only rule (not until there are clients), boarding (not offered).
-8. **Feedback, "Părerea ta"** (`#parerea-ta`): one sentence and a button to the review tab of the Facebook page (`FB_REVIEW` in `tools/build.py`). No reviews, names or stars are shown, and no rating data for Google, until there are real ones.
+8. **Feedback, "Părerea ta"** (`#parerea-ta`): a client's own message as a picture (`review-otis-titi.webp`, slide 5 of the Four Paws carousel about Otis and Țiți; its words are the alt text, translated on the English page), framed, full width on a phone and at most 440px; then one sentence and a button to the review tab of the Facebook page (`FB_REVIEW` in `tools/build.py`). Only real messages from clients: no invented reviews, no stars, no rating data for Google.
 9. **End**: "Un mesaj pe WhatsApp și pornim." with Emilia, then the footer: Instagram and LinkedIn, phone, pens page, parks page, OpenStreetMap credit (required by the license), Northdan.
 
 ## Dog pens page

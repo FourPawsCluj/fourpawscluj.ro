@@ -161,7 +161,7 @@ h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||1
 .note{font-size:15px;line-height:1.35;margin-top:8px}
 
 .rules{padding:56px var(--px) 110px}.rules .qa h3{margin-top:24px}
-.fb{padding:10px var(--px) 0}.fb h2{margin-bottom:10px}.fb .btn{margin-top:16px}
+.fb{padding:10px var(--px) 0}.fb h2{margin-bottom:10px}.fb .btn{margin-top:16px}.fb img{width:100%;max-width:440px;height:auto;border-radius:14px;margin:6px 0 18px}
 .end{position:relative;padding:46px var(--px) 0;overflow:hidden}
 .end h2{font-size:min(11.2vw,60px)}.end h2 span{display:block}.end .call{display:none}
 .end img{width:min(330px,85vw);height:auto;margin:14px calc(var(--px)*-1) 0 auto}
@@ -219,7 +219,7 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
   .prices{display:grid;grid-template-columns:1fr 1fr;background:var(--out)}.pw{padding:20px 5vw 70px var(--px)}.pv{padding:calc(20px + clamp(50px,6.2vw,92px)*.9 + 10px) var(--px) 70px 5vw}
   .prices h3{font-size:28px;margin-bottom:8px}.prices li{min-height:74px}.prices li p{font-size:16px;margin-top:2px}.prices strong{font-size:56px}.prices small{font-size:18px}.note{font-size:16px;max-width:36em;margin-top:16px}
   .rules{padding:90px var(--px) 150px}.rules .qa{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;margin-top:18px}.rules .qa h3{font-size:24px}
-  .sky{display:grid;grid-template-columns:.8fr 1.2fr;align-items:start}.fb{padding-top:30px}.end{padding:30px 0 60px;min-height:540px}.end h2{font-size:clamp(50px,6.2vw,92px);max-width:5.4em}.end .call{display:inline-flex;margin-top:22px}.end picture{position:absolute;right:0;bottom:0}.end img{width:min(34vw,460px);margin:0}
+  .sky{display:grid;grid-template-columns:.8fr 1.2fr;align-items:start}.fb{padding-top:30px;padding-bottom:60px}.end{align-self:stretch;padding:30px 0 60px;min-height:540px}.end h2{font-size:clamp(50px,6.2vw,92px);max-width:5.4em}.end .call{display:inline-flex;margin-top:22px}.end picture{position:absolute;right:0;bottom:0}.end img{width:min(34vw,460px);margin:0}
   .end h2,.end .call{position:relative;z-index:1}
   footer{padding:30px var(--px) 34px;font-size:15px}
 }
@@ -335,7 +335,9 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 </section>
 
 <div class="paint sky">
-<section class="fb" id="parerea-ta"><h2>{{Părerea ta||Your feedback}}</h2><p class="lead">{{Am avut grijă de animalul tău? Scrie câteva cuvinte pe pagina noastră de Facebook, ca să știe și alții cum a fost.||Did I look after your pet? Write a few words on our Facebook page, so others know how it went.}}</p>
+<section class="fb" id="parerea-ta"><h2>{{Părerea ta||Your feedback}}</h2>
+  <img src="/img/review-otis-titi.webp" width="1080" height="1350" loading="lazy" alt="{{Mesajul stăpânei lui Otis și al lui Țiți: „Îți mulțumesc frumos, Emilia! Mă bucur tare mult ca te-am găsit și că-i pot lăsa pe motani acasă în siguranță”||Message from the owner of Otis and Țiți, written in Romanian: “Thank you so much, Emilia! I’m really glad I found you and that I can leave my cats safely at home”}}">
+  <p class="lead">{{Am avut grijă de animalul tău? Scrie câteva cuvinte pe pagina noastră de Facebook, ca să știe și alții cum a fost.||Did I look after your pet? Write a few words on our Facebook page, so others know how it went.}}</p>
   <a class="btn ring" href="@@FBREVIEW@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">@@FBICON@@</svg>{{Lasă o recenzie pe Facebook||Leave a review on Facebook}}</a></section>
 <section class="end"><h2>{{Un mesaj pe WhatsApp <span>și pornim.</span>||One message on WhatsApp <span>and we're on our way.</span>}}</h2>
   <a class="btn hot call" href="@@WA@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>{{Scrie-ne: 0746 048 445||Message us: 0746 048 445}}</a>
