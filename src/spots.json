@@ -1,221 +1,278 @@
 {
  "central": {
   "name": "Parcul Central",
+  "area": "Centru",
   "price": 40,
-  "phone": "l",
-  "tablet": "r",
-  "wide": "r",
+  "home": ["l", "r", "r"],
   "ro": {
    "dur": "30 min",
-   "tags": [
-    "lac",
-    "alei umbrite",
-    "câini mici și seniori"
-   ],
+   "tags": ["lac", "alei umbrite", "câini mici și seniori"],
    "desc": "Tura clasică: în jurul lacului și pe aleile umbrite de lângă Casino. Liniștit dimineața devreme."
   },
   "en": {
    "dur": "30 min",
-   "tags": [
-    "lake",
-    "shady paths",
-    "small & senior dogs"
-   ],
+   "tags": ["lake", "shady paths", "small & senior dogs"],
    "desc": "The classic loop: around the lake and along the shady paths by the Casino. Quiet early in the morning."
-  }
+  },
+  "all": ["l", "l", "l"]
  },
  "babes": {
   "name": "Parcul Babeș",
+  "area": "Plopilor",
   "price": 60,
-  "phone": "l",
-  "tablet": "t",
-  "wide": "b",
+  "home": ["l", "r", "b"],
   "ro": {
    "dur": "60 min",
-   "tags": [
-    "alei lungi",
-    "lângă Someș",
-    "câini energici"
-   ],
-   "desc": "Alei lungi și umbrite lângă Someș, cu mult loc de mers. Bun pentru câinii care au energie de consumat."
+   "tags": ["alei lungi", "lângă Someș", "intrare cu bilet"],
+   "desc": "Parcul sportiv al Universității Babeș-Bolyai, cu alei lungi și umbrite lângă Someș. La intrare se plătește bilet, 8 lei pe zi."
   },
   "en": {
    "dur": "60 min",
-   "tags": [
-    "long paths",
-    "by the Someș",
-    "energetic dogs"
-   ],
-   "desc": "Long shady paths by the Someș river, with plenty of room. Good for dogs with energy to burn."
-  }
+   "tags": ["long paths", "by the Someș", "entry ticket"],
+   "desc": "Babeș-Bolyai University's sports park, with long shady paths by the Someș river. There is an entry ticket, 8 lei a day."
+  },
+  "all": ["r", "r", "r"]
  },
  "feroviarilor": {
   "name": "Parcul Feroviarilor",
+  "area": "Iris",
   "price": 40,
-  "phone": "l",
-  "tablet": "l",
-  "wide": "l",
+  "home": ["l", "l", "l"],
   "ro": {
    "dur": "30 min",
-   "tags": [
-    "aproape de centru",
-    "liniștit"
-   ],
-   "desc": "Parc mic și liniștit, potrivit pentru o plimbare rapidă la prânz."
+   "tags": ["lângă Someș", "aproape de centru"],
+   "desc": "Cinci hectare lângă Someș, redeschise în 2024 după o refacere completă. Vine multă lume; dimineața devreme e mai liber."
   },
   "en": {
    "dur": "30 min",
-   "tags": [
-    "near the centre",
-    "quiet"
-   ],
-   "desc": "Small, quiet park, good for a quick lunchtime walk."
-  }
+   "tags": ["by the Someș", "near the centre"],
+   "desc": "Five hectares by the Someș, reopened in 2024 after a full makeover. It gets busy; early morning is calmer."
+  },
+  "all": ["l", "r", "r"]
  },
  "armatura": {
   "name": "Parcul Armătura",
+  "area": "Iris",
   "price": 40,
-  "phone": "e",
-  "tablet": "r",
-  "wide": "r",
+  "home": ["e", "r", "r"],
   "ro": {
    "dur": "30 min",
-   "tags": [
-    "Mărăști",
-    "alei largi"
-   ],
-   "desc": "Parc în Mărăști, cu alei largi și zone verzi. Plimbare scurtă, aproape de casă."
+   "tags": ["lângă Someș", "copaci tineri"],
+   "desc": "Parc refăcut lângă Someș, unde se varsă pârâul Nadăș. Are peste 200 de copaci plantați la refacere, încă tineri."
   },
   "en": {
    "dur": "30 min",
-   "tags": [
-    "Mărăști",
-    "wide paths"
-   ],
-   "desc": "A park in Mărăști with wide paths and green lawns. A short walk close to home."
-  }
+   "tags": ["by the Someș", "young trees"],
+   "desc": "A renewed park by the Someș, where the Nadăș stream joins it. Over 200 trees were planted in the makeover and are still young."
+  },
+  "all": ["e", "r", "r"]
  },
  "iulius": {
   "name": "Iulius Parc",
+  "area": "Gheorgheni",
   "price": 40,
-  "phone": "u",
-  "tablet": "l",
-  "wide": "l",
+  "home": ["u", "l", "l"],
   "ro": {
    "dur": "30 min",
-   "tags": [
-    "lac",
-    "teren plat",
-    "mult spațiu"
-   ],
-   "desc": "Alei largi în jurul lacului Gheorgheni, teren plat, bun pentru câinii care trag de lesă."
+   "tags": ["lac", "teren plat", "în lesă"],
+   "desc": "Alei în jurul lacului Gheorgheni, pe teren plat. Câinii au voie în lesă; în weekend vine multă lume."
   },
   "en": {
    "dur": "30 min",
-   "tags": [
-    "lake",
-    "flat",
-    "lots of space"
-   ],
-   "desc": "Wide paths around Lake Gheorgheni, flat ground, good for dogs that pull on the leash."
-  }
+   "tags": ["lake", "flat", "on a leash"],
+   "desc": "Paths around Lake Gheorgheni, on flat ground. Dogs are welcome on a leash; weekends are busy."
+  },
+  "all": ["t", "l", "r"]
  },
  "vlaicu": {
   "name": "Parcul Aurel Vlaicu",
+  "short": "Aurel Vlaicu",
+  "area": "Mărăști",
   "price": 60,
-  "phone": "e",
-  "tablet": "e",
-  "wide": "r",
+  "home": ["e", "e", "r"],
   "ro": {
    "dur": "60 min",
-   "tags": [
-    "lacuri",
-    "Gheorgheni",
-    "tură lungă"
-   ],
-   "desc": "Printre lacurile din Gheorgheni, cu alei lungi pe malul apei. Potrivit pentru o tură lungă."
+   "tags": ["lângă Expo Transilvania", "tură lungă"],
+   "desc": "Parc cu sute de copaci, lângă Expo Transilvania. Mulți vecini își plimbă câinii aici în fiecare zi."
   },
   "en": {
    "dur": "60 min",
-   "tags": [
-    "lakes",
-    "Gheorgheni",
-    "long walk"
-   ],
-   "desc": "Among the Gheorgheni lakes, with long paths along the water. Good for a long walk."
-  }
+   "tags": ["next to Expo Transilvania", "long walk"],
+   "desc": "A park with hundreds of trees, next to Expo Transilvania. Many neighbours walk their dogs here every day."
+  },
+  "all": ["s", "t", "l"]
  },
  "detunata": {
   "name": "Parcul Detunata",
+  "area": "Gheorgheni",
   "price": 40,
-  "phone": "l",
-  "tablet": "b",
-  "wide": "b",
+  "home": ["l", "b", "b"],
   "ro": {
    "dur": "30 min",
-   "tags": [
-    "Gheorgheni",
-    "liniștit",
-    "câini mici și seniori"
-   ],
-   "desc": "Parc de cartier liniștit în Gheorgheni, potrivit pentru câini mici și seniori."
+   "tags": ["umbră", "liniștit", "câini mici și seniori"],
+   "desc": "Parc de cartier liniștit, cu umbră de la copaci înalți. Are și două țarcuri pentru câini."
   },
   "en": {
    "dur": "30 min",
-   "tags": [
-    "Gheorgheni",
-    "quiet",
-    "small & senior dogs"
-   ],
-   "desc": "A quiet neighbourhood park in Gheorgheni, good for small and senior dogs."
-  }
+   "tags": ["shade", "quiet", "small & senior dogs"],
+   "desc": "A quiet neighbourhood park with shade from tall trees. It also has two dog pens."
+  },
+  "all": ["l", "l", "r"]
  },
  "colina": {
   "name": "Parcul Colina",
+  "area": "Mănăștur",
   "price": 40,
-  "phone": "r",
-  "tablet": "r",
-  "wide": "r",
+  "home": ["b", "r", "r"],
   "ro": {
    "dur": "30 min",
-   "tags": [
-    "Mănăștur",
-    "umbră"
-   ],
-   "desc": "Parc în Mănăștur, cu umbră și alei liniștite. Plimbare scurtă, aproape de casă."
+   "tags": ["pajiști deschise", "teren în pantă"],
+   "desc": "Pajiști deschise pe deal, la marginea cartierului, spre pădurea Făget."
   },
   "en": {
    "dur": "30 min",
-   "tags": [
-    "Mănăștur",
-    "shade"
-   ],
-   "desc": "A park in Mănăștur with shade and quiet paths. A short walk close to home."
-  }
+   "tags": ["open meadows", "sloping ground"],
+   "desc": "Open meadows on a hill at the edge of the neighbourhood, toward the Făget forest."
+  },
+  "all": ["r", "r", "r"]
  },
  "somes": {
   "name": "Malul Someșului",
+  "area": "Grigorescu",
   "price": 60,
-  "phone": "u",
-  "tablet": "u",
-  "wide": "u",
+  "home": ["r", "t", "t"],
   "ro": {
    "dur": "60 min",
-   "tags": [
-    "pe malul râului",
-    "dus-întors",
-    "câini energici"
-   ],
-   "desc": "Pe aleea de pe malul Someșului, dus-întors. Mult de mirosit și loc de mers în ritm bun."
+   "tags": ["pe malul râului", "dus-întors", "câini energici"],
+   "desc": "Pe malul Someșului din Grigorescu, dus-întors. Mult de mirosit și loc de mers în ritm bun.",
+   "in": "pe malul Someșului"
   },
   "en": {
    "dur": "60 min",
-   "tags": [
-    "riverside",
-    "there and back",
-    "energetic dogs"
-   ],
-   "desc": "Along the Someș riverside path, there and back. Lots to sniff and room to walk at a good pace."
-  }
+   "tags": ["riverside", "there and back", "energetic dogs"],
+   "desc": "Along the Someș in Grigorescu, there and back. Lots to sniff and room to walk at a good pace.",
+   "in": "along the Someș riverside"
+  },
+  "all": ["r", "t", "l"]
+ },
+ "padurea": {
+  "name": "Parcul Tineretului - Pădurea Clujenilor",
+  "short": "Pădurea Clujenilor",
+  "area": "Iris",
+  "price": 60,
+  "home": ["l", "l", "l"],
+  "edge": {
+   "phone": [905, 132],
+   "tablet": [822, 0]
+  },
+  "ro": {
+   "dur": "60 min",
+   "tags": ["21 de hectare", "liniștit", "puțină umbră"],
+   "desc": "Cel mai mare parc public din oraș, pe un deal de lângă Bulevardul Muncii. De obicei e liniștit; copacii sunt tineri și fac puțină umbră."
+  },
+  "en": {
+   "dur": "60 min",
+   "tags": ["21 hectares", "quiet", "little shade"],
+   "desc": "The city's largest public park, on a hill off Bulevardul Muncii. It is usually quiet; the trees are young and give little shade."
+  },
+  "all": ["l", "l", "l"]
+ },
+ "cetatuia": {
+  "name": "Parcul Cetățuia",
+  "short": "Cetățuia",
+  "area": "Cetățuia",
+  "price": 40,
+  "osm": "way/453945922",
+  "lat": 46.77483,
+  "lon": 23.58255,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["panoramă", "urcări"],
+   "desc": "Pe dealul de deasupra centrului, printre zidurile cetății vechi, cu vedere peste oraș. Dimineața e liniște, în serile de vară e plin. Are și un țarc pentru câini."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["city view", "climbs"],
+   "desc": "On the hill above the centre, among the old fortress walls, with a view over the city. Quiet in the morning, crowded on summer evenings. It also has a dog pen."
+  },
+  "all": ["r", "l", "l"]
+ },
+ "rozelor": {
+  "name": "Parcul Rozelor",
+  "area": "Plopilor",
+  "price": 40,
+  "osm": "way/31713734",
+  "lat": 46.7643,
+  "lon": 23.55395,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["lângă Someș", "teren plat"],
+   "desc": "Lângă Someș, cu alei care se leagă de promenada de pe mal. Are skatepark, terenuri de sport și un țarc pentru câini; în weekend e plin."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["by the Someș", "flat"],
+   "desc": "By the Someș, with paths that join the riverside promenade. It has a skatepark, sports courts and a dog pen; weekends are crowded."
+  },
+  "all": ["r", "b", "b"]
+ },
+ "zorilor": {
+  "name": "Parcul Zorilor",
+  "area": "Zorilor",
+  "price": 40,
+  "osm": "way/131749554",
+  "lat": 46.75376,
+  "lon": 23.58324,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["parc nou", "copaci tineri"],
+   "desc": "Parc de 1,2 hectare pe strada Observatorului, deschis în 2024, cu 188 de copaci plantați atunci."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["new park", "young trees"],
+   "desc": "A 1.2-hectare park on Strada Observatorului, opened in 2024, with 188 trees planted for it."
+  },
+  "all": ["b", "l", "r"]
+ },
+ "lacuri": {
+  "name": "Parcul Între Lacuri",
+  "short": "Între Lacuri",
+  "area": "Între Lacuri",
+  "price": 40,
+  "osm": "way/807318773",
+  "lat": 46.77909,
+  "lon": 23.63306,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["aproape un hectar", "fântână arteziană"],
+   "desc": "Parc de aproape un hectar pe strada Streiului, deschis în 2020, cu 165 de copaci plantați."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["almost a hectare", "fountain"],
+   "desc": "A park of almost a hectare on Strada Streiului, opened in 2020, with 165 trees planted."
+  },
+  "all": ["l", "l", "r"]
+ },
+ "caragiale": {
+  "name": "Parcul I.L. Caragiale",
+  "short": "I.L. Caragiale",
+  "area": "Centru",
+  "price": 40,
+  "osm": "way/227338612",
+  "lat": 46.77255,
+  "lon": 23.58675,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["parc mic", "lângă apă"],
+   "desc": "Parc mic în centru, refăcut în 2024: Canalul Morii curge din nou la vedere, lângă zidul roman al orașului Napoca."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["small park", "by the water"],
+   "desc": "A small park in the centre, renewed in 2024: the Canalul Morii stream runs in the open again, beside the Roman wall of Napoca."
+  },
+  "all": ["r", "r", "r"]
  }
 }

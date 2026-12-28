@@ -1,0 +1,34 @@
+title: {{Parcuri de plimbat câinele în Cluj-Napoca: @@NPARKS@@ pe hartă||Cluj-Napoca parks for dog walks: @@NPARKS@@ on a map · Four Paws Cluj}}
+description: {{@@NPARKS@@ parcuri din Cluj-Napoca bune de plimbare cu câinele, pe hartă și pe cartiere: cum e fiecare, cât durează tura și cât costă, de la 40 lei.||@@NPARKS@@ Cluj-Napoca parks for walking a dog, on a map and by neighbourhood: what each is like, how long the walk takes and the price, from 40 lei.}}
+ogtitle: {{Parcuri din Cluj-Napoca pentru plimbarea câinelui: hartă||Cluj-Napoca parks for dog walks, on a map}}
+ogdescription: {{Cele @@NPARKS@@ parcuri în care îți plimbăm câinele, pe hartă și pe cartiere.||The @@NPARKS@@ parks where we can walk your dog, on a map and by neighbourhood.}}
+crumb: {{Parcuri de plimbat câinele||Parks for dog walks}}
+h1: {{Parcuri de plimbat câinele în Cluj-Napoca||Cluj-Napoca parks for dog walks}}
+lead: {{@@NPARKS@@ parcuri și locuri verzi din Cluj-Napoca în care îți pot plimba câinele, de la Parcul Central la Pădurea Clujenilor. La fiecare scrie cum e acolo, cât durează tura și cât costă. Preluarea de acasă și aducerea înapoi sunt incluse.||@@NPARKS@@ parks and green places in Cluj-Napoca where I can walk your dog, from Parcul Central to Pădurea Clujenilor. For each one you see what it is like, how long the walk takes and the price. Pickup from home and drop-off are included.}}
+
+<main>
+<section class="walks g-map names" id="map">
+  <h2>{{Harta||The map}}</h2>
+  <p class="lead">{{Apasă pe un punct ca să vezi parcul, cât durează plimbarea și prețul.||Tap a dot to see the park, how long the walk is and the price.}}</p>
+  <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="630" alt=""><svg id="routes" viewBox="@@VIEWBOX@@" aria-hidden="true">@@ROUTES@@</svg></div>
+  <div role="group" aria-label="{{Harta Cluj-Napoca cu parcurile de plimbat câinele||Map of Cluj-Napoca with the parks for dog walks}}">@@MARKS@@</div>
+@@CARD@@
+</section>
+<section class="pens"><a class="btn lime all-parks" href="@@SIBLING@@">{{Toate țarcurile, pe cartiere||All dog pens, by neighbourhood}}</a><div><i><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#paw"/></svg></i><p>{{În parcurile orașului câinele merge în lesă, iar în locurile de joacă pentru copii nu are voie. Liber aleargă în țarcurile primăriei; includ unul în plimbare, la cerere.||In the city's parks dogs must be on a leash, and children's playgrounds are off limits. They run free in the city's dog pens; I add one to the walk on request.}}</p></div></section>
+
+<section class="g-sec" id="parcuri">
+  <h2>{{Toate parcurile, pe cartiere||All parks, by neighbourhood}}</h2>
+  <p>{{Locurile sunt din OpenStreetMap, iar ce scrie despre fiecare e verificat în decembrie 2026 la primărie, în presa locală și în ghidurile orașului.||The places come from OpenStreetMap; what we say about each was checked in December 2026 with city hall, the local press and city guides.}}</p>
+  <div class="parks">@@PARKS@@</div>
+</section>
+
+<section class="ask" id="intrebari">
+  <h2>{{Întrebări||Questions}}</h2>
+  <div class="qa"><div><h3>{{În ce parc îmi plimbi câinele?||Which park will you walk my dog in?}}</h3><p>{{În cel pe care îl alegi. Îmi scrii parcul pe WhatsApp, îl iau de acasă, îl plimb acolo și îl aduc înapoi. Plimbarea scurtă (30 min) costă 40 lei, cea lungă (60 min) 60 lei, iar prima plimbare, ca să ne cunoaștem, 30 lei. Deplasarea în Cluj-Napoca și Florești e inclusă.||The one you choose. Message me the park on WhatsApp; I pick your dog up at home, walk it there and bring it back. A short walk (30 min) is 40 lei, a long one (60 min) 60 lei, and the first walk, to get to know each other, 30 lei. Travel in Cluj-Napoca and Florești is included.}}</p></div><div><h3>{{Unde poate alerga fără lesă?||Where can my dog run off leash?}}</h3><p>{{În țarcurile primăriei. Sunt în @@NPENS@@ locuri din oraș, <a href="@@SIBLING@@">toate pe hartă și pe cartiere</a>.||In the city's fenced dog pens. There are @@NPENS@@ places in the city, <a href="@@SIBLING@@">all on a map and by neighbourhood</a>.}}</p></div><div><h3>{{Lipsește un parc sau s-a schimbat ceva?||Is a park missing, or has something changed?}}</h3><p>{{Scrie-mi pe WhatsApp la 0746 048 445 și corectez pagina.||Message me on WhatsApp at 0746 048 445 and I'll correct the page.}}</p></div></div>
+</section>
+<section class="cta paint sky-f">
+  <div><h2>{{Alege parcul, vin eu după câine||Pick the park, I'll fetch the dog}}</h2><p>{{Ți-l aduc acasă obosit și fericit. Primești poze și un raport pe WhatsApp după fiecare plimbare.||I bring it home tired and happy. You get photos and a report on WhatsApp after every walk.}}</p>
+  <a class="btn hot" href="@@WA@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>{{Scrie-ne: 0746 048 445||Message us: 0746 048 445}}</a></div>
+  <x-pic src="cut/dog" widths="480 728" sizes="(min-width:900px) 260px, 190px" width="728" height="1182" loading="lazy" alt="">
+</section>
+</main>

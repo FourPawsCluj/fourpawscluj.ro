@@ -3,7 +3,7 @@
 # Overpass often answers "at capacity"; small queries with retries get through.
 set -u
 cd "$(dirname "$0")" && mkdir -p osm
-B='(46.700,23.50,46.80,23.68)'
+B='(46.700,23.50,46.82,23.68)'
 q() {
   echo "[out:json][timeout:60];($2);out geom;" > "osm/$1.q"
   for w in 5 10 20 30 40; do

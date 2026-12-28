@@ -65,7 +65,7 @@ p{text-wrap:pretty}
 .skip{position:absolute;left:-999px;top:8px;background:var(--olive);color:var(--lime);padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{left:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:26px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .15s}
 .btn svg{width:22px;height:22px;flex:none}
-.hot{background:var(--orange)}.hot:hover{background:#FF9729}.dark{background:var(--olive);color:#fff}.dark:hover{background:#2C4A0A}.ring{border:2px solid var(--olive)}.ring:hover{background:rgba(255,255,255,.4)}
+.hot{background:var(--orange)}.hot:hover{background:#FF9729}.dark{background:var(--olive);color:#fff}.dark:hover{background:#2C4A0A}.ring{border:2px solid var(--olive)}.ring:hover{background:rgba(255,255,255,.4)}.lime{background:var(--lime);color:var(--olive)}.lime:hover{background:#D5FBA8}
 .paint{position:relative;background:linear-gradient(var(--c),transparent 160px),url(/img/paint/pool.webp) 0 0/900px 900px,var(--c)}
 .paint::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:62px;background:var(--e) 0 0/max(100%,900px) 90px;pointer-events:none}
 .home{--c:var(--home);--e:url(/img/paint/edge-orange.webp)}.out-f{--c:var(--out);--e:url(/img/paint/edge-lime.webp)}.sky,.sky-f{--c:var(--sky);--e:url(/img/paint/edge-blue.webp)}
@@ -78,11 +78,11 @@ p{text-wrap:pretty}
 
 /* the map: --u is the pixels of one map unit. .plane is the painted picture (map units 0..1000 by 20..600); on a phone it is
    turned a quarter: west at the top, north at the right */
-.plane{position:absolute;width:calc(1000*var(--u));height:calc(580*var(--u));transform-origin:0 0;transform:rotate(90deg);left:var(--l);top:var(--t)}
+.plane{position:absolute;width:calc(1000*var(--u));height:calc(630*var(--u));transform-origin:0 0;transform:rotate(90deg);left:var(--l);top:var(--t)}
 .plane img,.plane>svg{position:absolute;inset:0;width:100%;height:100%}
 
 .stage{position:relative;height:calc(100svh - var(--bar));min-height:480px;overflow:hidden;background:var(--grass);--d:min(100svh - var(--bar) - 168px - 36vw,121vw,560px);--b:calc(112px - var(--d)*.052)}
-.stage .plane{--u:.3551vw;--l:calc(43.6vw + 243*var(--u));--t:-34vw}
+.stage .plane{--u:.3551vw;--l:calc(43.6vw + 293*var(--u));--t:-34vw}
 @supports (height:1svh){.stage{--d:max(200px,min(100svh - var(--bar) - 168px - 36vw,121vw,560px))}}
 h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||17.6}}vw}h1 span{display:block}
 .dog{position:absolute;z-index:3;left:-6px;bottom:var(--b);height:var(--d);width:auto;aspect-ratio:728/1182;transform-origin:50% 100%;animation:come .8s cubic-bezier(.16,1,.3,1) both}
@@ -96,8 +96,8 @@ h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||1
 .two strong,.from strong{font:800 17px/1 "Bricolage Grotesque",Fallback,sans-serif}
 .intro{padding:28px var(--px) 34px;font-size:18px;line-height:1.45}.intro a{font-weight:700}
 
-.walks{position:relative;height:calc(199vw + var(--off));overflow:hidden;background:var(--grass);--u:.2205vw;--off:max(0px,(390px - 100vw)*.5)}
-.walks .plane{--l:calc(50vw + 288*var(--u));--t:var(--off)}
+.walks{position:relative;height:calc(208vw + var(--off));overflow:hidden;background:var(--grass);--u:.2205vw;--off:max(0px,(390px - 100vw)*.5)}
+.walks .plane{--l:calc(50vw + 338*var(--u));--t:var(--off)}
 .walks h2{position:absolute;z-index:2;left:var(--px);top:20px;pointer-events:none}
 .walks .lead{position:absolute;z-index:2;left:var(--px);right:var(--px);top:72px;font-size:16px;line-height:1.3;pointer-events:none}
 .route{fill:none;stroke:#D45F00;stroke-width:3.4;stroke-dasharray:.1 7.2;stroke-linecap:round}.route.on{stroke-width:5;stroke-dasharray:none;stroke:var(--orange)}
@@ -107,21 +107,24 @@ h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||1
 .spot{z-index:3}.pen{z-index:1}
 .spot i{position:absolute;inset:12px;border-radius:50%;background:var(--olive);border:4px solid #fff;box-shadow:0 2px 6px rgba(27,47,4,.3);transition:inset .15s}
 .spot:hover i,.spot.on i{inset:9px}.spot.on i{background:var(--orange)}
+.spot i svg{display:none;width:14px;height:14px;margin:5px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .spot span{position:absolute;white-space:nowrap;line-height:1.12;text-shadow:0 0 3px #DDF8B6,0 0 3px #DDF8B6,0 0 5px #DDF8B6}
 .spot b{display:block;font-weight:700;font-size:15.5px}.spot small{font-size:13.5px}
-.p-r span{left:36px;top:6px}.p-u span{left:36px;top:-12px}.p-l span{right:36px;top:6px;text-align:right}.p-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.p-e span{right:6px;top:34px;text-align:right}
+.p-r span{left:36px;top:6px}.p-u span{left:36px;top:-12px}.p-l span{right:36px;top:6px;text-align:right}.p-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.p-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.p-s span{left:34px;bottom:34px;transform:translateX(-50%)}.p-e span{right:6px;top:34px;text-align:right}
+@media (max-width:639px){.off-p i{inset:6px}.off-p i svg{display:block;transform:rotate(30deg)}.off-p span{right:42px}}
 .pen svg{width:20px;height:20px;margin:12px;padding:3px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1.5px var(--olive);transition:transform .15s}.pen:hover svg{transform:scale(1.2)}.pen.on svg{background:var(--orange)}
 .card{position:absolute;z-index:5;right:12px;width:214px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(27,47,4,.28);visibility:hidden;opacity:0;transform:scale(.96);transition:opacity .16s,transform .2s cubic-bezier(.16,1,.3,1),visibility 0s .2s}
 .card.open{visibility:visible;opacity:1;transform:none;transition:opacity .16s,transform .2s cubic-bezier(.16,1,.3,1)}
 .gal{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
 .gal img{flex:0 0 88%;width:88%;height:104px;object-fit:cover;scroll-snap-align:start;background:var(--grass)}
 .card>div:last-of-type{padding:10px 12px 12px}.card h3{font-size:21px;padding-right:8px}.card .tags{font-size:13.5px;line-height:1.3;margin-top:2px}
-.card .desc{display:none;font-size:14px;line-height:1.35;margin-top:6px}.pen-mode .desc{display:block}.card .price{display:flex;align-items:baseline;gap:6px;margin:6px 0 9px}.card .price b{font:800 22px/1 "Bricolage Grotesque",Fallback,sans-serif}
+.card .desc{display:none;font-size:14px;line-height:1.35;margin-top:6px}.text .desc{display:block}.card .price{display:flex;align-items:baseline;gap:6px;margin:6px 0 9px}.card .price b{font:800 22px/1 "Bricolage Grotesque",Fallback,sans-serif}
 .card .btn{width:100%;min-height:44px;padding:0;font-size:15px}
 .x{position:absolute;z-index:1;right:0;top:0;width:44px;height:44px}.x svg{width:28px;height:28px;margin:auto;padding:8px;border-radius:50%;background:#fff;fill:none;stroke:var(--olive);stroke-width:2.4;stroke-linecap:round}
-.pen-mode .gal,.pen-mode .price{display:none}.pen-mode h3{padding-right:34px}.pen-mode .tags{margin-bottom:6px}.pen-mode .btn{margin-top:10px}
+.text .gal,.pen-mode .price{display:none}.text h3{padding-right:34px}.pen-mode .btn{margin-top:10px}
 
 .pens{background:var(--olive);color:#fff;padding:28px var(--px) 8px}
+.all-parks{margin:0 0 26px}
 .pens div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
 .pens i{width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--olive);display:grid;place-items:center}.pens i svg{width:20px}
 .pens .all{grid-column:2;color:var(--lime);line-height:44px;justify-self:start}
@@ -168,26 +171,27 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 .bar img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:60% 20%}.bar .btn{flex:1;min-width:0;padding:0 6px;gap:7px;font-size:min(17px,{{4||3.7}}vw)}.bar .btn svg{width:20px}
 .tel{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--olive);display:grid;place-items:center}.tel svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-@media (max-width:359px){.fb .btn{font-size:15px;padding:0 14px}.bar{gap:7px;padding-inline:8px}.two b{font-size:17px}.two a{padding-left:14px}.two .in{padding-left:9px}.spot b{font-size:13.5px}.spot small{font-size:12px}}
+@media (max-width:359px){.fb .btn,.all-parks{font-size:15px;padding:0 14px}.bar{gap:7px;padding-inline:8px}.two b{font-size:17px}.two a{padding-left:14px}.two .in{padding-left:9px}.spot b{font-size:13.5px}.spot small{font-size:12px}}
 
 /* from here the map lies as on paper, north up */
 @media (min-width:640px){
   :root{--px:40px}
   .plane{transform:none}
-  .stage .plane{--u:max(.1112vw,.1787svh);--l:calc(-60*var(--u));--t:0px}
+  .stage .plane{--u:max(.1112vw,.1787svh);--l:calc(-60*var(--u));--t:calc(-50*var(--u))}
   .stage{--d:max(270px,min(100svh - var(--bar) - 168px - 200px,560px))}h1{font-size:min({{16||14}}vw,112px)}
   .stage .cat{right:12vw}.two a{padding-left:var(--px)}.two .in{padding-left:24px}.dog{left:8vw}.leash:not(.w){width:calc(8vw + 6px + var(--d)*.134)}.leash:not(.w){display:none}
-  .walks{height:calc(510*var(--u));--u:.14vw;--x0:130;--off:0px}
+  .walks{height:calc(560*var(--u));--u:.14vw;--x0:130;--off:0px}
   .walks .plane{--l:calc(var(--x0)*-1*var(--u));--t:0px}
   .walker>g{transform:none}
   .walks .lead{right:auto;width:19em}
-  .spot{left:calc((var(--x) - var(--x0))*var(--u));top:calc((var(--y) - 20)*var(--u))}.pen{left:calc((var(--wx) - var(--x0))*var(--u));top:calc((var(--wy) - 20)*var(--u))}
-  .spot span{left:auto;right:auto;top:auto;transform:none;text-align:left}
+  .spot,.pen{left:calc((var(--wx) - var(--x0))*var(--u));top:calc((var(--wy) + 30)*var(--u))}
+  .spot span{inset:auto;transform:none;text-align:left}
   .card{right:auto;width:300px}.card .desc{display:block}.gal img{height:150px}
 }
 @media (min-width:640px) and (max-width:899px){
   .t-r span{left:36px;top:6px}.t-u span{left:36px;top:-12px}.spot.t-l span{right:36px;top:6px;text-align:right}.spot.t-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.t-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.t-e span{right:6px;top:34px;text-align:right}
-  .pen{left:calc((var(--tx) - var(--x0))*var(--u));top:calc((var(--ty) - 20)*var(--u))}
+  .spot,.pen{left:calc((var(--tx) - var(--x0))*var(--u));top:calc((var(--ty) + 30)*var(--u))}
+  .off-t i{inset:6px}.off-t i svg{display:block}.spot.off-t span{right:42px}
 }
 @media (min-width:900px){
   .w-r span{left:36px;top:6px}.w-u span{left:36px;top:-12px}.spot.w-l span{right:36px;top:6px;text-align:right}.spot.w-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.w-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.w-e span{right:6px;top:34px;text-align:right}
@@ -203,7 +207,7 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
   .stage{--b:calc(118px - var(--d)*.069)}.stage .cat{right:7vw;height:calc(var(--d)*.437);bottom:102px}
   .leash.w{left:auto;right:calc(21.5vw + var(--d)*.499);width:calc(var(--d)*.41);height:calc(var(--d)*.37);bottom:calc(var(--b) + var(--d)*.752);stroke-width:12}
   .two{height:118px;grid-template-columns:73% 27%}.two a{padding:24px 0 0 var(--px);font-size:18px}.two .in{padding-left:min(56px,3vw)}.two b{font-size:min(30px,2.3vw)}.two strong{font-size:22px}
-  .walks{height:calc(508*var(--u));--u:.1112vw;--x0:60}.walks h2{top:34px}.walks .lead{top:calc(34px + clamp(50px,6.2vw,92px) + 10px);font-size:18px}
+  .walks{height:calc(558*var(--u));--u:.1112vw;--x0:60}.walks h2{top:34px}.walks .lead{top:calc(34px + clamp(50px,6.2vw,92px) + 10px);font-size:18px}
   .spot b{font-size:17px}.spot small{font-size:15px}.card{width:340px}.gal img{height:180px}.card .desc,.card .tags{font-size:15.5px}.card h3{font-size:26px}.card .price b{font-size:28px}
   .route{stroke-width:2.6;stroke-dasharray:.1 5.6}.walker>g{transform:scale(.8)}
   .pens{padding:44px var(--px) 20px}.pens div{max-width:1000px}
@@ -237,7 +241,7 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 
 <div class="hero">
   <div class="stage">
-    <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="580" alt=""></div>
+    <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="630" alt=""></div>
     <h1>{{Cluj, văzut <span>de la 30&nbsp;cm.</span>||Cluj, seen <span>from 30&nbsp;cm up.</span>}}</h1>
     <svg class="leash" viewBox="0 0 62 170" preserveAspectRatio="none" aria-hidden="true"><path d="M-4 -5C13 48 27 91 60 165"/></svg>
     <svg class="leash w" viewBox="0 0 310 280" aria-hidden="true"><path d="M-62 -10C14 92 164 196 312 292"/></svg>
@@ -252,16 +256,18 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 <section class="walks" id="map">
   <h2>{{Traseele noastre||Our routes}}</h2>
   <p class="lead">{{Apasă pe un punct ca să vezi parcul, cât durează plimbarea și prețul.||Tap a dot to see the park, how long the walk is and the price.}}</p>
-  <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="580" loading="lazy" alt=""><svg id="routes" viewBox="@@VIEWBOX@@" aria-hidden="true">@@ROUTES@@</svg></div>
+  <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="630" loading="lazy" alt=""><svg id="routes" viewBox="@@VIEWBOX@@" aria-hidden="true">@@ROUTES@@</svg></div>
   <div role="group" aria-label="{{Harta Cluj-Napoca cu traseele de plimbare||Map of Cluj-Napoca with our walk routes}}">@@MARKS@@</div>
+  <!-- card -->
   <aside class="card" id="card" aria-live="polite">
     <button type="button" class="x" id="px" aria-label="{{Închide||Close}}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
     <div class="gal"><img width="720" height="720" alt=""><img width="720" height="720" alt=""><img width="720" height="720" alt=""></div>
     <div><h3 id="p-name"></h3><p class="tags" id="p-tags"></p><p class="desc" id="p-desc"></p><p class="price"><b id="p-price"></b><span id="p-dur"></span></p>
     <a class="btn hot" id="p-wa" href="@@WA@@" target="_blank" rel="noopener">{{Vreau plimbarea asta||Book this walk}}</a></div>
   </aside>
+  <!-- /card -->
 </section>
-<section class="pens"><div><i><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#paw"/></svg></i><p>{{Țarcuri pentru câini ale primăriei: aici câinele aleargă liber, fără lesă. Le includ în plimbare, la cerere.||City dog pens: fenced areas where your dog runs off the leash. I add one to the walk on request.}} {{Pe hartă nu apare niciodată adresa ta.||Your home never shows on the map.}}</p>
+<section class="pens"><a class="btn lime all-parks" href="@@PARKSPAGE@@">{{Toate parcurile, pe cartiere||All parks, by neighbourhood}}</a><div><i><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#paw"/></svg></i><p>{{Țarcuri pentru câini ale primăriei: aici câinele aleargă liber, fără lesă. Le includ în plimbare, la cerere.||City dog pens: fenced areas where your dog runs off the leash. I add one to the walk on request.}} {{Pe hartă nu apare niciodată adresa ta.||Your home never shows on the map.}}</p>
   <a class="all" href="@@GUIDE@@">{{Toate țarcurile, pe cartiere||All dog pens, by neighbourhood}}</a><ul>@@PENLINKS@@</ul></div></section>
 
 <section class="report">
@@ -318,7 +324,7 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 </div>
 </main>
 
-<footer><div class="socs">@@SOCIALLINKS@@</div>© @@YEAR@@ Four Paws Cluj · Cluj-Napoca · <a href="tel:+40746048445">0746 048 445</a> · <a href="@@GUIDE@@">{{Țarcuri pentru câini în Cluj||Dog parks in Cluj}}</a> · {{Date hartă||Map data}} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{{contribuitorii OpenStreetMap||OpenStreetMap contributors}}</a> · {{Site făcut de||Website by}} <a href="{{https://northdan.com/produse/four-paws-cluj/||https://northdan.com/en/}}" rel="noopener">Northdan Soft</a></footer>
+<footer><div class="socs">@@SOCIALLINKS@@</div>© @@YEAR@@ Four Paws Cluj · Cluj-Napoca · <a href="tel:+40746048445">0746 048 445</a> · <a href="@@GUIDE@@">{{Țarcuri pentru câini în Cluj||Dog parks in Cluj}}</a> · <a href="@@PARKSPAGE@@">{{Parcuri de plimbat câinele||Parks for dog walks}}</a> · {{Date hartă||Map data}} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{{contribuitorii OpenStreetMap||OpenStreetMap contributors}}</a> · {{Site făcut de||Website by}} <a href="{{https://northdan.com/produse/four-paws-cluj/||https://northdan.com/en/}}" rel="noopener">Northdan Soft</a></footer>
 
 <!-- bar -->
 <div class="bar" id="bar"><img src="/img/emilia-3.webp" width="52" height="52" alt="Emilia"><a class="btn hot" href="@@WA@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>{{Scrie-ne: 0746 048 445||Message us: 0746 048 445}}</a><a class="tel" href="tel:+40746048445" aria-label="{{Sună la 0746 048 445||Call 0746 048 445}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.6l1.8 4.6-2.3 1.6a12 12 0 0 0 6.2 6.2l1.6-2.3 4.6 1.8V19a1.9 1.9 0 0 1-2 2A17 17 0 0 1 3 5.5a1.9 1.9 0 0 1 2-2Z"/></svg></a></div>
@@ -328,18 +334,11 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.9 1.9 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8Zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.1 5.5.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.5 5.7 1.5 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.1-3.5-8.3Z"/></symbol>
 </svg>
 
+<!-- map script -->
 <script>
 (() => {
-const SPOTS = @@SPOTSJSON@@;
-const PENS = @@PENSJSON@@;
+const MARKS = @@MARKSJSON@@;  // parks and pens in the page's language, from tools/build.py
 const PREVIEWS = @@PREVIEWSJSON@@;
-const lang = document.documentElement.lang;
-const L = {ro: {photo: "foto", walk: "Vreau plimbarea asta", hi: (n, d) => `Bună! Aș vrea o plimbare în ${n} (${d}).`,
-                pen: n => `Țarc câini · ${n}`, tags: ["țarc împrejmuit", "fără lesă"], desc: "Spațiu împrejmuit al primăriei, unde câinele aleargă liber. Îl includ în plimbare, la cerere.",
-                penHi: n => `Bună! Aș vrea o plimbare cu alergare în țarcul de câini (${n}).`},
-           en: {photo: "photo", walk: "Book this walk", hi: (n, d) => `Hi! I'd like a walk in ${n} (${d}).`,
-                pen: n => `Dog pen · ${n}`, tags: ["fenced", "off-leash"], desc: "A fenced city area where your dog runs free. I add it to a walk on request.",
-                penHi: n => `Hi! I'd like a walk with off-leash time in the dog pen (${n}).`}}[lang];
 const $ = id => document.getElementById(id);
 const map = $("map"), routes = $("routes"), card = $("card"), gal = card.querySelector(".gal");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)"), turned = matchMedia("(max-width: 639px)");
@@ -377,22 +376,21 @@ function place(mark) {
   }
 }
 function open(mark) {
-  const k = mark.dataset.k, p = mark.dataset.p, id = k || p;
+  const id = mark.dataset.k, s = MARKS[id];
   if (current === id) return close();
   close(); current = id;
-  map.querySelectorAll(k ? `[data-k="${k}"]` : `[data-p="${p}"]`).forEach(e => e.classList.add("on"));
-  card.classList.toggle("pen-mode", !k);
-  const s = k ? SPOTS[k] : PENS[p], t = k && s[lang];
-  $("p-name").textContent = k ? s.name : L.pen(s.name);
-  $("p-tags").textContent = (k ? t.tags : [s.area, ...L.tags]).join(", ");
-  $("p-desc").textContent = k ? t.desc : L.desc;
-  $("p-wa").href = wa(k ? L.hi(s.name, t.dur) : L.penHi(s.name));
-  if (k) {
-    $("p-price").textContent = s.price + " lei"; $("p-dur").textContent = "/ " + t.dur;
+  mark.classList.add("on");
+  card.classList.toggle("text", !s.photo); card.classList.toggle("pen-mode", !s.price);
+  $("p-name").textContent = s.name;
+  $("p-tags").textContent = s.tags;
+  $("p-desc").textContent = s.desc;
+  $("p-wa").href = wa(s.hi);
+  if (s.price) { $("p-price").textContent = s.price + " lei"; $("p-dur").textContent = "/ " + s.dur; }
+  if (s.photo) {
     gal.scrollLeft = 0;
     gal.querySelectorAll("img").forEach((i, n) => {
-      const f = k + "-" + (n + 1);
-      i.style.background = `url(${PREVIEWS[f]}) center/cover`; i.src = `/img/${f}.webp`; i.alt = `${s.name}, ${L.photo} ${n + 1}`;
+      const f = id + "-" + (n + 1);
+      i.style.background = `url(${PREVIEWS[f]}) center/cover`; i.src = `/img/${f}.webp`; i.alt = `${s.name}, ${s.photo} ${n + 1}`;
     });
   }
   place(mark);
@@ -419,8 +417,9 @@ addEventListener("keydown", e => {
 addEventListener("resize", () => { const on = map.querySelector("button.on"); if (on) place(on); });
 
 // on a computer the WhatsApp button at the foot comes in after the first screen
-new IntersectionObserver(([e]) => $("bar").classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".stage"));
+new IntersectionObserver(([e]) => $("bar").classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".stage,.g-head"));
 })();
 </script>
+<!-- /map script -->
 </body>
 </html>

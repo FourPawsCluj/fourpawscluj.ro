@@ -1,6 +1,6 @@
 # DESIGN.md: fourpawscluj.ro
 
-Visual and content spec for the site: `src/page.html` (home, RO and EN), `src/guide.html` (dog pens and parks, RO and EN) and `src/static/404.html`. Dan chose this look on 2026-12-27 from pictures; its mock is `own/fourpaws/look-b` in `~/Documents/dev/apps`.
+Visual and content spec for the site: `src/page.html` (home, RO and EN), `src/guide.html` with `src/pens.html` and `src/parks.html` (dog pens; parks; RO and EN) and `src/static/404.html`. Dan chose this look on 2026-12-27 from pictures; its mock is `own/fourpaws/look-b` in `~/Documents/dev/apps`.
 
 ## Idea in one line
 
@@ -39,7 +39,7 @@ Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters
 - **Painted fields** (`.paint` with `.out-f`, `.home` or `.sky`): flat color, uneven pigment (`pool.webp`), and a wet, wandering upper edge (`edge-*.webp`) that lies over the section before it, which leaves 84 to 150px of room at its foot. Never a rounded colored card.
 - **Cut-outs** (`<x-pic>`, built into a `<picture>` with AVIF and WebP): animals and Emilia with no frame and no shadow. The five animals of the visits section keep their real sizes beside each other.
 - **Photos** in a frame: radius 14px; Emilia's in "Despre mine" are square with no radius.
-- **Buttons** (`.btn`): 52px high, full round. `.hot` orange is WhatsApp in general and "Vreau plimbarea asta"; `.dark` olive is for one thing (a visit, a park on the pens page); `.ring` outline is for Facebook.
+- **Buttons** (`.btn`): 52px high, full round. `.hot` orange is WhatsApp in general and "Vreau plimbarea asta"; `.dark` olive is for one thing (a visit, a park on the parks page) and for the way from the pens page to the parks; `.lime` is the way to a guide page, on olive only; `.ring` outline is for Facebook.
 - **Bar** (`.bar`): on a phone and a tablet fixed at the foot: Emilia's face, WhatsApp with the number, call. On a computer it is a pill at the lower right that comes in after the first screen.
 - **Lines**: dotted orange is a walk on the map. Under a price, the olive line is as long as the time (1.9px a minute; dots for "oră în plus").
 - **Focus**: 3px olive outline, lime on olive.
@@ -48,40 +48,46 @@ Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters
 ## Home page, top to bottom
 
 1. **First screen** (`.stage`): the map, H1, the dog with its leash, the cat, and two doors: walks (olive) and visits (orange), each with "de la 40 lei pentru 30 de minute". The dog stands on the walks door, the cat on the visits door. The introduction follows under it on a phone and stands under the H1 on a computer.
-2. **"Traseele noastre"** (`#map`), see Map. Under it on olive: what the pens are, the link to the pens page on its own line (regular weight), and all pens by name, each linking to its place on that page.
+2. **"Traseele noastre"** (`#map`), see Map. Under it on olive: the button "Toate parcurile, pe cartiere" to the parks page, what the pens are, the link to the pens page on its own line (regular weight), and all pens by name, each linking to its place on that page.
 3. **Report** (olive): a sample WhatsApp message, labelled as an example. No route map or distance: there is no GPS tracking.
 4. **Home visits** (`#vizite`): the five animals, text, "Vreau o vizită" with the starting price beside it, the checklist.
 5. **About** (`#despre`): Emilia's photos, bio and experience.
 6. **Prices** (`#preturi`): walks on green, visits on orange; side by side on a computer.
 7. **Before you book** (`#rezervare`). Left out on purpose: last-minute and holiday fees (none), a leash-only rule (not until there are clients), boarding (not offered).
 8. **Feedback, "Părerea ta"** (`#parerea-ta`): one sentence and a button to the review tab of the Facebook page (`FB_REVIEW` in `tools/build.py`). No reviews, names or stars are shown, and no rating data for Google, until there are real ones.
-9. **End**: "Un mesaj pe WhatsApp și pornim." with Emilia, then the footer: Instagram and LinkedIn, phone, pens page, OpenStreetMap credit (required by the license), Northdan.
+9. **End**: "Un mesaj pe WhatsApp și pornim." with Emilia, then the footer: Instagram and LinkedIn, phone, pens page, parks page, OpenStreetMap credit (required by the license), Northdan.
 
 ## Dog pens page
 
-`/tarcuri-caini-cluj/` (EN `/en/dog-parks-cluj/`), made to be found for "țarc câini Cluj" and "unde plimb câinele Cluj": breadcrumb, H1, one paragraph on green; the same map, where a tap jumps to the pen or park in the lists below; pens by neighborhood with Google Maps links ("poziție aproximativă" for the 3 from the Primăria list only); one entry per park with its own WhatsApp message; 3 questions; the end with the dog. Only facts from `src/pens.json` and `src/spots.json`: no rules, opening hours or amenities nobody checked.
+`/tarcuri-caini-cluj/` (EN `/en/dog-parks-cluj/`), made to be found for "țarc câini Cluj" and "unde plimb câinele Cluj": breadcrumb, H1, one paragraph on green; the same map, where a tap jumps to the pen in the list below, or to the park on the parks page; pens by neighborhood with Google Maps links ("poziție aproximativă" for the 3 from the Primăria list only); a button to the parks page; 3 questions; the end with the dog. Only facts from `src/pens.json` and `src/spots.json`: no rules, opening hours or amenities nobody checked.
+
+## Parks page
+
+`/parcuri-caini-cluj/` (EN `/en/parks-for-dog-walks-cluj/`), made to be found for "parcuri câini Cluj": breadcrumb, H1, one paragraph on green; the home page's map with all parks and no pens, where a tap opens the same card (text only); on a phone and a tablet the names stand without price, so all fit; a button to the pens page with the city's leash rule; all parks by neighborhood in columns, each with one or two true lines, price, the line as long as the time, and its own WhatsApp message; 3 questions; the end with the dog. No photos of parks here: the site's park photos are AI and would show a named place that does not look so.
 
 ## Map
 
 - **One picture, two ways**: `map-*.{avif,webp}` is painted once from OpenStreetMap data (`src/map-base.svg`, `tools/map/bake.mjs`). From 640px up it lies north up. On a phone it is turned a quarter with CSS (west at the top, north at the right), so the Someș runs down the screen and the whole city fits one screen.
-- **Marks** are HTML buttons over the picture. Each carries its place in map units (`--x`, `--y`; pens `--tx`, `--ty` for a tablet and `--wx`, `--wy` for a computer) and CSS turns it into pixels for each view (`--u` is the size of one unit). A park shows its name, length and price at all times; where the name stands is `"phone"`, `"tablet"` and `"wide"` in `src/spots.json`: r, l, u (right and higher), b (below), t (above), e (below, to the left).
+- **Marks** are HTML buttons over the picture. Each carries its place in map units (`--x`, `--y` for a phone, `--tx`, `--ty` for a tablet, `--wx`, `--wy` for a computer) and CSS turns it into pixels for each view (`--u` is the size of one unit). A park shows its name, length and price at all times; where the name stands is `home` (and `all` for the parks page) in `src/spots.json`, for phone, tablet and computer: r, l, u (right and higher), b (below), t (above), s (above, a little to the right; phone only), e (below, to the left).
+- **Beyond the edge**: Pădurea Clujenilor lies north-east of what a phone or a tablet shows. There an arrow stands at the edge instead of a dot (`edge`); the computer shows the park itself. Showing it on the phone would shrink the whole map by a fifth.
 - **Dog pens**: 16 lime paws. `pen_places` in `tools/build.py` moves a paw as little as needed so that it is off the names and a finger hits it alone; the build stops if there is no room. The exact place is the Google Maps link.
 - **Tap or click**: a small white card in the map beside the mark: photos (slide sideways), name, tags, price, "Vreau plimbarea asta"; the description too from 640px up. A pen's card has text only. Closes with ×, Esc, another mark, a second tap on the same mark, or when the map leaves the screen.
 - **The page never moves by itself**: no double-tap zoom on the map and the card (iOS moves the page with it; pinch still zooms), and a finger sliding on the card does not scroll the page behind it.
 - **Motion**: the walks draw themselves when the map comes on screen, then an orange paw walks each one (it stands still off screen). The only other motion is the dog's short step forward on load. With `prefers-reduced-motion` nothing moves.
-- **Spots**, public places only, never a home address:
+- **Spots**, public places only, never a home address (the main ones; the parks page has 5 more, see `src/spots.json`):
 
 | Spot | Length | Price | Tags |
 |---|---|---|---|
 | Parcul Central | 30 min | 40 lei | lac, alei umbrite, câini mici și seniori |
-| Parcul Babeș | 60 min | 60 lei | alei lungi, lângă Someș, câini energici |
-| Parcul Feroviarilor | 30 min | 40 lei | aproape de centru, liniștit |
-| Parcul Armătura | 30 min | 40 lei | Mărăști, alei largi |
-| Iulius Parc | 30 min | 40 lei | lac, teren plat, mult spațiu |
-| Parcul Aurel Vlaicu | 60 min | 60 lei | lacuri, Gheorgheni, tură lungă |
-| Parcul Detunata | 30 min | 40 lei | Gheorgheni, liniștit, câini mici și seniori |
-| Parcul Colina | 30 min | 40 lei | Mănăștur, umbră |
+| Parcul Babeș | 60 min | 60 lei | alei lungi, lângă Someș, intrare cu bilet |
+| Parcul Feroviarilor | 30 min | 40 lei | lângă Someș, aproape de centru |
+| Parcul Armătura | 30 min | 40 lei | lângă Someș, copaci tineri |
+| Iulius Parc | 30 min | 40 lei | lac, teren plat, în lesă |
+| Parcul Aurel Vlaicu | 60 min | 60 lei | lângă Expo Transilvania, tură lungă |
+| Parcul Detunata | 30 min | 40 lei | umbră, liniștit, câini mici și seniori |
+| Parcul Colina | 30 min | 40 lei | pajiști deschise, teren în pantă |
 | Malul Someșului | 60 min | 60 lei | pe malul râului, dus-întors, câini energici |
+| Parcul Tineretului - Pădurea Clujenilor | 60 min | 60 lei | 21 de hectare, liniștit, puțină umbră |
 
   City only: Dan does not walk in Hoia or Făget forests (2026-11-04). "Malul Someșului" is an open path, so its paw goes out and back. Park texts live in `src/spots.json`.
 

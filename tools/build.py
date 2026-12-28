@@ -2,23 +2,24 @@
 
     python3 -I tools/build.py
 
-Inputs: src/page.html (one template for both languages), src/guide.html (the dog pens and parks page,
-which reuses page.html's fonts, CSS and icons), src/spots.json (map parks), src/pens.json (dog pens),
+Inputs: src/page.html (one template for both languages), src/guide.html (the frame of the two guide pages, which reuses
+page.html's fonts, CSS, icons, card and map script) with src/pens.html and src/parks.html, src/spots.json (parks), src/pens.json (dog pens),
 tools/map/map.json (map shapes from tools/map/gen.py), src/static/ (icons, robots, CNAME…).
 Text in the template is written {{Romanian||English}}; @@NAME@@ marks values filled in here.
 """
-import math, datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
+import itertools, math, datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '_site')
 SITE = 'https://fourpawscluj.ro'
 PHONE = '40746048445'
-VIEWBOX = (0, 20, 1000, 580)  # x, y, w, h in map units: the painted part of the city (page.html's .plane shows it; its CSS uses the same numbers)
+VIEWBOX = (0, -30, 1000, 630)  # x, y, w, h in map units: the painted part of the city (page.html's .plane shows it; its CSS uses the same numbers)
 PAW = ('M12 13.5c-2.6 0-5.5 2.6-5.5 5 0 1.6 1.3 2.5 2.8 2.5 1.2 0 1.8-.6 2.7-.6s1.5.6 2.7.6c1.5 0 2.8-.9 2.8-2.5 '
        '0-2.4-2.9-5-5.5-5ZM6.2 12.3c1.3-.4 1.9-2 1.4-3.5-.5-1.6-1.9-2.5-3.2-2.1-1.3.4-1.9 2-1.4 3.5.5 1.6 1.9 2.5 '
        '3.2 2.1Zm11.6 0c1.3.4 2.7-.5 3.2-2.1.5-1.5-.1-3.1-1.4-3.5-1.3-.4-2.7.5-3.2 2.1-.5 1.5.1 3.1 1.4 3.5ZM9.4 '
        '8.4c1.4 0 2.4-1.5 2.4-3.3S10.8 2 9.4 2 7 3.4 7 5.1s1 3.3 2.4 3.3Zm5.2 0c1.4 0 2.4-1.5 2.4-3.3S16 2 14.6 '
        '2s-2.4 1.4-2.4 3.1 1 3.3 2.4 3.3Z')
+ARROW = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4"/></svg>'
 SOCIAL = [  # (name, url): shown as icons in the footer and as sameAs in the structured data
     ('Instagram', 'https://www.instagram.com/fourpawscluj/'),
     ('LinkedIn', 'https://www.linkedin.com/in/fourpawscluj'),
@@ -88,22 +89,49 @@ VIEWS = {'phone': .86, 'tablet': 1.07, 'wide': 1.6}  # pixels per map unit on a 
 
 
 def label_box(x, y, side, name, wide):
-    """The rectangle (in px, y down) of a park's name around its dot; `side` is "phone"/"tablet"/"wide" in src/spots.json."""
+    """The rectangle (in px, y down) of a park's name around its dot; `side` is one of "home" in src/spots.json."""
     w = len(name) * (8.8 if wide else 7.7)
     left, top = {'r': (x + 14, y - 16), 'u': (x + 14, y - 34), 'l': (x - 14 - w, y - 16), 'b': (x - w / 2, y + 12), 't': (x - w / 2, y - 48), 'e': (x + 16 - w, y + 12)}[side]
     return left - 15, top - 12, left + w + 15, top + 48
+
+
+def turn(x, y, view):
+    """Map units to pixels as the view shows them (the phone's map is turned a quarter); unturn goes back."""
+    px = VIEWS[view]
+    return [-y * px, x * px] if view == 'phone' else [x * px, y * px]
+
+
+def unturn(x, y, view):
+    px = VIEWS[view]
+    return (y / px, -x / px) if view == 'phone' else (x / px, y / px)
+
+
+def park_places(m, spots, view, gap=0):
+    """Each park's dot in the view's pixels. A park beyond the edge of the phone's or tablet's map stands at the edge ("edge"
+    in src/spots.json) with an arrow. With `gap`, dots closer than that move apart, so a finger hits one alone."""
+    at = {k: turn(*(s.get('edge', {}).get(view) or (m['routes'][k]['c'] if k in m['routes'] else project(s['lat'], s['lon'], m))), view)
+          for k, s in spots.items()}
+    for _ in range(500):
+        moved = False
+        for a, b in itertools.combinations(at.values(), 2):
+            dx, dy = a[0] - b[0], a[1] - b[1]
+            d = math.hypot(dx, dy)
+            if d < gap - .3:
+                sx, sy = dx / d * (gap - d) / 2, dy / d * (gap - d) / 2
+                a[0], a[1], b[0], b[1], moved = a[0] + sx, a[1] + sy, b[0] - sx, b[1] - sy, True
+        if not moved:
+            return at
+    sys.exit(f'the parks do not find room on the {view} map')
 
 
 def pen_places(m, spots, pens):
     """Each pen's place in map units, once per view, moved as little as it takes for a finger to hit it alone: off the park
     names, 34 px from a park dot and 32 px from the next pen."""
     out = {}
-    for view, px in VIEWS.items():
-        def turn(x, y):
-            return [-y * px, x * px] if view == 'phone' else [x * px, y * px]
-        at = {k: turn(*project(p['lat'], p['lon'], m)) for k, p in pens.items()}
-        dots = {k: turn(*r['c']) for k, r in m['routes'].items()}
-        boxes = [label_box(*dots[k], spots[k][view], spots[k]['name'], view == 'wide') for k in dots]
+    for i, view in enumerate(VIEWS):
+        at = {k: turn(*project(p['lat'], p['lon'], m), view) for k, p in pens.items()}
+        dots = park_places(m, spots, view)
+        boxes = [label_box(*dots[k], s['home'][i], map_name(s), view == 'wide') for k, s in spots.items()]
         for _ in range(200):
             moved = False
             for k, a in at.items():
@@ -120,26 +148,67 @@ def pen_places(m, spots, pens):
             if not moved:
                 break
         else:
-            sys.exit(f'the dog pens do not find room on the {view} map: change "{view}" of a park in src/spots.json')
-        for k, (x, y) in at.items():
-            out[k, view] = (y / px, -x / px) if view == 'phone' else (x / px, y / px)
+            sys.exit(f'the dog pens do not find room on the {view} map: change "home" of a park in src/spots.json')
+        for k, a in at.items():
+            out[k, view] = unturn(*a, view)
     return out
 
 
-def map_marks(m, spots, pens, lang, guide=False):
-    """The park dots with their names and the dog pens' paws, as buttons over the map (links into the lists on the pens page)."""
+def map_name(s):
+    return s.get('short', s['name'])
+
+
+def style(places, k):
+    return 'style="' + ';'.join(f'--{v}x:{places[k, view][0]:.1f};--{v}y:{places[k, view][1]:.1f}' for v, view in zip(('', 't', 'w'), VIEWS)) + '"'
+
+
+def pen_marks(m, spots, pens, lang, link=False):
+    """The dog pens' paws over the map: buttons that open the card, or links into the list on the pens page."""
     places, out = pen_places(m, spots, pens), []
     for k, p in pens.items():
-        (x, y), (tx, ty), (wx, wy) = (places[k, v] for v in VIEWS)
-        what = f'class="pen" style="--x:{x:.1f};--y:{y:.1f};--tx:{tx:.1f};--ty:{ty:.1f};--wx:{wx:.1f};--wy:{wy:.1f}" aria-label="{"Țarc câini" if lang == "ro" else "Dog pen"}: {html.escape(p["name"])}"'
+        what = f'class="pen" {style(places, k)} aria-label="{"Țarc câini" if lang == "ro" else "Dog pen"}: {html.escape(p["name"])}"'
         icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#paw"/></svg>'
-        out.append(f'<a href="#{k}" {what}>{icon}</a>' if guide else f'<button type="button" data-p="{k}" {what}>{icon}</button>')
-    for k, r in m['routes'].items():
-        s, (x, y) = spots[k], r['c']
-        what = f'class="spot p-{s["phone"]} t-{s["tablet"]} w-{s["wide"]}" style="--x:{x};--y:{y}"'
-        text = f'<i></i><span><b>{html.escape(s["name"])}</b> <small>{s[lang]["dur"]}, {s["price"]} lei</small></span>'
-        out.append(f'<a href="#parc-{k}" {what}>{text}</a>' if guide else f'<button type="button" data-k="{k}" {what}>{text}</button>')
+        out.append(f'<a href="#{k}" {what}>{icon}</a>' if link else f'<button type="button" data-k="{k}" {what}>{icon}</button>')
     return '\n'.join(out)
+
+
+def park_marks(m, spots, lang, sides='home', link=''):
+    """The parks' dots with their names; `sides` says where each name stands per view ("home" or "all" in src/spots.json).
+    With `link` (the parks page's path) they lead to the park there instead of opening the card."""
+    places = {(k, view): unturn(*a, view) for view in VIEWS for k, a in park_places(m, spots, view, 40 if sides == 'all' else 0).items()}
+    out = []
+    for k, s in spots.items():
+        off = ''.join(f' off-{v[0]}' for v in s.get('edge', {}))
+        what = f'class="spot {" ".join(f"{v[0]}-{side}" for v, side in zip(VIEWS, s[sides]))}{off}" {style(places, k)}'
+        text = (f'<i>{ARROW if off else ""}</i><span><b>{html.escape(map_name(s))}</b> <small>{s[lang]["dur"]}, {s["price"]} lei</small></span>')
+        out.append(f'<a href="{link}#parc-{k}" {what}>{text}</a>' if link else f'<button type="button" data-k="{k}" {what}>{text}</button>')
+    return '\n'.join(out)
+
+
+def area_name(a, lang):
+    return a if lang == 'ro' else AREA_EN.get(a, a)
+
+
+def hello(s, lang):
+    """The WhatsApp message of a walk in this park."""
+    t = s[lang]
+    return (f'Bună! Aș vrea o plimbare {t.get("in", "în " + s["name"])} ({t["dur"]}).' if lang == 'ro'
+            else f"Hi! I'd like a walk {t.get('in', 'in ' + s['name'])} ({t['dur']}).")
+
+
+def card_texts(spots, pens, lang, photos):
+    """What the map's card says about each park and pen, for the script in page.html."""
+    ro = lang == 'ro'
+    out = {k: {'name': s['name'], 'tags': ', '.join([area_name(s['area'], lang), *s[lang]['tags']]), 'desc': s[lang]['desc'],
+               'price': s['price'], 'dur': s[lang]['dur'], 'hi': hello(s, lang),
+               **({'photo': 'foto' if ro else 'photo'} if f'{k}-1' in photos else {})} for k, s in spots.items()}
+    for k, p in pens.items():
+        n, a = p['name'], area_name(p['area'], lang)
+        out[k] = ({'name': f'Țarc câini · {n}', 'tags': f'{a}, țarc împrejmuit, fără lesă', 'hi': f'Bună! Aș vrea o plimbare cu alergare în țarcul de câini ({n}).',
+                   'desc': 'Spațiu împrejmuit al primăriei, unde câinele aleargă liber. Îl includ în plimbare, la cerere.'} if ro else
+                  {'name': f'Dog pen · {n}', 'tags': f'{a}, fenced, off-leash', 'hi': f"Hi! I'd like a walk with off-leash time in the dog pen ({n}).",
+                   'desc': 'A fenced city area where your dog runs free. I add it to a walk on request.'})
+    return json.dumps(out, ensure_ascii=False)
 
 
 def map_routes(m, walk):
@@ -157,7 +226,7 @@ def map_routes(m, walk):
 
 
 def pen_links(pens, lang):
-    return ''.join(f'<li><a href="/{GUIDE[lang]}#{k}">{html.escape(p["name"])}</a></li>' for k, p in sorted(pens.items(), key=lambda kv: kv[1]['name']))
+    return ''.join(f'<li><a href="/{GUIDES["pens"][lang]}#{k}">{html.escape(p["name"])}</a></li>' for k, p in sorted(pens.items(), key=lambda kv: kv[1]['name']))
 
 
 def line(*minutes, more=False):
@@ -187,7 +256,7 @@ def jsonld(lang, url):
     }, ensure_ascii=False)
 
 
-GUIDE = {'ro': 'tarcuri-caini-cluj/', 'en': 'en/dog-parks-cluj/'}  # the dog pens and parks page
+GUIDES = {'pens': {'ro': 'tarcuri-caini-cluj/', 'en': 'en/dog-parks-cluj/'}, 'parks': {'ro': 'parcuri-caini-cluj/', 'en': 'en/parks-for-dog-walks-cluj/'}}
 AREA_EN = {'Centru': 'Centre'}
 
 
@@ -195,38 +264,50 @@ def maps_link(p):
     return f'https://www.google.com/maps/search/?api=1&query={p["lat"]},{p["lon"]}'
 
 
-def guide_parts(spots, pens, lang):
-    """The pens grouped by area and the parks, as lists."""
-    by_area = {}
-    for k, p in pens.items():
-        by_area.setdefault(p['area'], []).append((k, p))
+def by_area(items, lang):
+    """[(area's name, [(key, item), ...]), ...], both in alphabetical order."""
+    out = {}
+    for k, x in sorted(items.items(), key=lambda kv: kv[1]['name']):
+        out.setdefault(area_name(x['area'], lang), []).append((k, x))
+    return sorted(out.items(), key=lambda kv: kv[0].translate(PLAIN))
+
+
+PLAIN = str.maketrans('ĂÂÎȘȚăâîșț', 'AAISTaaist')
+
+
+def pen_list(pens, lang):
     approx = 'poziție aproximativă' if lang == 'ro' else 'approximate position'
     nav = 'Deschide în Google Maps' if lang == 'ro' else 'Open in Google Maps'
-    areas = ''.join(
-        f'<div class="area"><h3>{html.escape(a if lang == "ro" else AREA_EN.get(a, a))}</h3><ul>'
+    return ''.join(
+        f'<div class="area"><h3>{html.escape(a)}</h3><ul>'
         + ''.join(f'<li id="{k}"><b>{html.escape(p["name"])}</b><a href="{maps_link(p)}" target="_blank" rel="noopener">{nav}</a>'
                   + (f'<small>{approx}</small>' if 'osm' not in p else '')
-                  + (f'<span class="note">{html.escape(p["notes"][lang])}</span>' if p.get('notes') else '') + '</li>'
-                  for k, p in sorted(ps, key=lambda kp: kp[1]['name']))
-        + '</ul></div>' for a, ps in sorted(by_area.items()))
-    parks = []
-    for k, s in spots.items():
+                  + (f'<span class="note">{html.escape(p["notes"][lang])}</span>' if p.get('notes') else '') + '</li>' for k, p in ps)
+        + '</ul></div>' for a, ps in by_area(pens, lang))
+
+
+def park_list(spots, lang):
+    def one(k, s):
         t = s[lang]
-        hi = (f'Bună! Aș vrea o plimbare în {s["name"]} ({t["dur"]}).' if lang == 'ro'
-              else f"Hi! I'd like a walk in {s['name']} ({t['dur']}).")
-        parks.append(f'<article class="pk" id="parc-{k}"><img src="/img/{k}-1.webp" width="720" height="720" loading="lazy" alt="{html.escape(s["name"])}">'
-                     f'<div><h3>{html.escape(s["name"])}</h3><p class="tags">{", ".join(html.escape(x) for x in t["tags"])}</p>'
-                     f'<p>{html.escape(t["desc"])}</p><p class="meta"><b>{s["price"]} lei</b> / {t["dur"]}</p>'
-                     f'<a class="btn dark" href="{html.escape(wa(hi))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>'
-                     f'{"Vreau o plimbare aici" if lang == "ro" else "Book a walk here"}</a></div></article>')
-    return areas, ''.join(parks)
+        return (f'<article class="pk" id="parc-{k}"><h4>{html.escape(s["name"])}</h4><p class="tags">{html.escape(", ".join(t["tags"]))}</p>'
+                f'<p>{html.escape(t["desc"])}</p><p class="meta"><b>{s["price"]} lei</b> / {t["dur"]}</p>{line(int(t["dur"].split()[0]))}'
+                f'<a class="btn dark" href="{html.escape(wa(hello(s, lang)))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>'
+                f'{"Vreau o plimbare aici" if lang == "ro" else "Book a walk here"}</a></article>')
+    return ''.join(f'<div class="area"><h3>{html.escape(a)}</h3>{"".join(one(k, s) for k, s in ps)}</div>' for a, ps in by_area(spots, lang))
 
 
-def guide_jsonld(lang, url, home):
+def guide_jsonld(name, url, home):
     return json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Four Paws Cluj', 'item': home},
-        {'@type': 'ListItem', 'position': 2, 'name': 'Țarcuri și parcuri pentru câini' if lang == 'ro' else 'Dog pens and parks', 'item': url},
+        {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url},
     ]}, ensure_ascii=False)
+
+
+def fill(template, vals):
+    """@@NAME@@ marks become values, also the marks inside a value."""
+    while '@@' in template:
+        template = re.sub(r'@@(\w+)@@', lambda x: vals[x.group(1)], template)
+    return template
 
 
 def add_previews(page, previews):
@@ -277,61 +358,63 @@ def build():
     spots = json.loads(read('src', 'spots.json'))
     pens = json.loads(read('src', 'pens.json'))
     previews = json.loads(read('src', 'previews.json'))
-    missing = sorted({f'{k}-{i}' for k in spots for i in (1, 2, 3)} - set(previews))
-    if missing:
-        sys.exit(f'no preview for {missing}: run python3 -I tools/images/previews.py')
-    if set(spots) != set(m['routes']):
-        sys.exit(f'spots.json {sorted(spots)} and map.json routes {sorted(m["routes"])} differ')
+    main = {k: s for k, s in spots.items() if 'home' in s}  # the parks on the home page's map, each with a walk drawn
+    if set(main) != set(m['routes']):
+        sys.exit(f'the parks with "home" in spots.json {sorted(main)} and map.json routes {sorted(m["routes"])} differ')
     check_map_images(m)
     tpl = read('src', 'page.html')
     gtpl = read('src', 'guide.html')
+    def part(name):
+        return re.search(rf'<!-- {name} -->\n(.*?)<!-- /{name} -->', tpl, re.S).group(1)
     css = re.search(r'<style>\n(:root.*?)</style>', tpl, re.S).group(1)
-    bar = re.search(r'<!-- bar -->\n(.*?)<!-- /bar -->', tpl, re.S).group(1)
     fonts = re.search(r'<!-- fonts -->.*?<!-- /fonts -->', tpl, re.S).group(0)
     symbols = re.search(r'<svg width="0" height="0".*?</svg>', tpl, re.S).group(0)
+    frames = {}  # the two guide pages: "name: text" lines, an empty line, then <main>
+    for name in GUIDES:
+        head, body = read('src', name + '.html').split('\n\n', 1)
+        frames[name] = {**{k.upper(): v for k, v in (x.split(': ', 1) for x in head.split('\n'))}, 'MAIN': body}
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(os.path.join(ROOT, 'src', 'static'), OUT)
-    for lang, path in (('ro', ''), ('en', 'en/')):
-        url = f'{SITE}/{path}'
-        hello = 'Bună ziua! Aș vrea o întâlnire pentru a discuta despre animalul meu.' if lang == 'ro' else "Hello! I'd like to meet to talk about my pet."
-        vals = {
-            'URL': url, 'SITE': SITE, 'ROOT': '/', 'HOME': '/' + path,
-            'OTHER': '/en/' if lang == 'ro' else '/', 'WA': html.escape(wa(hello)),
-            'WAVISIT': html.escape(wa('Bună! Aș vrea o vizită la domiciliu pentru animalul meu.' if lang == 'ro'
-                                      else "Hi! I'd like a home visit for my pet.")),
-            'FBREVIEW': html.escape(FB_REVIEW), 'FBICON': ICONS['Facebook'],
-            'VIEWBOX': ' '.join(map(str, VIEWBOX)), 'ROUTES': map_routes(m, True), 'MARKS': map_marks(m, spots, pens, lang),
-            'PENLINKS': pen_links(pens, lang), 'PENSJSON': json.dumps(pens, ensure_ascii=False), 'PAW': PAW, 'SOCIALLINKS': social_links(),
-            'SPOTSJSON': json.dumps(spots, ensure_ascii=False),
-            'PREVIEWSJSON': json.dumps({k: v for k, v in previews.items() if k.rsplit('-', 1)[0] in spots}), 'JSONLD': jsonld(lang, url),
-            'MAPW': ' '.join(map(str, MAP_WIDTHS)),
-            'L30': line(30), 'L60': line(60), 'L90': line(90), 'L6060': line(60, 60), 'LMORE': line(60, more=True),
-            'YEAR': str(datetime.date.today().year), 'GUIDE': '/' + GUIDE[lang],
-        }
-        page = pick(tpl, lang)
-        page = re.sub(r'@@(\w+)@@', lambda x: vals[x.group(1)], page)
-        page = pictures(add_previews(page, previews))
-        page = add_counter(page, '/' + path)
+    def write(path, page):
+        page = add_counter(pictures(add_previews(page, previews)), '/' + path)
         os.makedirs(os.path.join(OUT, path), exist_ok=True)
         with open(os.path.join(OUT, path, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(page)
         print(f'{path or "/"}index.html  {len(page.encode()) // 1024} KB')
-        gpath = GUIDE[lang]
-        areas, parks = guide_parts(spots, pens, lang)
-        gvals = {**vals, 'URL': f'{SITE}/{gpath}', 'OTHER': '/' + GUIDE['en' if lang == 'ro' else 'ro'],
-                 'JSONLD': guide_jsonld(lang, f'{SITE}/{gpath}', url), 'CSS': pick(css, lang), 'FONTS': fonts, 'BAR': re.sub(r'@@WA@@', vals['WA'], pick(bar, lang)),
-                 'SYMBOLS': re.sub(r'@@PAW@@', PAW, symbols), 'ROUTES': map_routes(m, False), 'MARKS': map_marks(m, spots, pens, lang, guide=True),
-                 'AREAS': areas, 'PARKS': parks, 'NPENS': str(len(pens)), 'NPARKS': str(len(spots))}
-        gpage = re.sub(r'@@(\w+)@@', lambda x: gvals[x.group(1)], pick(gtpl, lang))
-        gpage = pictures(add_previews(gpage, previews))
-        gpage = add_counter(gpage, '/' + gpath)
-        os.makedirs(os.path.join(OUT, gpath), exist_ok=True)
-        with open(os.path.join(OUT, gpath, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(gpage)
-        print(f'{gpath}index.html  {len(gpage.encode()) // 1024} KB')
+    for lang, path in (('ro', ''), ('en', 'en/')):
+        url, other = f'{SITE}/{path}', 'en' if lang == 'ro' else 'ro'
+        general = 'Bună ziua! Aș vrea o întâlnire pentru a discuta despre animalul meu.' if lang == 'ro' else "Hello! I'd like to meet to talk about my pet."
+        vals = {
+            'URL': url, 'SITE': SITE, 'ROOT': '/', 'HOME': '/' + path,
+            'OTHER': '/en/' if lang == 'ro' else '/', 'WA': html.escape(wa(general)),
+            'WAVISIT': html.escape(wa('Bună! Aș vrea o vizită la domiciliu pentru animalul meu.' if lang == 'ro'
+                                      else "Hi! I'd like a home visit for my pet.")),
+            'FBREVIEW': html.escape(FB_REVIEW), 'FBICON': ICONS['Facebook'],
+            'VIEWBOX': ' '.join(map(str, VIEWBOX)), 'ROUTES': map_routes(m, True),
+            'MARKS': pen_marks(m, main, pens, lang) + park_marks(m, main, lang), 'MARKSJSON': card_texts(main, pens, lang, previews),
+            'PENLINKS': pen_links(pens, lang), 'PAW': PAW, 'SOCIALLINKS': social_links(),
+            'PREVIEWSJSON': json.dumps({k: v for k, v in previews.items() if k.rsplit('-', 1)[0] in main}), 'JSONLD': jsonld(lang, url),
+            'MAPW': ' '.join(map(str, MAP_WIDTHS)),
+            'L30': line(30), 'L60': line(60), 'L90': line(90), 'L6060': line(60, 60), 'LMORE': line(60, more=True),
+            'YEAR': str(datetime.date.today().year), 'GUIDE': '/' + GUIDES['pens'][lang], 'PARKSPAGE': '/' + GUIDES['parks'][lang],
+        }
+        write(path, fill(pick(tpl, lang), vals))
+        parks_page = '/' + GUIDES['parks'][lang]
+        own = {
+            'pens': {'ROUTES': map_routes(m, False), 'MARKS': pen_marks(m, main, pens, lang, link=True) + park_marks(m, main, lang, link=parks_page),
+                     'AREAS': pen_list(pens, lang), 'SCRIPT': "<script>new IntersectionObserver(([e]) => document.getElementById('bar').classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.g-head'));</script>"},
+            'parks': {'MARKS': park_marks(m, spots, lang, 'all'), 'MARKSJSON': card_texts(spots, {}, lang, ()), 'PREVIEWSJSON': '{}',
+                      'PARKS': park_list(spots, lang), 'CARD': pick(part('card'), lang), 'SCRIPT': part('map script')},
+        }
+        for name, sibling in (('pens', 'parks'), ('parks', 'pens')):
+            gpath, frame = GUIDES[name][lang], {k: pick(v, lang) for k, v in frames[name].items()}
+            write(gpath, fill(pick(gtpl, lang), {
+                **vals, **frame, **own[name], 'URL': f'{SITE}/{gpath}', 'OTHER': '/' + GUIDES[name][other], 'PATHRO': GUIDES[name]['ro'], 'PATHEN': GUIDES[name]['en'],
+                'SIBLING': '/' + GUIDES[sibling][lang], 'SIBLINGNAME': pick(frames[sibling]['CRUMB'], lang), 'JSONLD': guide_jsonld(frame['CRUMB'], f'{SITE}/{gpath}', url),
+                'CSS': pick(css, lang), 'FONTS': fonts, 'BAR': pick(part('bar'), lang), 'SYMBOLS': symbols, 'NPENS': str(len(pens)), 'NPARKS': str(len(spots))}))
     today = datetime.date.today().isoformat()
     urls = ''
-    for pair in (('', 'en/'), (GUIDE['ro'], GUIDE['en'])):
+    for pair in (('', 'en/'), *((g['ro'], g['en']) for g in GUIDES.values())):
         alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}/{p}"/>' for h, p in zip(('ro', 'en'), pair))
         urls += ''.join(f'<url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod>{alt}</url>' for p in pair)
     with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:

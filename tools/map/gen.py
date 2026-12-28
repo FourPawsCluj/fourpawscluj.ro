@@ -131,7 +131,8 @@ def loop(r, scale, n=40):
         sm.append(((a[0]+2*b[0]+c[0])/4, (a[1]+2*b[1]+c[1])/4))
     return fmt(sm, True), (cx, cy)
 
-# walk spots: city parks only (Dan does not walk in Hoia or Făget forests)
+# walk spots: the main walks, the ones on the home page's map (the other parks have only a place, in src/spots.json);
+# city parks only (Dan does not walk in Hoia or Făget forests)
 spots = [
   ('central', 'Parcul Central Simion Bărnuțiu', 0.72),
   ('babes', 'Parcul Sportiv Universitar prof. dr. Iuliu Hațieganu', 0.72),
@@ -141,6 +142,7 @@ spots = [
   ('vlaicu', 'Parcul Aurel Vlaicu', 0.72),
   ('detunata', 'Parcul Detunata', 0.72),
   ('colina', 'Parcul Colina', 0.72),
+  ('padurea', 'Parcul Tineretului - Pădurea Clujenilor', 0.72),
 ]
 routes = {}
 for key, name, sc in spots:
@@ -151,16 +153,17 @@ for key, name, sc in spots:
     routes[key] = {'d': d, 'c': [round(c[0],1), round(c[1],1)]}
     print(key, 'centre', [round(c[0]), round(c[1])])
 
-# riverside walk: an open path along the Someș, in Grigorescu, west of Parcul Rozelor
-X0, X1 = 130, 295
+# riverside walk: an open path along the Someș on the Grigorescu (north) bank, where the paths are; the dot stands at its
+# west part, off the dots of Parcul Rozelor and Parcul Babeș
+X0, X1 = 218, 372
 riv = max((geom(e['geometry']) for e in load('river') if e.get('tags',{}).get('name') == 'Someșul Mic'),
           key=lambda g: sum(1 for x, y in g if X0 <= x <= X1))
 seg = [(x, y) for x, y in riv if X0 <= x <= X1]
 if seg[0][0] > seg[-1][0]: seg.reverse()
 seg = dp(seg, 1.5)
-seg = [seg[0]] + [((a[0]+2*b[0]+c[0])/4, (a[1]+2*b[1]+c[1])/4 + 7) for a, b, c in zip(seg, seg[1:], seg[2:])] + [seg[-1]]
-seg[0] = (seg[0][0], seg[0][1] + 7); seg[-1] = (seg[-1][0], seg[-1][1] + 7)
-mid = seg[len(seg)//2]
+seg = [seg[0]] + [((a[0]+2*b[0]+c[0])/4, (a[1]+2*b[1]+c[1])/4 - 7) for a, b, c in zip(seg, seg[1:], seg[2:])] + [seg[-1]]
+seg[0] = (seg[0][0], seg[0][1] - 7); seg[-1] = (seg[-1][0], seg[-1][1] - 7)
+mid = min(seg, key=lambda p: abs(p[0] - 240))
 routes['somes'] = {'d': fmt(seg), 'c': [round(mid[0],1), round(mid[1],1)], 'open': True}
 print('somes centre', [round(mid[0]), round(mid[1])], 'points', len(seg))
 json.dump({'w': W, 'h': round(H,1), 'layers': layers, 'routes': routes}, open(OUT,'w'), ensure_ascii=False)

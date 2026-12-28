@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{Țarcuri câini în Cluj-Napoca: @@NPENS@@ pe hartă · Four Paws Cluj||Dog parks in Cluj-Napoca: @@NPENS@@ fenced, off-leash places · Four Paws Cluj}}</title>
-<meta name="description" content="{{Țarcurile pentru câini din Cluj-Napoca, în @@NPENS@@ locuri, pe hartă și pe cartiere, cu link Google Maps. Plus @@NPARKS@@ parcuri bune de plimbare cu câinele.||Fenced, off-leash dog parks in Cluj-Napoca: @@NPENS@@ places on a map and by neighbourhood, each with a Google Maps link. Plus @@NPARKS@@ parks for a dog walk.}}">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESCRIPTION@@">
 <link rel="canonical" href="@@URL@@">
-<link rel="alternate" hreflang="ro" href="@@SITE@@/tarcuri-caini-cluj/">
-<link rel="alternate" hreflang="en" href="@@SITE@@/en/dog-parks-cluj/">
-<link rel="alternate" hreflang="x-default" href="@@SITE@@/tarcuri-caini-cluj/">
+<link rel="alternate" hreflang="ro" href="@@SITE@@/@@PATHRO@@">
+<link rel="alternate" hreflang="en" href="@@SITE@@/@@PATHEN@@">
+<link rel="alternate" hreflang="x-default" href="@@SITE@@/@@PATHRO@@">
 <meta name="theme-color" content="#CBF595">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,8 +19,8 @@
 <meta property="og:site_name" content="Four Paws Cluj">
 <meta property="og:locale" content="{{ro_RO||en_GB}}">
 <meta property="og:url" content="@@URL@@">
-<meta property="og:title" content="{{Țarcuri pentru câini în Cluj-Napoca: hartă||Dog parks in Cluj-Napoca: fenced, off-leash, on a map}}">
-<meta property="og:description" content="{{Toate cele @@NPENS@@ țarcuri pentru câini din oraș, pe hartă și pe cartiere.||All @@NPENS@@ fenced, off-leash dog parks in the city, on a map and by neighbourhood.}}">
+<meta property="og:title" content="@@OGTITLE@@">
+<meta property="og:description" content="@@OGDESCRIPTION@@">
 <meta property="og:image" content="@@SITE@@/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,16 +39,17 @@
 .area li{padding:10px 0 4px;border-top:1.5px solid rgba(27,47,4,.22);scroll-margin-top:24px}.area li b{display:block;font-weight:700;line-height:1.25}
 .area li a{display:inline-block;line-height:40px;font-size:16px}.area small{display:inline-block;font-size:14.5px;margin-left:12px}.area li a+small{white-space:nowrap}.area .note{display:block}
 .area li:target{background:var(--lime);box-shadow:0 0 0 8px var(--lime);border-radius:2px;border-color:transparent}
-.parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 32px;margin-top:26px}
-.pk{display:flex;flex-direction:column;scroll-margin-top:20px}.pk img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
-.pk>div{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding-top:14px}.pk h3{font-size:26px}.pk .tags{font-size:15px;margin:2px 0 8px}
-.pk .meta{margin:10px 0 14px}.pk .meta b{font:800 28px/1 "Bricolage Grotesque",sans-serif}.pk .btn{margin-top:auto}
-.pk:target img{outline:6px solid var(--orange)}
+.names .spot small{display:none}
+.pk{break-inside:avoid;padding:14px 0 26px;border-top:1.5px solid rgba(27,47,4,.22);scroll-margin-top:24px}.pk h4{font:800 25px/1.1 "Bricolage Grotesque",Fallback,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.pk .tags{font-size:15.5px;line-height:1.35;margin:4px 0 8px}.pk .meta{margin:12px 0 2px}.pk .meta b{font:800 28px/1 "Bricolage Grotesque",Fallback,sans-serif}.pk .ln{margin-bottom:14px}
+.pk:target{background:var(--lime);box-shadow:0 0 0 10px var(--lime);border-radius:2px;border-color:transparent}
+.parks{columns:300px;column-gap:44px;margin-top:8px}.parks .area{break-inside:auto}.parks .area h3{break-after:avoid;font-size:clamp(30px,3vw,40px);font-family:"Bricolage Condensed","Fallback Condensed",sans-serif;margin-bottom:10px}
+.to{margin-top:20px}
 .ask{padding:56px var(--px) 110px}.ask h2{margin-bottom:8px}.ask .qa{max-width:44em}.ask .qa h3{margin-top:26px;font-size:22px}
 .cta{padding:12px var(--px) 0}.cta p{font-size:18px;max-width:30em;margin:14px 0 20px}
 .cta picture{width:max-content;margin:26px auto 0}.cta img{height:300px;width:auto}
 @media (min-width:900px){.g-head{padding:120px var(--px) 60px}.g-head h1{font-size:min(8.4vw,140px)}.g-head .lead{font-size:20px}.g-map h2{top:34px}
- .parks{grid-template-columns:repeat(3,1fr)}.g-map+.pens{padding-bottom:46px}
+ .names .spot small{display:inline}.g-map+.pens{padding-bottom:46px}
  .g-sec{padding:80px var(--px)}.ask{padding:90px var(--px) 150px}.cta{display:grid;grid-template-columns:1.2fr .8fr;align-items:center}.cta p{font-size:20px}.cta picture{margin:0 auto;align-self:end}.cta img{height:420px}}
 </style>
 </head>
@@ -59,44 +60,15 @@
   <a class="btn hot" href="@@WA@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>{{Programează pe WhatsApp||Book on WhatsApp}}</a>
 </header>
 <div class="g-head">
-  <p class="crumb"><a href="@@HOME@@">Four Paws Cluj</a> › {{Țarcuri și parcuri pentru câini||Dog pens and parks}}</p>
-  <h1>{{Țarcuri și parcuri pentru câini în Cluj-Napoca||Dog pens and parks in Cluj-Napoca}}</h1>
-  <p class="lead">{{Cluj-Napoca are țarcuri publice pentru câini în @@NPENS@@ locuri: spații împrejmuite ale primăriei, nu țarcuri de vânzare, unde câinele aleargă liber, fără lesă. Mai jos sunt toate cele pe care le știm, pe hartă și pe cartiere, fiecare cu link de navigare. Apoi, @@NPARKS@@ parcuri în care merg eu la plimbare cu câinii.||Cluj-Napoca has public dog parks in @@NPENS@@ places: fenced city areas where your dog runs free, off the leash. Below are all the ones we know of, on a map and by neighbourhood, each with directions. Then @@NPARKS@@ parks where I walk dogs.}}</p>
+  <p class="crumb"><a href="@@HOME@@">Four Paws Cluj</a> › @@CRUMB@@</p>
+  <h1>@@H1@@</h1>
+  <p class="lead">@@LEAD@@</p>
 </div>
 
-<main>
-<section class="walks g-map" id="harta">
-  <h2>{{Harta||The map}}</h2>
-  <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="580" alt=""><svg viewBox="@@VIEWBOX@@" aria-hidden="true">@@ROUTES@@</svg></div>
-  <div role="group" aria-label="{{Harta Cluj-Napoca cu țarcurile pentru câini și parcurile||Map of Cluj-Napoca with the dog pens and parks}}">@@MARKS@@</div>
-</section>
-<section class="pens"><div><i><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><use href="#paw"/></svg></i><p>{{Lăbuțele verzi sunt țarcurile; apasă pe una ca să sari la ea în listă. Punctele cu nume sunt parcurile, cu traseul de plimbare portocaliu.||The green paws are the pens; tap one to jump to it in the list. The named dots are the parks, with the orange walk route.}}</p></div></section>
-
-<section class="g-sec" id="tarcuri">
-  <h2>{{Țarcuri pentru câini, pe cartiere||Dog pens by neighbourhood}}</h2>
-  <p>{{Lista e făcută din OpenStreetMap și din lista primăriei. Unde scrie „poziție aproximativă”, țarcul apare doar pe lista primăriei și l-am pus pe hartă după stradă sau parc.||Made from OpenStreetMap and the city hall's list. Where it says "approximate position", the pen is only on the city hall's list and we placed it by its street or park.}}</p>
-  <div class="areas">@@AREAS@@</div>
-</section>
-
-<section class="g-sec paint out-f" id="parcuri">
-  <h2>{{Parcuri bune de plimbare cu câinele||Parks for a dog walk}}</h2>
-  <p>{{Parcurile din Cluj-Napoca în care plimb câinii, cu cât durează tura și cât costă dacă îl plimb eu. Preluarea de acasă și aducerea înapoi sunt incluse.||The Cluj-Napoca parks where I walk dogs, with how long the walk takes and the price if I walk yours. Pickup from home and drop-off are included.}}</p>
-  <div class="parks">@@PARKS@@</div>
-</section>
-
-<section class="ask" id="intrebari">
-  <h2>{{Întrebări||Questions}}</h2>
-  <div class="qa"><div><h3>{{Poți să-mi duci tu câinele la țarc?||Can you take my dog to a pen?}}</h3><p>{{Da. Îl iau de acasă, îl duc la țarcul cel mai apropiat să alerge, apoi îl aduc înapoi. Plimbarea scurtă (30 min) costă 40 lei, cea lungă (60 min) 60 lei, iar prima plimbare, ca să ne cunoaștem, 30 lei. Deplasarea în Cluj-Napoca și Florești e inclusă.||Yes. I pick your dog up at home, take it to the nearest pen to run, then bring it back. A short walk (30 min) is 40 lei, a long one (60 min) 60 lei, and the first walk, to get to know each other, 30 lei. Travel in Cluj-Napoca and Florești is included.}}</p></div><div><h3>{{Lipsește un țarc sau s-a închis unul?||Is a pen missing or closed?}}</h3><p>{{Scrie-mi pe WhatsApp la 0746 048 445 și îl adaug sau îl scot de pe hartă.||Message me on WhatsApp at 0746 048 445 and I'll add it to the map or take it off.}}</p></div><div><h3>{{Ai grijă și de pisici sau alte animale?||Do you look after cats or other pets?}}</h3><p>{{Da, fac <a href="@@HOME@@#vizite">vizite la domiciliu</a> pentru pisici, păsări, iepuri, hamsteri și reptile, de la 40 lei pentru 30 de minute.||Yes, I do <a href="@@HOME@@#vizite">home visits</a> for cats, birds, rabbits, hamsters and reptiles, from 40 lei for 30 minutes.}}</p></div></div>
-</section>
-<section class="cta paint sky-f">
-  <div><h2>{{N-ai timp de plimbare azi?||No time for a walk today?}}</h2><p>{{Îți iau câinele de acasă și ți-l aduc obosit și fericit. Primești poze și un raport pe WhatsApp după fiecare plimbare.||I pick your dog up at home and bring it back tired and happy. You get photos and a report on WhatsApp after every walk.}}</p>
-  <a class="btn hot" href="@@WA@@" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>{{Scrie-ne: 0746 048 445||Message us: 0746 048 445}}</a></div>
-  <x-pic src="cut/dog" widths="480 728" sizes="(min-width:900px) 260px, 190px" width="728" height="1182" loading="lazy" alt="">
-</section>
-</main>
-<footer><div class="socs">@@SOCIALLINKS@@</div>© @@YEAR@@ Four Paws Cluj · Cluj-Napoca · <a href="tel:+40746048445">0746 048 445</a> · <a href="@@HOME@@">{{Plimbări câini și vizite la domiciliu||Dog walking and home visits}}</a> · {{Date hartă||Map data}} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{{contribuitorii OpenStreetMap||OpenStreetMap contributors}}</a> · {{Site făcut de||Website by}} <a href="{{https://northdan.com/produse/four-paws-cluj/||https://northdan.com/en/}}" rel="noopener">Northdan Soft</a></footer>
+@@MAIN@@
+<footer><div class="socs">@@SOCIALLINKS@@</div>© @@YEAR@@ Four Paws Cluj · Cluj-Napoca · <a href="tel:+40746048445">0746 048 445</a> · <a href="@@HOME@@">{{Plimbări câini și vizite la domiciliu||Dog walking and home visits}}</a> · <a href="@@SIBLING@@">@@SIBLINGNAME@@</a> · {{Date hartă||Map data}} © <a href="https://www.openstreetmap.org/copyright" rel="noopener">{{contribuitorii OpenStreetMap||OpenStreetMap contributors}}</a> · {{Site făcut de||Website by}} <a href="{{https://northdan.com/produse/four-paws-cluj/||https://northdan.com/en/}}" rel="noopener">Northdan Soft</a></footer>
 @@BAR@@
 @@SYMBOLS@@
-<script>new IntersectionObserver(([e]) => document.getElementById("bar").classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".g-head"));</script>
+@@SCRIPT@@
 </body>
 </html>

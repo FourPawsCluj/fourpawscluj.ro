@@ -18,10 +18,13 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory _site   # preview at ht
 ```
 
 - `src/page.html`: the one template for both languages. Text is written `{{Romanian||English}}` (works in text, attributes and the CSS); `@@NAME@@` marks values `tools/build.py` fills in (map walks and marks, links, JSON-LD).
-- `src/guide.html`: the dog pens and parks page, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/` (for searches like "țarc câini Cluj"). It takes its fonts, CSS, icons and the bar at the foot from `src/page.html`; the build fills in the map (still, no motion), the pens grouped by neighborhood with Google Maps links, and one card per park from `src/spots.json`. The home page links to it from under the map and the footer.
+- `src/guide.html`: the frame of the two guide pages. It takes its fonts, CSS, icons and the bar at the foot from `src/page.html`. Each page is one file: lines `name: text` for the title, description, H1 and first paragraph, an empty line, then `<main>`. The home page links to both from under the map and the footer, and they link to each other.
+  - `src/pens.html`: the dog pens, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/` (for searches like "țarc câini Cluj"): the map (still) and the pens by neighborhood with Google Maps links.
+  - `src/parks.html`: all parks for a walk, `/parcuri-caini-cluj/` and `/en/parks-for-dog-walks-cluj/` (for searches like "parcuri câini Cluj"): the home page's map, card and script (`<!-- card -->`, `<!-- map script -->` in `src/page.html`) with every park, then the parks by neighborhood.
 - `src/pens.json`: the 16 city dog pens shown as small paws on the map (OSM `leisure=dog_park` + the Primăria list). Optional `"notes": {"ro": …, "en": …}` per pen (fence, water, benches, shade, how busy, from Emilia's visits) shows under the pen on the dog pens page.
 - Visit counting: `GOATCOUNTER` in `tools/build.py` holds the goatcounter.com account name (no cookies, so no cookie banner). Empty means no counter. When set, every WhatsApp and phone link counts its clicks as `whatsapp<page path>` / `telefon<page path>`.
-- `src/spots.json`: the map parks (name, price, where the name stands on the phone and the wide map, RO/EN length, tags, description). Its keys must match the routes in `tools/map/map.json`; the build stops if they differ.
+- `src/spots.json`: all parks: name (`short` on the map), neighborhood (`area`), price, RO/EN length, tags, description, `in` when the WhatsApp message needs other words than "în <name>". `all` and `home` say where the name stands on the phone, tablet and wide map of the parks page and of the home page. Only the main parks have `home`; those have a walk drawn, and their keys must match the routes in `tools/map/map.json` (the build stops if they differ). The others have `lat`, `lon` and `osm`. `edge`: the park is beyond the edge of that view's map, so an arrow stands there.
+- A park goes on the list only when it is public, about a hectare or more (a small one in the centre is fine when it says so), open today by OpenStreetMap plus a second source (city hall, local press), and no rule or sign keeps dogs out. Every line about a park comes from a source; no data from Google Maps, and no photo on the parks page until there are real ones. Left out on 2026-12-28 because dogs are not allowed or it could not be confirmed: Parcul Iuliu Prodan, Parcul Primăverii, Baza Sportivă Gheorgheni, Grădina Mikó, Parcul Bizușa.
 - `src/static/`: copied as is: icons, `og-image.png` (share preview), `site.webmanifest`, `robots.txt`, `404.html`, `CNAME`, `.nojekyll`.
 - Prices are in two places that must agree: the price lists in `src/page.html` and `PRICES` in `tools/build.py` (structured data for Google).
 - `_site/` is never committed; GitHub Actions builds it.
@@ -47,7 +50,7 @@ Release with `tools/release.sh` (from the `main` branch; `--dry-run` builds and 
 - **Cut-outs**: animals and Emilia are `<x-pic src="cut/<name>" widths="…" sizes="…">` in the templates; the build makes a `<picture>` of it. Masters in `src/cutouts/`, sizes by `bash tools/images/cutouts.sh` (see DESIGN.md, Photos).
 - **Speed**: each page under 300 KB before photos (now ~80 KB); photos WebP/AVIF under 120 KB, lazy below the hero.
 - Photos: `src/static/img/{hero,<park>-1..3}.webp`, made by `tools/images/generate.py` (gpt-image-2; key `OPENAI_API_KEY`, Dan uses the one in `~/Documents/dev/products/resortbuggy/.env`). Real photos replace them under the same names.
-- Every photo has a tiny blurred preview in `src/previews.json` (made by `python3 -I tools/images/previews.py`, needs `cwebp`); the build puts it behind each `<img src="/img/…">` and the park card sets it in JS, so a photo still loading shows its preview, not an empty box. Rerun the script after adding or replacing a photo; the build stops if a preview is missing.
+- Every photo has a tiny blurred preview in `src/previews.json` (made by `python3 -I tools/images/previews.py`, needs `cwebp`); the build puts it behind each `<img src="/img/…">` and the map's card sets it in JS, so a photo still loading shows its preview, not an empty box. Rerun the script after adding or replacing a photo; the build stops if a preview is missing.
 
 ## Map data (`tools/map/`)
 
@@ -60,7 +63,7 @@ node tools/map/bake.mjs                                            # draw the ma
 ```
 
 - `fetch.sh`: the Overpass server often answers "at capacity"; the script retries small queries, so give it a few minutes.
-- `gen.py` holds the map area (`LON0…LAT1`) and the walk spots (`spots`). To add a park: add it there with its exact OSM name, regenerate, then add the same key to `src/spots.json`.
+- `gen.py` holds the map area (`LON0…LAT1`) and the walk spots (`spots`). To add a main park: add it there with its exact OSM name, regenerate, then give the same key a `home` in `src/spots.json`. A park for the parks page alone needs only `src/spots.json`.
 
 ## Images
 
@@ -69,4 +72,4 @@ node tools/map/bake.mjs                                            # draw the ma
 
 ## Check before pushing
 
-At 1360px, 768px, 390px and 320px wide, on `/`, `/en/`, `/tarcuri-caini-cluj/` and `/en/dog-parks-cluj/`: no horizontal scroll, walks draw, every park and pen opens its card and the page does not move, WhatsApp links carry the right language, no console errors.
+At 1360px, 768px, 390px and 320px wide, on `/`, `/tarcuri-caini-cluj/`, `/parcuri-caini-cluj/` and their English pages: no horizontal scroll, walks draw, every park and pen opens its card and the page does not move, WhatsApp links carry the right language, no console errors.
