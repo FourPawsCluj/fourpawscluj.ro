@@ -81,9 +81,11 @@ p{text-wrap:pretty}
 .plane{position:absolute;width:calc(1000*var(--u));height:calc(630*var(--u));transform-origin:0 0;transform:rotate(90deg);left:var(--l);top:var(--t)}
 .plane img,.plane>svg{position:absolute;inset:0;width:100%;height:100%}
 
-.stage{position:relative;height:calc(100svh - var(--bar));min-height:480px;overflow:hidden;background:var(--grass);--d:min(100svh - var(--bar) - 168px - 36vw,121vw,560px);--b:calc(112px - var(--d)*.052)}
+/* --sh: the height of the window over the bar. The script in .hero keeps it as it was at the first draw: in the browser of
+   Messenger, Instagram or Facebook the window itself grows when their bars shrink, and svh with it */
+.hero{--sh:calc(100vh - var(--bar))}@supports (height:1svh){.hero{--sh:calc(100svh - var(--bar))}}
+.stage{position:relative;height:var(--sh);min-height:480px;overflow:hidden;background:var(--grass);--d:max(200px,min(var(--sh) - 168px - 36vw,121vw,560px));--b:calc(112px - var(--d)*.052)}
 .stage .plane{--u:.3551vw;--l:calc(43.6vw + 293*var(--u));--t:-34vw}
-@supports (height:1svh){.stage{--d:max(200px,min(100svh - var(--bar) - 168px - 36vw,121vw,560px))}}
 h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||17.6}}vw}h1 span{display:block}
 .dog{position:absolute;z-index:3;left:-6px;bottom:var(--b);height:var(--d);width:auto;aspect-ratio:728/1182;transform-origin:50% 100%;animation:come .8s cubic-bezier(.16,1,.3,1) both}
 .stage .cat{position:absolute;z-index:3;right:16px;bottom:102px;height:calc(var(--d)*.46);width:auto;aspect-ratio:632/1239}
@@ -177,8 +179,8 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 @media (min-width:640px){
   :root{--px:40px}
   .plane{transform:none}
-  .stage .plane{--u:max(.1112vw,.1787svh);--l:calc(-60*var(--u));--t:calc(-50*var(--u))}
-  .stage{--d:max(270px,min(100svh - var(--bar) - 168px - 200px,560px))}h1{font-size:min({{16||14}}vw,112px)}
+  .stage .plane{--u:max(.1112vw,var(--sh)*.001787);--l:calc(-60*var(--u));--t:calc(-50*var(--u))}
+  .stage{--d:max(270px,min(var(--sh) - 368px,560px))}h1{font-size:min({{16||14}}vw,112px)}
   .stage .cat{right:12vw}.two a{padding-left:var(--px)}.two .in{padding-left:24px}.dog{left:8vw}.leash:not(.w){width:calc(8vw + 6px + var(--d)*.134)}.leash:not(.w){display:none}
   .walks{height:calc(560*var(--u));--u:.14vw;--x0:130;--off:0px}
   .walks .plane{--l:calc(var(--x0)*-1*var(--u));--t:0px}
@@ -200,9 +202,9 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
   .bar{inset:auto 24px 24px auto;height:auto;padding:8px;border-radius:40px;box-shadow:0 8px 28px rgba(27,47,4,.24);transform:translateY(130px);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility 0s .3s}.bar.show{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.16,1,.3,1)}.bar .tel{display:none}.bar .btn{padding:0 22px;font-size:17px}
   .top{padding:20px var(--px)}.top nav{display:none;gap:24px;margin-right:18px}.top nav a{font-weight:700;font-size:17px;text-decoration:none;line-height:44px}.top nav a:hover{text-decoration:underline}.top .btn{display:inline-flex;margin-left:24px;font-size:17px}.lang{font-size:17px}.logo{font-size:23px}
   .hero{position:relative}
-  .stage{height:clamp(660px,100svh,1100px);--d:min(max(100svh,660px) - 144px,900px,52.5vw)}
-  h1{top:16.9svh;top:clamp(110px,16.9svh,170px);--f:min({{10.9||8.5}}vw,180px);font-size:var(--f);letter-spacing:-.004em;line-height:.92}
-  .intro{position:absolute;z-index:2;left:var(--px);top:calc(clamp(110px,16.9svh,170px) + min({{10.9||8.5}}vw,180px)*1.84 + 44px);width:min(520px,38vw);padding:0;font-size:min(20px,1.5vw);line-height:1.5;text-shadow:0 0 4px #DDF8B6,0 0 4px #DDF8B6,0 0 8px #DDF8B6}
+  .stage{height:clamp(660px,var(--sh),1100px);--d:min(max(var(--sh),660px) - 144px,900px,52.5vw)}
+  h1{top:clamp(110px,var(--sh)*.169,170px);--f:min({{10.9||8.5}}vw,180px);font-size:var(--f);letter-spacing:-.004em;line-height:.92}
+  .intro{position:absolute;z-index:2;left:var(--px);top:calc(clamp(110px,var(--sh)*.169,170px) + min({{10.9||8.5}}vw,180px)*1.84 + 44px);width:min(520px,38vw);padding:0;font-size:min(20px,1.5vw);line-height:1.5;text-shadow:0 0 4px #DDF8B6,0 0 4px #DDF8B6,0 0 8px #DDF8B6}
   .dog{left:auto;right:21.5vw}
   .stage{--b:calc(118px - var(--d)*.069)}.stage .cat{right:7vw;height:calc(var(--d)*.437);bottom:102px}
   .leash.w{left:auto;right:calc(21.5vw + var(--d)*.499);width:calc(var(--d)*.41);height:calc(var(--d)*.37);bottom:calc(var(--b) + var(--d)*.752);stroke-width:12}
@@ -240,6 +242,23 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 </header>
 
 <div class="hero">
+  <script>
+  // measures --sh (see the CSS) once, and again only when the width changes: the phone is turned
+  (hero => {
+    let width;
+    const measure = () => {
+      if (width === document.documentElement.clientWidth) return;
+      hero.style.removeProperty("--sh");
+      const ruler = hero.appendChild(document.createElement("i"));
+      ruler.style.cssText = "position:absolute;visibility:hidden;height:var(--sh)";
+      const height = ruler.getBoundingClientRect().height;
+      ruler.remove();
+      if (height) { hero.style.setProperty("--sh", height + "px"); width = document.documentElement.clientWidth; }
+    };
+    measure();
+    addEventListener("resize", measure);
+  })(document.querySelector(".hero"));
+  </script>
   <div class="stage">
     <div class="plane"><x-pic src="paint/map" widths="@@MAPW@@" sizes="(min-width:640px) 112vw, 150vw" width="1000" height="630" alt=""></div>
     <h1>{{Cluj, văzut <span>de la 30&nbsp;cm.</span>||Cluj, seen <span>from 30&nbsp;cm up.</span>}}</h1>
@@ -414,7 +433,13 @@ addEventListener("keydown", e => {
   const back = card.contains(document.activeElement) && map.querySelector("button.on");
   close(); if (back) back.focus({preventScroll: true});
 });
-addEventListener("resize", () => { const on = map.querySelector("button.on"); if (on) place(on); });
+// only when the phone is turned: the bars of a browser change the height alone, and the card stays
+let width = document.documentElement.clientWidth;
+addEventListener("resize", () => {
+  if (width === document.documentElement.clientWidth) return;
+  width = document.documentElement.clientWidth;
+  const on = map.querySelector("button.on"); if (on) place(on);
+});
 
 // on a computer the WhatsApp button at the foot comes in after the first screen
 new IntersectionObserver(([e]) => $("bar").classList.toggle("show", !e.isIntersecting)).observe(document.querySelector(".stage,.g-head"));

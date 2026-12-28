@@ -13,15 +13,21 @@
 @font-face{font-family:"Bricolage Condensed";src:url(/fonts/display.woff2);font-weight:800}
 @font-face{font-family:"DM Sans";src:url(/fonts/text.woff2);font-weight:400}
 @font-face{font-family:"DM Sans";src:url(/fonts/bold.woff2);font-weight:700}
-body{margin:0;min-height:100vh;display:grid;place-items:end center;background:#D3F5A4 url(/img/paint/map-1200.webp) 50% 40%/cover;color:#1B2F04;font:18px/1.5 "DM Sans",sans-serif;text-align:center}
+body{margin:0;min-height:var(--h,100vh);display:grid;place-items:end center;background:#D3F5A4 url(/img/paint/map-1200.webp) 50% 40%/cover;color:#1B2F04;font:18px/1.5 "DM Sans",sans-serif;text-align:center}
 main{padding:40px 20px 0}
 h1{font:800 clamp(110px,26vw,220px)/.85 "Bricolage Condensed",sans-serif;margin:0 0 16px}
 p{margin:0 0 18px;text-shadow:0 0 4px #DDF8B6,0 0 4px #DDF8B6,0 0 8px #DDF8B6}
 a{display:inline-block;margin:4px;background:#1B2F04;color:#fff;text-decoration:none;font-weight:700;border-radius:26px;padding:13px 22px}
-img{display:block;height:min(46vh,420px);width:auto;margin:20px auto 0}
+img{display:block;height:min(var(--h,100vh)*.46,420px);width:auto;margin:20px auto 0}
 </style>
 </head>
 <body>
+<script>
+// the height of the window at the first draw, again only when the phone is turned (see .hero in src/page.html)
+let width;
+const measure = () => { const r = document.documentElement; if (width !== r.clientWidth && innerHeight) { width = r.clientWidth; r.style.setProperty("--h", innerHeight + "px"); } };
+measure(); addEventListener("resize", measure);
+</script>
 <main>
 <h1>404</h1>
 <p>Câinele a luat-o pe altă potecă: pagina nu există.<br><span lang="en">The dog took another path: this page doesn't exist.</span></p>
