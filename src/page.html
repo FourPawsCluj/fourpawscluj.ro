@@ -111,7 +111,7 @@ h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||1
 .spot span{position:absolute;white-space:nowrap;line-height:1.12;text-shadow:0 0 3px #DDF8B6,0 0 3px #DDF8B6,0 0 5px #DDF8B6}
 .spot b{display:block;font-weight:700;font-size:15.5px}.spot small{font-size:13.5px}
 .p-r span{left:36px;top:6px}.p-u span{left:36px;top:-12px}.p-l span{right:36px;top:6px;text-align:right}.p-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.p-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.p-s span{left:34px;bottom:34px;transform:translateX(-50%)}.p-e span{right:6px;top:34px;text-align:right}
-@media (max-width:639px){.off-p i{inset:6px}.off-p i svg{display:block;transform:rotate(30deg)}.off-p span{right:42px}}
+@media (max-width:639px){.spot.off-p i{inset:6px}.off-p i svg{display:block;transform:rotate(30deg)}.off-p span{right:42px}}
 .pen svg{width:20px;height:20px;margin:12px;padding:3px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1.5px var(--olive);transition:transform .15s}.pen:hover svg{transform:scale(1.2)}.pen.on svg{background:var(--orange)}
 .card{position:absolute;z-index:5;right:12px;width:214px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(27,47,4,.28);visibility:hidden;opacity:0;transform:scale(.96);transition:opacity .16s,transform .2s cubic-bezier(.16,1,.3,1),visibility 0s .2s}
 .card.open{visibility:visible;opacity:1;transform:none;transition:opacity .16s,transform .2s cubic-bezier(.16,1,.3,1)}
@@ -191,7 +191,7 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
 @media (min-width:640px) and (max-width:899px){
   .t-r span{left:36px;top:6px}.t-u span{left:36px;top:-12px}.spot.t-l span{right:36px;top:6px;text-align:right}.spot.t-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.t-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.t-e span{right:6px;top:34px;text-align:right}
   .spot,.pen{left:calc((var(--tx) - var(--x0))*var(--u));top:calc((var(--ty) + 30)*var(--u))}
-  .off-t i{inset:6px}.off-t i svg{display:block}.spot.off-t span{right:42px}
+  .spot.off-t i{inset:6px}.off-t i svg{display:block}.spot.off-t span{right:42px}
 }
 @media (min-width:900px){
   .w-r span{left:36px;top:6px}.w-u span{left:36px;top:-12px}.spot.w-l span{right:36px;top:6px;text-align:right}.spot.w-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.w-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.w-e span{right:6px;top:34px;text-align:right}
