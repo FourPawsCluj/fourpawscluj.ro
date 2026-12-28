@@ -323,13 +323,13 @@
   "lon": 23.59637,
   "ro": {
    "dur": "30 min",
-   "tags": ["parc mic", "mulți copaci"],
-   "desc": "Parc mic, plin de copaci, printre casele de pe strada Gheorghe Pop de Băsești."
+   "tags": ["parc mic", "copaci"],
+   "desc": "Parc mic, cu copaci, între strada Gheorghe Pop de Băsești și strada Silviu Dragomir."
   },
   "en": {
    "dur": "30 min",
-   "tags": ["small park", "many trees"],
-   "desc": "A small park full of trees, among the houses on Strada Gheorghe Pop de Băsești."
+   "tags": ["small park", "trees"],
+   "desc": "A small park with trees, between Strada Gheorghe Pop de Băsești and Strada Silviu Dragomir."
   }
  },
  "stefan": {
@@ -417,12 +417,12 @@
   "ro": {
    "dur": "30 min",
    "tags": ["copaci bătrâni", "alei în pantă"],
-   "desc": "Grădina din jurul Facultății de Geografie, dăruită orașului de contele Imre Mikó ca să fie parc public."
+   "desc": "Grădina din jurul Facultății de Geografie. Aici a fost prima grădină botanică a Clujului."
   },
   "en": {
    "dur": "30 min",
    "tags": ["old trees", "sloping paths"],
-   "desc": "The garden around the Faculty of Geography, given to the city by Count Imre Mikó to be a public park."
+   "desc": "The garden around the Faculty of Geography. It was once the first botanical garden of Cluj."
   }
  },
  "iulie14": {
@@ -452,13 +452,13 @@
   "lon": 23.63499,
   "ro": {
    "dur": "30 min",
-   "tags": ["1,5 hectare", "lângă stufăriș"],
-   "desc": "La marginea cartierului, lângă pârâul Becaș, cu acces din strada Tulcea. Are și un țarc pentru câini."
+   "tags": ["lângă lac", "stufăriș"],
+   "desc": "La marginea cartierului, lângă Lacul 3, cu acces din strada Tulcea. Are și un țarc pentru câini."
   },
   "en": {
    "dur": "30 min",
-   "tags": ["1.5 hectares", "by the reeds"],
-   "desc": "At the edge of the neighbourhood, near the Becaș stream, off Strada Tulcea. It also has a dog pen."
+   "tags": ["by a lake", "reeds"],
+   "desc": "At the edge of the neighbourhood, by the lake called Lacul 3, off Strada Tulcea. It also has a dog pen."
   }
  },
  "avram": {
@@ -472,12 +472,12 @@
   "ro": {
    "dur": "30 min",
    "tags": ["copaci", "fântână arteziană"],
-   "desc": "Copaci, bănci și fântâna arteziană din jurul Catedralei Mitropolitane. Catedrala e în restaurare."
+   "desc": "Copaci, bănci și o fântână arteziană lângă Catedrala Mitropolitană. Catedrala e în restaurare, iar în jurul ei e șantier."
   },
   "en": {
    "dur": "30 min",
    "tags": ["trees", "fountain"],
-   "desc": "Trees, benches and the fountain around the Orthodox cathedral. The cathedral is being restored."
+   "desc": "Trees, benches and a fountain by the Orthodox cathedral. The cathedral is being restored, with a work site around it."
   }
  }
 }
