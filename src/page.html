@@ -112,7 +112,7 @@ h1{position:absolute;z-index:1;left:var(--px);right:0;top:74px;font-size:{{20||1
 .spot i svg{display:none;width:14px;height:14px;margin:5px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .spot span{position:absolute;white-space:nowrap;line-height:1.12;text-shadow:0 0 3px #DDF8B6,0 0 3px #DDF8B6,0 0 5px #DDF8B6}
 .spot b{display:block;font-weight:700;font-size:15.5px}.spot small{font-size:13.5px}
-.p-r span{left:36px;top:6px}.p-u span{left:36px;top:-12px}.p-l span{right:36px;top:6px;text-align:right}.p-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.p-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.p-s span{left:34px;bottom:34px;transform:translateX(-50%)}.p-e span{right:6px;top:34px;text-align:right}
+.p-r span{left:36px;top:var(--mid,6px)}.p-u span{left:36px;top:-12px}.p-l span{right:36px;top:var(--mid,6px);text-align:right}.p-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.p-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.p-e span{right:6px;top:34px;text-align:right}
 @media (max-width:639px){.spot.off-p i{inset:6px}.off-p i svg{display:block;transform:rotate(30deg)}.off-p span{right:42px}}
 .pen svg{width:20px;height:20px;margin:12px;padding:3px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1.5px var(--olive);transition:transform .15s}.pen:hover svg{transform:scale(1.2)}.pen.on svg{background:var(--orange)}
 .card{position:absolute;z-index:5;right:12px;width:214px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(27,47,4,.28);visibility:hidden;opacity:0;transform:scale(.96);transition:opacity .16s,transform .2s cubic-bezier(.16,1,.3,1),visibility 0s .2s}
@@ -191,12 +191,12 @@ footer a:not(.soc){display:inline-block;padding:3px 0}
   .card{right:auto;width:300px}.card .desc{display:block}.gal img{height:150px}
 }
 @media (min-width:640px) and (max-width:899px){
-  .t-r span{left:36px;top:6px}.t-u span{left:36px;top:-12px}.spot.t-l span{right:36px;top:6px;text-align:right}.spot.t-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.t-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.t-e span{right:6px;top:34px;text-align:right}
+  .t-r span{left:36px;top:var(--mid,6px)}.t-u span{left:36px;top:-12px}.spot.t-l span{right:36px;top:var(--mid,6px);text-align:right}.spot.t-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.t-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.t-e span{right:6px;top:34px;text-align:right}
   .spot,.pen{left:calc((var(--tx) - var(--x0))*var(--u));top:calc((var(--ty) + 30)*var(--u))}
   .spot.off-t i{inset:6px}.off-t i svg{display:block}.spot.off-t span{right:42px}
 }
 @media (min-width:900px){
-  .w-r span{left:36px;top:6px}.w-u span{left:36px;top:-12px}.spot.w-l span{right:36px;top:6px;text-align:right}.spot.w-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.w-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.w-e span{right:6px;top:34px;text-align:right}
+  .w-r span{left:36px;top:var(--mid,6px)}.w-u span{left:36px;top:-12px}.spot.w-l span{right:36px;top:var(--mid,6px);text-align:right}.spot.w-b span{left:50%;top:34px;transform:translateX(-50%);text-align:center}.spot.w-t span{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}.spot.w-e span{right:6px;top:34px;text-align:right}
   :root{--px:56px;--bar:0px}
   body{font-size:18px}.lead{font-size:20px;line-height:1.45}
   .bar{inset:auto 24px 24px auto;height:auto;padding:8px;border-radius:40px;box-shadow:0 8px 28px rgba(27,47,4,.24);transform:translateY(130px);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility 0s .3s}.bar.show{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.16,1,.3,1)}.bar .tel{display:none}.bar .btn{padding:0 22px;font-size:17px}
@@ -390,7 +390,7 @@ function place(mark) {
     card.style.left = "auto";
     card.style.top = Math.max(lo, Math.min(above >= lo ? above : y + 30, hi)) + "px";
   } else {
-    card.style.left = (x + 30 + w < W - 20 ? x + 30 : x - 30 - w) + "px";
+    card.style.left = (x + 30 + w < W - 20 || x - 30 - w < 8 ? Math.min(x + 30, W - w - 8) : x - 30 - w) + "px";
     card.style.top = Math.max(16, Math.min(y - h / 2, H - h - 16)) + "px";
   }
 }

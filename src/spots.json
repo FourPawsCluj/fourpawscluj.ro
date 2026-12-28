@@ -13,8 +13,7 @@
    "dur": "30 min",
    "tags": ["lake", "shady paths", "small & senior dogs"],
    "desc": "The classic loop: around the lake and along the shady paths by the Casino. Quiet early in the morning."
-  },
-  "all": ["l", "l", "l"]
+  }
  },
  "babes": {
   "name": "Parcul Babeș",
@@ -30,8 +29,7 @@
    "dur": "60 min",
    "tags": ["long paths", "by the Someș", "entry ticket"],
    "desc": "Babeș-Bolyai University's sports park, with long shady paths by the Someș river. There is an entry ticket, 8 lei a day."
-  },
-  "all": ["r", "r", "r"]
+  }
  },
  "feroviarilor": {
   "name": "Parcul Feroviarilor",
@@ -47,8 +45,7 @@
    "dur": "30 min",
    "tags": ["by the Someș", "near the centre"],
    "desc": "Five hectares by the Someș, reopened in 2024 after a full makeover. It gets busy; early morning is calmer."
-  },
-  "all": ["l", "r", "r"]
+  }
  },
  "armatura": {
   "name": "Parcul Armătura",
@@ -64,8 +61,7 @@
    "dur": "30 min",
    "tags": ["by the Someș", "young trees"],
    "desc": "A renewed park by the Someș, where the Nadăș stream joins it. Over 200 trees were planted in the makeover and are still young."
-  },
-  "all": ["e", "r", "r"]
+  }
  },
  "iulius": {
   "name": "Iulius Parc",
@@ -81,8 +77,7 @@
    "dur": "30 min",
    "tags": ["lake", "flat", "on a leash"],
    "desc": "Paths around Lake Gheorgheni, on flat ground. Dogs are welcome on a leash; weekends are busy."
-  },
-  "all": ["t", "l", "r"]
+  }
  },
  "vlaicu": {
   "name": "Parcul Aurel Vlaicu",
@@ -99,8 +94,7 @@
    "dur": "60 min",
    "tags": ["next to Expo Transilvania", "long walk"],
    "desc": "A park with hundreds of trees, next to Expo Transilvania. Many neighbours walk their dogs here every day."
-  },
-  "all": ["s", "t", "l"]
+  }
  },
  "detunata": {
   "name": "Parcul Detunata",
@@ -116,8 +110,7 @@
    "dur": "30 min",
    "tags": ["shade", "quiet", "small & senior dogs"],
    "desc": "A quiet neighbourhood park with shade from tall trees. It also has two dog pens."
-  },
-  "all": ["l", "l", "r"]
+  }
  },
  "colina": {
   "name": "Parcul Colina",
@@ -133,8 +126,7 @@
    "dur": "30 min",
    "tags": ["open meadows", "sloping ground"],
    "desc": "Open meadows on a hill at the edge of the neighbourhood, toward the Făget forest."
-  },
-  "all": ["r", "r", "r"]
+  }
  },
  "somes": {
   "name": "Malul Someșului",
@@ -152,8 +144,7 @@
    "tags": ["riverside", "there and back", "energetic dogs"],
    "desc": "Along the Someș in Grigorescu, there and back. Lots to sniff and room to walk at a good pace.",
    "in": "along the Someș riverside"
-  },
-  "all": ["r", "t", "l"]
+  }
  },
  "padurea": {
   "name": "Parcul Tineretului - Pădurea Clujenilor",
@@ -174,8 +165,7 @@
    "dur": "60 min",
    "tags": ["21 hectares", "quiet", "little shade"],
    "desc": "The city's largest public park, on a hill off Bulevardul Muncii. It is usually quiet; the trees are young and give little shade."
-  },
-  "all": ["l", "l", "l"]
+  }
  },
  "cetatuia": {
   "name": "Parcul Cetățuia",
@@ -194,8 +184,7 @@
    "dur": "30 min",
    "tags": ["city view", "climbs"],
    "desc": "On the hill above the centre, among the old fortress walls, with a view over the city. Quiet in the morning, crowded on summer evenings. It also has a dog pen."
-  },
-  "all": ["r", "l", "l"]
+  }
  },
  "rozelor": {
   "name": "Parcul Rozelor",
@@ -213,8 +202,7 @@
    "dur": "30 min",
    "tags": ["by the Someș", "flat"],
    "desc": "By the Someș, with paths that join the riverside promenade. It has a skatepark, sports courts and a dog pen; weekends are crowded."
-  },
-  "all": ["r", "b", "b"]
+  }
  },
  "zorilor": {
   "name": "Parcul Zorilor",
@@ -232,8 +220,7 @@
    "dur": "30 min",
    "tags": ["new park", "young trees"],
    "desc": "A 1.2-hectare park on Strada Observatorului, opened in 2024, with 188 trees planted for it."
-  },
-  "all": ["b", "l", "r"]
+  }
  },
  "lacuri": {
   "name": "Parcul Între Lacuri",
@@ -252,8 +239,7 @@
    "dur": "30 min",
    "tags": ["almost a hectare", "fountain"],
    "desc": "A park of almost a hectare on Strada Streiului, opened in 2020, with 165 trees planted."
-  },
-  "all": ["l", "l", "r"]
+  }
  },
  "caragiale": {
   "name": "Parcul I.L. Caragiale",
@@ -272,7 +258,226 @@
    "dur": "30 min",
    "tags": ["small park", "by the water"],
    "desc": "A small park in the centre, renewed in 2024: the Canalul Morii stream runs in the open again, beside the Roman wall of Napoca."
+  }
+ },
+ "prodan": {
+  "name": "Parcul Iuliu Prodan",
+  "area": "Zorilor",
+  "price": 40,
+  "osm": "way/352855945",
+  "lat": 46.75762,
+  "lon": 23.573,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["copaci înalți", "1,2 km de alei"],
+   "desc": "Trei hectare cu copaci înalți pe strada Gheorghe Dima: parcă ești în pădure."
   },
-  "all": ["r", "r", "r"]
+  "en": {
+   "dur": "30 min",
+   "tags": ["tall trees", "1.2 km of paths"],
+   "desc": "Three hectares of tall trees on Strada Gheorghe Dima; it feels like being in the woods."
+  }
+ },
+ "primaverii": {
+  "name": "Parcul Primăverii",
+  "area": "Mănăștur",
+  "price": 40,
+  "osm": "way/122229787",
+  "lat": 46.75795,
+  "lon": 23.55748,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["în mijlocul cartierului", "alei"],
+   "desc": "Parcul din mijlocul Mănășturului, pe strada Primăverii, cu alei, terenuri de sport și loc de joacă."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["middle of the neighbourhood", "paths"],
+   "desc": "The park in the middle of Mănăștur, on Strada Primăverii, with paths, sports courts and a playground."
+  }
+ },
+ "kovari": {
+  "name": "Parcul Kővári",
+  "area": "Gruia",
+  "price": 40,
+  "osm": "way/43281210",
+  "lat": 46.78224,
+  "lon": 23.57541,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["parc lung și îngust", "lângă calea ferată"],
+   "desc": "Fâșie verde de vreo 350 de metri pe strada Kővári László. Pe aceeași stradă e și un țarc pentru câini."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["long and narrow", "by the railway"],
+   "desc": "A green strip about 350 metres long on Strada Kővári László. There is a dog pen on the same street."
+  }
+ },
+ "narciselor": {
+  "name": "Parcul Narciselor",
+  "area": "Andrei Mureșanu",
+  "price": 40,
+  "osm": "way/363397204",
+  "lat": 46.76186,
+  "lon": 23.59637,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["parc mic", "mulți copaci"],
+   "desc": "Parc mic, plin de copaci, printre casele de pe strada Gheorghe Pop de Băsești."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["small park", "many trees"],
+   "desc": "A small park full of trees, among the houses on Strada Gheorghe Pop de Băsești."
+  }
+ },
+ "stefan": {
+  "name": "Parcul Ștefan cel Mare",
+  "area": "Centru",
+  "price": 40,
+  "osm": "way/55425544",
+  "lat": 46.76934,
+  "lon": 23.59797,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["castani", "umbră"],
+   "desc": "În spatele Teatrului Național, sub castani. I se spunea „Mica Promenadă”."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["chestnut trees", "shade"],
+   "desc": "Behind the National Theatre, under chestnut trees. It used to be called the “Little Promenade”."
+  }
+ },
+ "farmec": {
+  "name": "Parcul Farmec",
+  "area": "Mărăști",
+  "price": 40,
+  "osm": "way/224493490",
+  "lat": 46.78068,
+  "lon": 23.60677,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["parc mic", "lângă apă"],
+   "desc": "Parc mic lângă Canalul Morii, redeschis la sfârșitul lui 2022, cu alei și arbori plantați atunci."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["small park", "by the water"],
+   "desc": "A small park by the Canalul Morii stream, reopened at the end of 2022 with new paths and trees."
+  }
+ },
+ "iris": {
+  "name": "Parcul Iris",
+  "area": "Iris",
+  "price": 40,
+  "osm": "way/31714270",
+  "lat": 46.79236,
+  "lon": 23.60327,
+  "edge": {
+   "phone": [614, 106]
+  },
+  "ro": {
+   "dur": "30 min",
+   "tags": ["parc mic", "refăcut"],
+   "desc": "Parc mic pe strada Iris, refăcut cu alei și arbori noi. Pe unele hărți apare ca Parcul Gheorghe Asachi."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["small park", "renewed"],
+   "desc": "A small park on Strada Iris, renewed with new paths and trees. Some maps call it Parcul Gheorghe Asachi."
+  }
+ },
+ "bizusa": {
+  "name": "Parcul Bizușa",
+  "area": "Gheorgheni",
+  "price": 40,
+  "osm": "way/243171938",
+  "lat": 46.76809,
+  "lon": 23.62201,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["iarbă", "alei prin copaci"],
+   "desc": "Două hectare de iarbă și copaci între strada Unirii și Aleea Bizușa, verzi din anii 1960."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["grass", "paths among trees"],
+   "desc": "Two hectares of grass and trees between Strada Unirii and Aleea Bizușa, green since the 1960s."
+  }
+ },
+ "miko": {
+  "name": "Grădina Mikó",
+  "area": "Centru",
+  "price": 40,
+  "osm": "way/107995181",
+  "lat": 46.76427,
+  "lon": 23.57949,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["copaci bătrâni", "alei în pantă"],
+   "desc": "Grădina din jurul Facultății de Geografie, dăruită orașului de contele Imre Mikó ca să fie parc public."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["old trees", "sloping paths"],
+   "desc": "The garden around the Faculty of Geography, given to the city by Count Imre Mikó to be a public park."
+  }
+ },
+ "iulie14": {
+  "name": "Parcul 14 Iulie",
+  "area": "Grigorescu",
+  "price": 40,
+  "osm": "way/59837544",
+  "lat": 46.77043,
+  "lon": 23.56652,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["jumătate de hectar", "umbră"],
+   "desc": "Jumătate de hectar în Piața 14 Iulie, refăcut în 2023, cu vreo 130 de arbori."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["half a hectare", "shade"],
+   "desc": "Half a hectare in Piața 14 Iulie, renewed in 2023, with about 130 trees."
+  }
+ },
+ "tulcea": {
+  "name": "Parcul Tulcea",
+  "area": "Între Lacuri",
+  "price": 40,
+  "osm": "way/243413685",
+  "lat": 46.77446,
+  "lon": 23.63499,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["1,5 hectare", "lângă stufăriș"],
+   "desc": "La marginea cartierului, lângă pârâul Becaș, cu acces din strada Tulcea. Are și un țarc pentru câini."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["1.5 hectares", "by the reeds"],
+   "desc": "At the edge of the neighbourhood, near the Becaș stream, off Strada Tulcea. It also has a dog pen."
+  }
+ },
+ "avram": {
+  "name": "Piața Avram Iancu",
+  "short": "Avram Iancu",
+  "area": "Centru",
+  "price": 40,
+  "osm": "way/679089892",
+  "lat": 46.7711,
+  "lon": 23.5966,
+  "ro": {
+   "dur": "30 min",
+   "tags": ["copaci", "fântână arteziană"],
+   "desc": "Copaci, bănci și fântâna arteziană din jurul Catedralei Mitropolitane. Catedrala e în restaurare."
+  },
+  "en": {
+   "dur": "30 min",
+   "tags": ["trees", "fountain"],
+   "desc": "Trees, benches and the fountain around the Orthodox cathedral. The cathedral is being restored."
+  }
  }
 }

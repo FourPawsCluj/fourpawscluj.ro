@@ -7,7 +7,7 @@ page.html's fonts, CSS, icons, card and map script) with src/pens.html and src/p
 tools/map/map.json (map shapes from tools/map/gen.py), src/static/ (icons, robots, CNAME…).
 Text in the template is written {{Romanian||English}}; @@NAME@@ marks values filled in here.
 """
-import itertools, math, datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
+import itertools, math, datetime, hashlib, html, json, os, random, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, '_site')
@@ -158,6 +158,39 @@ def map_name(s):
     return s.get('short', s['name'])
 
 
+# The parks page's map at the narrowest screen of each view, where names fit worst: pixels per map unit, size of the names, what the
+# screen shows of the map (left, top, right, bottom in map units, turned as the view is) and how far its heading reaches (right, bottom).
+NARROW = {'phone': (.7056, 13.5, (-534, 0, -81, 940), (-120, 146)), 'tablet': (.896, 15.5, (130, -30, 844, 530), (514, 135)), 'wide': (1, 17, (60, -30, 959, 528), (460, 140))}
+
+
+def name_sides(spots, names, dots, view):
+    """Where each name stands on the parks page's map: r, l, b or t (see the CSS in page.html), or 0 where it would cover or touch
+    a dot, another name, the heading or the edge; such a park shows its name on the card. The main parks go first."""
+    px, font, (left, top, right, bottom), head = NARROW[view]
+    at = {k: (x * px / VIEWS[view], y * px / VIEWS[view]) for k, (x, y) in dots.items()}
+    high, taken = font * 1.12, (left * px, top * px, head[0] * px, head[1] * px)
+    fits = {}
+    for k, s in spots.items():
+        (x, y), w = at[k], len(names[k]) * font * .53
+        gap = 18 if view in s.get('edge', {}) else 12
+        boxes = {'r': (x + 14, y - 9), 'l': (x - gap - 2 - w, y - 9), 'b': (x - w / 2, y + 12), 't': (x - w / 2, y - 12 - high)}
+        fits[k] = [(side, (a, b, a + w, b + high)) for side, (a, b) in boxes.items() if not (view in s.get('edge', {}) and side != 'l')
+                   and a > left * px + 4 and a + w < right * px - 4 and b > top * px and b + high < bottom * px
+                   and not (a < taken[2] and b < taken[3])
+                   and not any(a - 13 < u < a + w + 13 and b - 11 < v < b + high + 11 for o, (u, v) in at.items() if o != k)]
+    best, dice = (-1, {}), random.Random(1)
+    for _ in range(400):  # the order decides which names fit, so many orders are tried
+        done, sides = [], {}
+        for k in sorted(spots, key=lambda k: dice.random() * (1 + len(fits[k]))):
+            for side, q in fits[k]:
+                if not any(q[0] - 6 < o[2] and o[0] < q[2] + 6 and q[1] - 1 < o[3] and o[1] < q[3] + 1 for o in done):
+                    done.append(q)
+                    sides[k] = side
+                    break
+        best = max(best, (sum(3 if 'home' in spots[k] else 1 for k in sides), sides), key=lambda x: x[0])
+    return {k: best[1].get(k, '0') for k in spots}
+
+
 def style(places, k):
     return 'style="' + ';'.join(f'--{v}x:{places[k, view][0]:.1f};--{v}y:{places[k, view][1]:.1f}' for v, view in zip(('', 't', 'w'), VIEWS)) + '"'
 
@@ -172,15 +205,22 @@ def pen_marks(m, spots, pens, lang, link=False):
     return '\n'.join(out)
 
 
-def park_marks(m, spots, lang, sides='home', link=''):
-    """The parks' dots with their names; `sides` says where each name stands per view ("home" or "all" in src/spots.json).
-    With `link` (the parks page's path) they lead to the park there instead of opening the card."""
-    places = {(k, view): unturn(*a, view) for view in VIEWS for k, a in park_places(m, spots, view, 40 if sides == 'all' else 0).items()}
+def park_marks(m, spots, lang, link='', page=False):
+    """The parks' dots with their names. With `link` (the parks page's path) they lead to the park there instead of opening the
+    card. `page`: the map of the parks page, where all parks stand and only the names that fit show."""
+    dots = {view: park_places(m, spots, view, 36 if page else 0) for view in VIEWS}
+    places = {(k, view): unturn(*a, view) for view in VIEWS for k, a in dots[view].items()}
+    names = {k: map_name(s).removeprefix('Parcul ') if page else map_name(s) for k, s in spots.items()}  # "Parcul" 20 times over says nothing
+    sides = {view: name_sides(spots, names, dots[view], view) if page else {k: s['home'][i] for k, s in spots.items()} for i, view in enumerate(VIEWS)}
     out = []
     for k, s in spots.items():
         off = ''.join(f' off-{v[0]}' for v in s.get('edge', {}))
-        what = f'class="spot {" ".join(f"{v[0]}-{side}" for v, side in zip(VIEWS, s[sides]))}{off}" {style(places, k)}'
-        text = (f'<i>{ARROW if off else ""}</i><span><b>{html.escape(map_name(s))}</b> <small>{s[lang]["dur"]}, {s["price"]} lei</small></span>')
+        what = f'class="spot {" ".join(f"{v[0]}-{sides[v][k]}" for v in VIEWS)}{off}" {style(places, k)}'
+        cost = f'{s[lang]["dur"]}, {s["price"]} lei'
+        name = f'<b>{html.escape(names[k])}</b>'
+        text = f'<i>{ARROW if off else ""}</i><span>{name if page else f"{name} <small>{cost}</small>"}</span>'
+        if page:
+            what += f' aria-label="{html.escape(s["name"])}, {cost}"'
         out.append(f'<a href="{link}#parc-{k}" {what}>{text}</a>' if link else f'<button type="button" data-k="{k}" {what}>{text}</button>')
     return '\n'.join(out)
 
@@ -267,7 +307,7 @@ def maps_link(p):
 def by_area(items, lang):
     """[(area's name, [(key, item), ...]), ...], both in alphabetical order."""
     out = {}
-    for k, x in sorted(items.items(), key=lambda kv: kv[1]['name']):
+    for k, x in sorted(items.items(), key=lambda kv: kv[1]['name'].translate(PLAIN)):
         out.setdefault(area_name(x['area'], lang), []).append((k, x))
     return sorted(out.items(), key=lambda kv: kv[0].translate(PLAIN))
 
@@ -403,7 +443,7 @@ def build():
         own = {
             'pens': {'ROUTES': map_routes(m, False), 'MARKS': pen_marks(m, main, pens, lang, link=True) + park_marks(m, main, lang, link=parks_page),
                      'AREAS': pen_list(pens, lang), 'SCRIPT': "<script>new IntersectionObserver(([e]) => document.getElementById('bar').classList.toggle('show', !e.isIntersecting)).observe(document.querySelector('.g-head'));</script>"},
-            'parks': {'MARKS': park_marks(m, spots, lang, 'all'), 'MARKSJSON': card_texts(spots, {}, lang, ()), 'PREVIEWSJSON': '{}',
+            'parks': {'MARKS': park_marks(m, spots, lang, page=True), 'MARKSJSON': card_texts(spots, {}, lang, ()), 'PREVIEWSJSON': '{}',
                       'PARKS': park_list(spots, lang), 'CARD': pick(part('card'), lang), 'SCRIPT': part('map script')},
         }
         for name, sibling in (('pens', 'parks'), ('parks', 'pens')):

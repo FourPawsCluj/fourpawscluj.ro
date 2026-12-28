@@ -24,7 +24,7 @@ Reading sections (about, before you book, questions, pens list) are white. Light
 
 ## Typography
 
-Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters, 56 KB for all four, preloaded): `display` is Bricolage Grotesque condensed (width 75, weight 800) for H1, H2 and price figures; `title` is Bricolage Grotesque 800 for H3, the logo and small prices; `text` and `bold` are DM Sans 400 and 700. While they load, the phone's own font is stretched to the same width (`Fallback`, `Fallback Condensed`), so nothing moves. A character outside the subset needs new files from Google Fonts (`&text=`).
+Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters, with ő, ó and á in all but `display`, 59 KB for all four, preloaded): `display` is Bricolage Grotesque condensed (width 75, weight 800) for H1, H2 and price figures; `title` is Bricolage Grotesque 800 for H3, the logo and small prices; `text` and `bold` are DM Sans 400 and 700. While they load, the phone's own font is stretched to the same width (`Fallback`, `Fallback Condensed`), so nothing moves. A character outside the subset needs new files from Google Fonts (`&text=`; `title` is the cut `opsz,wght@24,800`).
 
 | Role | Size |
 |---|---|
@@ -63,19 +63,19 @@ Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters
 
 ## Parks page
 
-`/parcuri-caini-cluj/` (EN `/en/parks-for-dog-walks-cluj/`), made to be found for "parcuri câini Cluj": breadcrumb, H1, one paragraph on green; the home page's map with all parks and no pens, where a tap opens the same card (text only); on a phone and a tablet the names stand without price, so all fit; a button to the pens page with the city's leash rule; all parks by neighborhood in columns, each with one or two true lines, price, the line as long as the time, and its own WhatsApp message; 3 questions; the end with the dog. No photos of parks here: the site's park photos are AI and would show a named place that does not look so.
+`/parcuri-caini-cluj/` (EN `/en/parks-for-dog-walks-cluj/`), made to be found for "parcuri câini Cluj": breadcrumb, H1, one paragraph on green; the home page's map with all parks and no pens, where a tap opens the same card (text only); the names stand without "Parcul" and without price, and only where they fit (every dot opens its card, which has the full name); a button to the pens page and one line that dogs walk on a leash; all parks by neighborhood in columns, each with one or two true lines, price, the line as long as the time, and its own WhatsApp message; 3 questions; the end with the dog. No photos of parks here: the site's park photos are AI and would show a named place that does not look so.
 
 ## Map
 
 - **One picture, two ways**: `map-*.{avif,webp}` is painted once from OpenStreetMap data (`src/map-base.svg`, `tools/map/bake.mjs`). From 640px up it lies north up. On a phone it is turned a quarter with CSS (west at the top, north at the right), so the Someș runs down the screen and the whole city fits one screen.
-- **Marks** are HTML buttons over the picture. Each carries its place in map units (`--x`, `--y` for a phone, `--tx`, `--ty` for a tablet, `--wx`, `--wy` for a computer) and CSS turns it into pixels for each view (`--u` is the size of one unit). A park shows its name, length and price at all times; where the name stands is `home` (and `all` for the parks page) in `src/spots.json`, for phone, tablet and computer: r, l, u (right and higher), b (below), t (above), s (above, a little to the right; phone only), e (below, to the left).
-- **Beyond the edge**: Pădurea Clujenilor lies north-east of what a phone or a tablet shows. There an arrow stands at the edge instead of a dot (`edge`); the computer shows the park itself. Showing it on the phone would shrink the whole map by a fifth.
+- **Marks** are HTML buttons over the picture. Each carries its place in map units (`--x`, `--y` for a phone, `--tx`, `--ty` for a tablet, `--wx`, `--wy` for a computer) and CSS turns it into pixels for each view (`--u` is the size of one unit). On the home page and the pens page a park shows its name, length and price at all times; where the name stands is `home` in `src/spots.json`, for phone, tablet and computer: r, l, u (right and higher), b (below), t (above), e (below, to the left). On the parks page `name_sides` in `tools/build.py` finds the places by itself, for the narrowest screen of each view, and leaves out a name that does not fit.
+- **Beyond the edge**: Pădurea Clujenilor lies north-east of what a phone or a tablet shows, and on the parks page Parcul Iris lies just north of what a phone shows. There an arrow stands at the edge instead of a dot (`edge`); the computer shows the park itself. Showing it on the phone would shrink the whole map by a fifth.
 - **Dog pens**: 16 lime paws. `pen_places` in `tools/build.py` moves a paw as little as needed so that it is off the names and a finger hits it alone; the build stops if there is no room. The exact place is the Google Maps link.
 - **Tap or click**: a small white card in the map beside the mark: photos (slide sideways), name, tags, price, "Vreau plimbarea asta"; the description too from 640px up. A pen's card has text only. Closes with ×, Esc, another mark, a second tap on the same mark, or when the map leaves the screen.
 - **Nothing follows the height of the window**: the bars of a browser shrink on scroll, and inside Messenger, Instagram or Facebook the window itself grows then, `svh` too. The first screen and the 404 page keep the height of the first draw (`--sh`, `--h`), an open card keeps its place, and all measure again only when the width changes. A new part never uses `vh`, `svh`, `dvh` or a resize listener without this. Only the bar at the foot moves with the window.
 - **The page never moves by itself**: no double-tap zoom on the map and the card (iOS moves the page with it; pinch still zooms), and a finger sliding on the card does not scroll the page behind it.
 - **Motion**: the walks draw themselves when the map comes on screen, then an orange paw walks each one (it stands still off screen). The only other motion is the dog's short step forward on load. With `prefers-reduced-motion` nothing moves.
-- **Spots**, public places only, never a home address (the main ones; the parks page has 5 more, see `src/spots.json`):
+- **Spots**, public places only, never a home address (the main ones; the parks page has 17 more, see `src/spots.json`):
 
 | Spot | Length | Price | Tags |
 |---|---|---|---|
@@ -128,6 +128,6 @@ Self-hosted in `src/static/fonts/` (woff2, only the Romanian and English letters
 
 ## Speed and access
 
-- The first screen on a phone loads about 310 KB before compression (dog 59 KB, map 44 KB, fonts 56 KB) and paints its largest part in under 2 s on slow 4G; layout shift is 0. Every published picture is under 120 KB.
+- The first screen on a phone loads about 310 KB before compression (dog 59 KB, map 44 KB, fonts 59 KB) and paints its largest part in under 2 s on slow 4G; layout shift is 0. Every published picture is under 120 KB.
 - No framework; one small inline script, plus the GoatCounter visit counter (no cookies).
 - No horizontal scroll from 320px up. Text contrast at least 4.5:1. Every control reachable by keyboard with a name.
