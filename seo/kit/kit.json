@@ -1,6 +1,6 @@
 {
- "version": "1.8.1",
- "commit": "cda650b",
+ "version": "1.8.2",
+ "commit": "962d1b3",
  "files": {
   "KEYWORDS.md": "41087f8f9e2a6310baf849927c42df353d9b5f0aa36d5b0d0bef52b9c533a6d3",
   "LOOP.md": "aa72c4d1fb9028c1edbca43000dd81d1eb251ffc53b768b9071b1c2bef0bd3a1",
@@ -24,7 +24,7 @@
   "lib/words.mjs": "62ef026372efd543261aa1f7ad34a12a224fdcbd2eb4687769f7c7cbb7c080bf",
   "pick.mjs": "c6092c3aa82fdcf79c13c6f24631e870cbacdbc6c3f40f6d8a258e28c5986a30",
   "pull.mjs": "44e1e7fd4c05f735499f42ae23ffc4c9b324dd67f9d20e807981af3e6b7598fc",
-  "serp.mjs": "d694e7c027b079be6166f81ff2b6df68391dd986d6c649a84b2e6d425df3d96e",
+  "serp.mjs": "cab252d3230dec90efdc6638a6520cf408bc3e535492d8c177f81d89d9ec641a",
   "social.mjs": "a12ae5fbba1e7420a3397f04a3044db646afd1878103a58bde8a241ad0b33832"
  }
 }

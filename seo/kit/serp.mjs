@@ -6,8 +6,9 @@
  *
  * Budget: site.json "serp": { "budgetUsd": 2, "country": "us", "language": "en", "devices": ["desktop", "mobile"] }.
  * Every run carries Apify's own hard limit, maxTotalChargeUsd = $0.50 (the lowest Apify accepts), and a run starts
- * only while at least that much of the budget is left, so the budget is never passed. What each run really cost
- * (a few cents for a handful of keywords) is added to <work>/apify-spend.tsv. Add-ons that cost more (AI Mode,
+ * only while at least that much of the budget is left, so the budget is never passed.
+ * Before each run the account's live limit is read too: no run starts on the last fifth of the month, kept for daily jobs.
+ * What each run really cost (a few cents for a handful of keywords) is added to <work>/apify-spend.tsv. Add-ons that cost more (AI Mode,
  * ChatGPT, leads) are never asked for.
  *
  * Usage: node seo/kit/serp.mjs [--picks <work>/<date>/picks.json]   # the week's picks (the default), each language
@@ -34,6 +35,9 @@ export const spent = (file) => readTsv(file).rows.reduce((a, r) => a + Number(r.
 
 /** Apify's hard limit on one run: the lowest it accepts. */
 export const RUN_LIMIT_USD = 0.5;
+
+/** What a run of this job may still use of the account's month, read live: the last fifth is kept for the jobs that run every day. */
+export const monthLeft = ({ limits, current }) => limits.maxMonthlyUsageUsd * 0.8 - current.monthlyUsageUsd;
 
 /** Whether one more run fits the budget, whatever it ends up costing. */
 export const runFits = (budgetUsd, alreadySpent) => budgetUsd - alreadySpent >= RUN_LIMIT_USD;
@@ -142,6 +146,11 @@ export async function main(argv, env, fetchImpl = globalThis.fetch) {
     for (const device of site.serp.devices) {
       if (!runFits(site.serp.budgetUsd, spent(spendFile))) {
         console.error(`serp: $${spent(spendFile).toFixed(3)} of the $${site.serp.budgetUsd} budget is spent; one more run could cost up to $${RUN_LIMIT_USD}: no run started.`);
+        return 1;
+      }
+      const month = (await call(fetchImpl, token, '/users/me/limits')).data;
+      if (monthLeft(month) < RUN_LIMIT_USD) {
+        console.error(`serp: Apify's month is used up for this job ($${month.current.monthlyUsageUsd.toFixed(2)} of $${month.limits.maxMonthlyUsageUsd}; the last fifth is for the daily jobs): no run started.`);
         return 1;
       }
       const { run, items, usd } = await pull({ fetchImpl, token, queries, device, serp: market, cap: RUN_LIMIT_USD, spendFile });
