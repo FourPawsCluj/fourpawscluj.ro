@@ -15,6 +15,10 @@
  *                                              the release runs this after IndexNow; never fatal for a release
  *   options: --site <site.json>, --sitemap <address|file|folder> (instead of site.json's)
  *
+ * A page or article is offered only when its live page is not noindex for Google (lib/noindex.mjs): pending, due and now
+ * read the pages they would offer. A noindex page, or one that cannot be read now, takes no place of the daily share and
+ * is not recorded, so a later run reads it again.
+ *
  * A "new page" is a sitemap page under social.prefix (default "": the pages under no site.json "languages" prefix) that
  * was not in the sitemap when the baseline was recorded, whose sitemap date (when it has one) is not before the
  * baseline's day, and is not in the state file. The first call records the baseline (every page listed then) and finds
@@ -45,6 +49,7 @@ import { day, loadSite, option } from './lib/site.mjs';
 import { readSitemap } from './lib/sitemap.mjs';
 import { readTsv } from './lib/tsv.mjs';
 import { languageOf } from './lib/words.mjs';
+import { indexable, leftOutLine } from './lib/noindex.mjs';
 
 /** Articles written in one run, and the number of article posts still ahead under which a run has work. */
 export const ARTICLE_BATCH = 7;
@@ -91,8 +96,21 @@ const isPost = (v) => !isSkipped(v) && !isArticle(v);
 export const postedToday = (state, today) => Object.values(state).filter((v) => isPost(v) && v.slice(0, 10) === today).length;
 
 /** New pages that may still go out today: the daily cap minus the new pages posted today. */
-export const todaysShare = (pending, state, today, max = DAILY_MAX) =>
-  pending.slice(0, Math.max(0, max - postedToday(state, today)));
+export const todaysRoom = (state, today, max = DAILY_MAX) => Math.max(0, max - postedToday(state, today));
+
+/** The first `n` of an async list, read no further than that. */
+async function first(n, list) {
+  const out = [];
+  if (n < 1) return out;
+  for await (const item of list) {
+    if (out.push(item) === n) break;
+  }
+  return out;
+}
+
+/** Today's new pages: the first of `pending` that are not noindex, as many as the daily cap still allows. */
+export const todaysShare = (pending, state, today, max = DAILY_MAX, { fetchImpl, left = { noindex: 0, unread: 0 } } = {}) =>
+  first(todaysRoom(state, today, max), indexable(pending, { fetchImpl, left }));
 
 /** Article posts still ahead: recorded with a post day of today or later. */
 export const articlesAhead = (state, today) => Object.values(state).filter((v) => isArticle(v) && v.split(' ')[2] >= today).length;
@@ -153,7 +171,7 @@ export function articlePrefixes(social) {
 
 /**
  * A run has work when a new page may go out today, or when fewer than ARTICLES_LOW article posts are still ahead and an
- * article is left (`articlesLeft`).
+ * article that is not noindex is left (`articlesLeft`).
  */
 export const isDue = (share, ahead, articlesLeft) => share.length > 0 || (ahead < ARTICLES_LOW && articlesLeft > 0);
 
@@ -193,8 +211,9 @@ async function main(argv) {
   const where = { origin: site.origin, languages: site.languages, prefix: social.prefix || '' };
   const pending = pendingPages(pages, { seen: readJson(seenFile, { pages: [] }), state, ...where });
   const max = dailyMax(social);
-  const share = todaysShare(pending, state, today, max);
-  const later = pending.length - share.length;
+  const passedOver = { noindex: 0, unread: 0 };
+  const share = await todaysShare(pending, state, today, max, { left: passedOver });
+  const later = pending.length - share.length - passedOver.noindex - passedOver.unread;
   const ahead = articlesAhead(state, today);
   const ledgerFile = join(site.dir, 'ledger.tsv');
   const left = pendingArticles(pages, {
@@ -202,7 +221,9 @@ async function main(argv) {
     ledger: readTsv(ledgerFile).rows, named: social.pages || [], impressions: impressionsOf(site.work),
   });
   // a run writes up to ARTICLE_BATCH articles, and only when fewer than ARTICLES_LOW article posts are still ahead
-  const articles = ahead < ARTICLES_LOW ? left.slice(0, ARTICLE_BATCH) : [];
+  const articles = cmd !== 'now' && ahead < ARTICLES_LOW ? await first(ARTICLE_BATCH, indexable(left, { left: passedOver })) : [];
+  const skipped = leftOutLine(passedOver);
+  if (skipped) console.error(`social: ${skipped}`);
 
   if (cmd === 'pending') {
     if (argv.includes('--json')) console.log(JSON.stringify({ business: social.business, dailyMax: max, postedToday: postedToday(state, today), pages: share, articlesAhead: ahead, articles }, null, 1));
@@ -214,7 +235,7 @@ async function main(argv) {
     return 0;
   }
   if (cmd === 'due') {
-    const due = isDue(share, ahead, left.length);
+    const due = isDue(share, ahead, articles.length);
     console.log(`social: ${share.length} new page(s) to post today; ${ahead} article post(s) ahead, ${left.length} article(s) left; ${due ? 'a run has work' : 'nothing to do'}`);
     return due ? 0 : 1;
   }

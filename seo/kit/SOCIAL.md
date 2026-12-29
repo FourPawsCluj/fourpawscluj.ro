@@ -58,7 +58,8 @@ Mastodon profiles often) is not a setting problem; the posts help Google find it
 ## 1. Pick the pages
 1. New pages: `node <repo>/seo/kit/social.mjs pending` lists them, newest first (pages added to the sitemap since the
    record began, in the language version `social.prefix`, not posted or skipped yet), at most `social.dailyMax` a day (default 3; memebo 8), counting the pages already posted today
-   (`pending --json` shows `dailyMax` and `postedToday`); take them all, but see the cap per account in section 4. The rest wait for the next day. A page that is not one to post (a legal page, a thank-you or error page, a page with no text a reader can
+   (`pending --json` shows `dailyMax` and `postedToday`). A page or article whose live page says noindex to Google, or
+   that cannot be read right now, is not listed (one line on stderr counts them); record nothing for it. Take them all, but see the cap per account in section 4. The rest wait for the next day. A page that is not one to post (a legal page, a thank-you or error page, a page with no text a reader can
    use): `social.mjs record <url> skipped` and take the next.
 2. Articles: `pending --json` also gives `articles`: the next up to 7 older pages (in the sitemap when the record began,
    under a `social.articles` prefix, in `social.prefix`, not in `<work>/social-state.json`), empty while 2 or more article posts

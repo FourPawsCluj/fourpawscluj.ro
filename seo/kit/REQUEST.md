@@ -8,7 +8,8 @@ Run `node seo/kit/index-push.mjs inspect --minutes 45` as a background command (
 for it to finish. Never start a second one. If it fails, go on to step 2 anyway: the state keeps whatever was saved.
 
 ## 2. Pick the pages
-`node seo/kit/index-push.mjs pick --max 10` (no Google calls). It prints the pages to ask Google to index and the
+`node seo/kit/index-push.mjs pick --max 10` (no Google calls; it reads the live pages to leave out noindex ones, which
+can take some minutes when many are noindex: give it a 10 minute timeout). It prints the pages to ask Google to index and the
 property to use for each, and writes the same to `<work>/<today>/request.json` (`[{url, property, coverage}]`). If pick
 fails or there is no `request.json` for TODAY, report that and stop: never use another day's file. No pages listed:
 report that and stop.

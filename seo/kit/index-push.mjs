@@ -4,7 +4,8 @@
  * (or the daily automation's agent, kit/REQUEST.md) presses the button in Search Console; this script decides which pages.
  *
  *   node seo/kit/index-push.mjs inspect [--minutes 45] [--concurrency 8]   the only command that calls Google
- *   node seo/kit/index-push.mjs pick [--max 10]                            no Google calls: picks from the saved state
+ *   node seo/kit/index-push.mjs pick [--max 10]                            no Google calls: picks from the saved state and
+ *                                                                          reads the live pages, to leave out noindex ones
  *   node seo/kit/index-push.mjs record <url> requested|quota|failed|indexed
  *   node seo/kit/index-push.mjs status                                     counts only
  *   options: --site <site.json>
@@ -28,6 +29,7 @@ import { day, home, loadSite, option } from './lib/site.mjs';
 import { SCOPES, token } from './lib/google.mjs';
 import { readSitemap } from './lib/sitemap.mjs';
 import { languageOf } from './lib/words.mjs';
+import { indexable, leftOutLine } from './lib/noindex.mjs';
 import { refusal } from './indexnow.mjs';
 
 const INSPECT = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
@@ -37,6 +39,8 @@ const SAVE_EVERY = 10;
 const TIMEOUT_MS = 60_000;
 const ERRORS_IN_A_ROW = 5;
 const RESULTS = ['requested', 'quota', 'failed', 'indexed'];
+/** Google's coverage text of a page it saw as noindex: "Excluded by ‘noindex’ tag". */
+const NOINDEX_COVERAGE = /excluded by\s+[‘’'"]?noindex[‘’'"]?\s+tag/i;
 
 const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 
@@ -80,25 +84,37 @@ export function inspectionOrder(pages, state, today) {
 /** Whether an earlier request keeps this page out of today's picks: 14 days after a request, one day after a quota or failure. */
 const waiting = (s, today) => Boolean(s.requested) && (s.result === 'requested' ? daysBetween(s.requested, today) < REREQUEST_DAYS : s.requested === today);
 
+async function* all(items) {
+  yield* items;
+}
+
 /**
  * Up to `max` pages to ask Google to index: last result not "on Google" (verdict not PASS), not requested in the last
- * 14 days, taken from the language versions in turn (main language first, then site.json languages in order), newest
- * sitemap date first within each. Returns [{ url, property, coverage }].
+ * 14 days, not noindex by the saved coverage, taken from the language versions in turn (main language first, then
+ * site.json languages in order), newest sitemap date first within each. `read` (async generator: a language's pages ->
+ * the ones to offer) is asked for a page only when its turn comes; `left.noindex` counts the pages the saved coverage
+ * leaves out. Returns [{ url, property, coverage }].
  */
-export function pickRequests(pages, state, { languages = {}, max = 10, today, folders = [], domain }) {
+export async function pickRequests(pages, state, { languages = {}, max = 10, today, folders = [], domain, read = all, left = { noindex: 0 } }) {
   const groups = new Map([['', []], ...Object.keys(languages).map((l) => [l, []])]);
   for (const p of pages) {
     const s = state[p.url];
     if (!s?.verdict || s.verdict === 'PASS' || waiting(s, today)) continue;
-    groups.get(languageOf(new URL(p.url).pathname, languages)).push(p);
+    if (NOINDEX_COVERAGE.test(s.coverage || '')) left.noindex += 1;
+    else groups.get(languageOf(new URL(p.url).pathname, languages)).push(p);
   }
-  const queues = [...groups.values()].map((g) => g.sort(byLastmodDesc));
+  let queues = [...groups.values()].map((g) => read(g.sort(byLastmodDesc)));
   const out = [];
-  while (out.length < max && queues.some((q) => q.length)) {
+  while (out.length < max && queues.length) {
+    const more = [];
     for (const q of queues) {
-      const p = q.shift();
-      if (p && out.length < max) out.push({ url: p.url, property: state[p.url].property || propertyFor(p.url, { folders, domain }), coverage: state[p.url].coverage || '' });
+      if (out.length >= max) break;
+      const { value: p, done } = await q.next();
+      if (done) continue;
+      more.push(q);
+      out.push({ url: p.url, property: state[p.url].property || propertyFor(p.url, { folders, domain }), coverage: state[p.url].coverage || '' });
     }
+    queues = more;
   }
   return out;
 }
@@ -295,11 +311,17 @@ async function main(argv, env = process.env) {
   }
 
   if (command === 'pick') {
-    const picks = pickRequests(pages, state, { languages: site.languages, max: count(argv, '--max', 10), today, folders, domain });
+    const left = { noindex: 0, unread: 0 };
+    const picks = await pickRequests(pages, state, {
+      languages: site.languages, max: count(argv, '--max', 10), today, folders, domain, left,
+      read: (queue) => indexable(queue, { left }),
+    });
     mkdirSync(join(requestPath, '..'), { recursive: true });
     writeFileSync(requestPath, JSON.stringify(picks, null, 1));
     console.log(`Ask Google to index (${picks.length}), written to ${requestPath}:`);
     for (const p of picks) console.log(`- ${p.url}  [property: ${p.property}]  ${p.coverage}`);
+    const passedOver = leftOutLine(left);
+    if (passedOver) console.log(`index-push: ${passedOver}`);
     console.log(statusLine(counts()));
     return;
   }

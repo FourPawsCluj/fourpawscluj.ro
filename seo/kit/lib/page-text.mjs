@@ -6,14 +6,14 @@
  */
 import { createHash } from 'node:crypto';
 
-/** The page's meta description, its attributes in any order and either quote, entities left as written. */
-export function metaDescription(html) {
-  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
-    const attrs = Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])([\s\S]*?)\2/g)].map((m) => [m[1].toLowerCase(), m[3]]));
-    if (attrs.name?.toLowerCase() === 'description') return attrs.content ?? '';
-  }
-  return '';
+/** Every <meta> tag's attributes (names in lower case), in any order, quoted either way or not at all, entities left as written. */
+export function metaTags(html) {
+  return [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => Object.fromEntries(
+    [...tag.matchAll(/([\w:-]+)\s*=\s*(?:(["'])([\s\S]*?)\2|([^\s"'=<>`]+))/g)].map((m) => [m[1].toLowerCase(), m[3] ?? m[4]])));
 }
+
+/** The page's meta description. */
+export const metaDescription = (html) => metaTags(html).find((a) => a.name?.toLowerCase() === 'description')?.content ?? '';
 
 export function pageFingerprint(html) {
   const pick = (re) => html.match(re)?.[1] ?? '';
