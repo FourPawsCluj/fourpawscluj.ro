@@ -55,7 +55,8 @@
   },
   "copyRules": [
     "AGENTS.md",
-    "DESIGN.md"
+    "DESIGN.md",
+    ".claude/rules/parks-and-map.md"
   ],
   "release": "tools/release.sh",
   "reportTo": null
