@@ -1,12 +1,13 @@
 # fourpawscluj.ro
 
-**Agents and procedures: read `TEAM.md` and `clients/fourpaws/` in the content-engine project.** Everything used to produce
-content is there, and anything new you download or learn for content is saved there. This project holds only the website: its
-pages, design, map and release.
+Content for this site is made in content-engine (`clients/fourpaws/`); what you learn for content is saved there. This
+project holds only the website: its pages, design, map and release.
 
 Website for dog walking and pet home visits (cats, birds, rabbits, hamsters, reptiles) in Cluj-Napoca: the home page, whose "Despre mine" section presents Emilia, and two guide pages (dog pens, parks), all in Romanian and English. Visitors book by WhatsApp; there is no form, no account, no backend. Hosted on GitHub Pages at https://fourpawscluj.ro.
 
 ## Read the file for your task
+
+A rule about how the site looks or what it says goes in `DESIGN.md`.
 
 | Before you | Read |
 |---|---|
@@ -48,10 +49,3 @@ A push to `main` publishes the site (`.github/workflows/pages.yml` runs the buil
 3. runs `node seo/kit/indexnow.mjs` and `node seo/kit/social.mjs now` (a failure of either only prints a line).
 
 In the repo's Settings → Pages, "Source" must be set to **GitHub Actions**, and the custom domain to `fourpawscluj.ro` with HTTPS enforced.
-
-## Where a new rule goes
-
-- About one area: the rules file of that area in the table above. A new file only for a new area with more than a few rules: `.claude/rules/<topic>.md` with a `paths:` list that matches tracked files, plus a row in the table (Codex, Gemini and Hermes find the files only through it).
-- A procedure needed sometimes: `.claude/skills/<name>/SKILL.md`, named in the table.
-- How the site looks and what it says: `DESIGN.md`.
-- Here, only what every session needs. When a rule changes, rewrite the old text; never keep both.
