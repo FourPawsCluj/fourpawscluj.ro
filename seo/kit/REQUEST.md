@@ -15,9 +15,7 @@ fails or there is no `request.json` for TODAY, report that and stop: never use a
 report that and stop.
 
 ## 3. Ask Google, one page at a time
-Use the MCP server `browser` (Playwright on Dan's Chrome). Use the tab the session starts with (`browser_navigate` loads
-in it); open another only when two pages are needed at once. The session's tabs close by themselves when it ends. Open
-Search Console. For each address in `request.json`:
+Use the MCP server `browser`, as the shared browser rule in `~/.claude/CLAUDE.md` says. Open Search Console. For each address in `request.json`:
 1. open the property `request.json` names for it (a folder property when listed, else the domain property);
 2. open URL inspection and enter the address;
 3. when the page is not on Google, press REQUEST INDEXING and wait for "Indexing requested" (up to two minutes),
@@ -28,12 +26,7 @@ Search Console. For each address in `request.json`:
 
 Record the exact address as `request.json` has it. On "Quota exceeded": `record <url> quota` and stop. This is a normal
 end of the day, not a problem: the pages not asked for stay on the list and the next day's run takes them, so nothing
-waits for Dan. At any sign-in, code, captcha or access screen, stop: never try to pass one.
-
-## Closing the browser tab
-Every end of the run, whether all pages were asked, quota came, or a screen stopped it, closes the browser tab before the
-report: `browser_tabs` with action `close` on the tab the session used (leave the quota or error message as it is; closing
-the tab removes it). Only a sign-in, code, captcha or access screen leaves the tab open, because Dan has to act in it.
+waits for Dan. At any sign-in, code, captcha or access screen, stop and leave the tab open for Dan: never try to pass one.
 
 ## 4. Report
 How many were requested, which addresses, the line from `node seo/kit/index-push.mjs status`, and anything that stopped
