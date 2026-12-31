@@ -30,6 +30,9 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory _site   # preview at ht
 
 ## Rules the site must keep
 
+- Before you change a page of the site, run `node seo/kit/ledger.mjs check /its-address/`: it says if the page is still being
+  measured. After the change, add a line with `node seo/kit/ledger.mjs add` (how: `seo/kit/LOOP.md` step 7). A wrong statement
+  to customers is corrected at once, with `--anyway "<why>"`.
 - **Location**: write only "Cluj-Napoca" (and "Florești" as a place where travel is free). No street, address or home location anywhere: text, map, structured data or photo metadata (strip EXIF GPS from photos).
 - **Contact**: phone and WhatsApp `0746 048 445`; links `https://wa.me/40746048445?text=<url-encoded message>` and `tel:+40746048445`. Every booking button opens WhatsApp with a message already filled in.
 - **Prices** are in two places that must agree: the price lists in `src/page.html` and `PRICES` in `tools/build.py` (structured data for Google).

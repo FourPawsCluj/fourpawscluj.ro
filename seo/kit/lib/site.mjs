@@ -33,3 +33,5 @@ export function loadSite(argv = process.argv.slice(2), env = process.env) {
 
 /** Today in the form 2026-11-25, or the day `days` from it. */
 export const day = (days = 0, from = new Date()) => new Date(from.getTime() + days * 86400000).toISOString().slice(0, 10);
+/** Today on this computer's own clock and time zone: between midnight and 2 o'clock in Romania `day()` still says yesterday. */
+export const localDay = (now = new Date()) => new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);

@@ -1,5 +1,5 @@
-date	keyword	page	change	commit	before_position	before_impressions	before_clicks	measured_on	after_position	after_impressions	after_clicks
-2026-12-14	plimbări câini cluj	/	Title starts with Plimbări câini; description 157 chars; hero first sentence: pickup, 30/60/90 min, 40 lei for 30 min	1b2073b		0	0				
-2026-12-14	dog walker cluj-napoca	/en/	Description 135 chars starting Dog walker in Cluj-Napoca; hero first sentence: pickup, 30/60/90 min, 40 lei for 30 min	1b2073b		0	0				
-2026-12-14	țarcuri câini cluj	/tarcuri-caini-cluj/	Title 58 chars starting Țarcuri câini; description 143; lead: public pens in 16 places, not pens for sale	f7bf8b5		0	0				
-2026-12-21	dog parks cluj-napoca	/en/dog-parks-cluj/	EN title, description, og tags and first sentence name fenced, off-leash dog parks (16 places)	b239e09		0	0				
+date	page	plain	keyword	change	commit	removed	wait_for	until	result	reason
+2026-12-14	/	Home page: title starts with dog walks, price in the first lines	plimbări câini cluj	Title starts with Plimbări câini; description 157 chars; hero first sentence: pickup, 30/60/90 min, 40 lei for 30 min	1b2073b					
+2026-12-14	/en/	Home page, English: price in the first lines	dog walker cluj-napoca	Description 135 chars starting Dog walker in Cluj-Napoca; hero first sentence: pickup, 30/60/90 min, 40 lei for 30 min	1b2073b					
+2026-12-14	/tarcuri-caini-cluj/	Dog pens in Cluj: public pens in 16 places, none for sale	țarcuri câini cluj	Title 58 chars starting Țarcuri câini; description 143; lead: public pens in 16 places, not pens for sale	f7bf8b5					
+2026-12-21	/en/dog-parks-cluj/	Dog parks in Cluj, English: title says fenced parks without a leash	dog parks cluj-napoca	EN title, description, og tags and first sentence name fenced, off-leash dog parks (16 places)	b239e09					

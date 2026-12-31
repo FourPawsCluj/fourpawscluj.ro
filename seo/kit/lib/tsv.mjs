@@ -1,9 +1,10 @@
 /** Tab separated files with a header line: read into objects, write back in the header's column order. */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
-export function readTsv(file) {
-  if (!existsSync(file)) return { columns: [], rows: [] };
-  const lines = readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.trim());
+export const readTsv = (file) => (existsSync(file) ? parseTsv(readFileSync(file, 'utf8')) : { columns: [], rows: [] });
+
+export function parseTsv(text) {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim());
   const columns = (lines.shift() || '').split('\t');
   const rows = lines.map((line, i) => {
     const cells = line.split('\t');

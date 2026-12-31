@@ -5,7 +5,6 @@
  */
 import { home } from './site.mjs';
 import { SCOPES, token } from './google.mjs';
-import { normalize, totals } from './words.mjs';
 
 /**
  * Search Analytics rows for a window, all pages of them: [{ keys: [...], clicks, impressions, ctr, position }].
@@ -29,18 +28,4 @@ export async function searchAnalytics(site, body, env = process.env) {
     rows.push(...got);
     if (got.length < 25000) return rows;
   }
-}
-
-/**
- * One keyword on one page over a window: { clicks, impressions, position } (position null when it had no impression).
- * Every spelling of the keyword that compares equal (lib/words.mjs) counts, as pick.mjs counted it.
- */
-export async function measure(site, { keyword, page, start, end }, env = process.env) {
-  const rows = await searchAnalytics(site, {
-    startDate: start,
-    endDate: end,
-    dimensions: ['query'],
-    dimensionFilterGroups: [{ filters: [{ dimension: 'page', operator: 'equals', expression: page }] }],
-  }, env);
-  return totals(rows.filter((r) => normalize(r.keys[0]) === normalize(keyword)));
 }

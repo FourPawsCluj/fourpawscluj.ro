@@ -8,8 +8,12 @@ first. Where a repo or folder has no AGENTS.md, its CLAUDE.md holds the rules, h
 Stop and report (step 10) instead of going on when: a script exits non-zero twice, the keyword map breaks a rule you
 cannot fix from the facts, the repo's checks fail on main before you change anything, or main cannot be merged cleanly.
 
-## 1. Measure what earlier weeks changed
-`node seo/kit/ledger.mjs measure`. Keep its lines for the report.
+## 1. See what earlier changes did
+`node seo/kit/ledger.mjs results` (the last 7 days; after a week without a run `--days 14`, and so on). Keep its lines for the report. For each "Late" line find the answer to its question,
+then `node seo/kit/ledger.mjs close --plain "<its words>" --result "better: <one short sentence>"` (or `worse:`, or
+`no change:`), or give it a new day with `ledger.mjs wait --plain "..." --wait-for "...?" --until YYYY-MM-DD` and say why in
+the report. Commit `seo/ledger.tsv`. A result says what happened to the page, not that the change did it: of pages nobody
+changed, about a third get "worse" too, so one "worse" is no reason to undo a change.
 
 ## 2. Pull this week's numbers and check the map
 ```sh
@@ -20,7 +24,7 @@ Competing pages it lists are candidates for this week (decide which page owns th
 
 ## 3. Pick at most 3 pages
 `node seo/kit/pick.mjs --max 3`. Read `picks.md` and judge each row: drop a page that must not change (legal, pricing
-set by the owner, a page another session is changing now: `git log -5 -- <its file>` and `orca worktree ps --json`),
+set by the owner, a page another session is changing: `git log -5 -- <its file>` and `orca worktree ps --json`),
 and any keyword that is not the business's (wrong meaning, a competitor's brand). Edit `picks.json` to
 match. Main keywords only: those the site already gets impressions for, plus its business keywords.
 
@@ -44,8 +48,16 @@ On PASS: add the page's main keyword to `seo/keywords.tsv` if it is not there, r
 
 ## 7. Check and record
 Run the repo's checks for the changed files (its AGENTS.md names them; for a website at least its build). Then, per
-page, `node seo/kit/ledger.mjs add --keyword "<k>" --page <path> --change "<one line>" --commit <its sha>`, and commit
-`seo/ledger.tsv`.
+page, `node seo/kit/ledger.mjs add --page <path> --plain "<sentence>" --keyword "<k>" --change "<one line>" --commit <its sha>`,
+and commit `seo/ledger.tsv`. `--plain` is one short English sentence for the owner of the site, who reads it on a page:
+what changed for a visitor, no codes, no file names, at most 90 letters. Pages that got the same change share one `add`
+(`--page` repeats) or the same `--plain`: they are one line. Pages removed or hidden from Google on purpose get `--removed`. A planned line
+whose work is now live is taken out: `ledger.mjs drop --plain "<its words>"`.
+
+A page outside the picks (a link added elsewhere, a fix) is checked before you touch it:
+`node seo/kit/ledger.mjs check <path>`. Exit 1: it is still being measured, so leave it for later and say so in the report.
+Only a wrong statement to customers is corrected at once, and added with `--anyway "<why it could not wait>"`. A changed
+page is added like the picks.
 
 ## 8. Publish
 Merge main into the branch and rerun the checks. Then follow the repo's own rules: where its AGENTS.md lets an agent
@@ -74,7 +86,7 @@ A script that exits non-zero goes in the report with its message; it does not st
 
 ## 10. Report
 Write `<work>/<today>/report.md`, in plain words, in this order: what changed for visitors (page, keyword, the new
-title), what 28-day results came in (step 1), what was dropped or blocked and why, what was spent on Apify
+title), what results came in and what is late (step 1), what was dropped or blocked and why, what was spent on Apify
 (`node seo/kit/serp.mjs --spent`), then "Leads from the site": the output of `leads.mjs` as it is, plus one line naming
 the pages that brought a key event this week (the "By first page" table), or "none yet", plus the key-event lines of
 step 9; then the indexing line from `index-push.mjs status`. End your run with the same text. When site.json `reportTo` names an Orca terminal

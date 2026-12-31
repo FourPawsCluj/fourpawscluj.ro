@@ -19,6 +19,9 @@
  * property (the next folder, then the domain's), within that one's own budget. A folder property the key cannot read
  * (403) is said once and its pages go the same way. `record` only takes addresses in today's request.json (written by `pick`).
  *
+ * gsc.first (optional) = paths asked for before every other page, in the order written (["/tools/convert", "/pricing"]);
+ * a page of the list that is on Google, waits after a request or left the sitemap is passed over.
+ *
  * State, <work>/index-state.json: { "<url>": { checked, verdict, coverage, property, requested, result } }, dates as
  * 2026-11-27, verdict as Google gives it (PASS = on Google), result requested|quota|failed.
  */
@@ -90,21 +93,33 @@ async function* all(items) {
 
 /**
  * Up to `max` pages to ask Google to index: last result not "on Google" (verdict not PASS), not requested in the last
- * 14 days, not noindex by the saved coverage, taken from the language versions in turn (main language first, then
- * site.json languages in order), newest sitemap date first within each. `read` (async generator: a language's pages ->
+ * 14 days, not noindex by the saved coverage: first the pages of `first` (site.json gsc.first) in its order, then the
+ * others from the language versions in turn (main language first, then site.json languages in order), newest sitemap
+ * date first within each. `read` (async generator: a language's pages ->
  * the ones to offer) is asked for a page only when its turn comes; `left.noindex` counts the pages the saved coverage
  * leaves out. Returns [{ url, property, coverage }].
  */
-export async function pickRequests(pages, state, { languages = {}, max = 10, today, folders = [], domain, read = all, left = { noindex: 0 } }) {
+export async function pickRequests(pages, state, { languages = {}, max = 10, today, folders = [], domain, first = [], read = all, left = { noindex: 0 } }) {
+  const place = new Map(first.map((path, i) => [path, i]));
+  const ahead = [];
   const groups = new Map([['', []], ...Object.keys(languages).map((l) => [l, []])]);
   for (const p of pages) {
     const s = state[p.url];
     if (!s?.verdict || s.verdict === 'PASS' || waiting(s, today)) continue;
     if (NOINDEX_COVERAGE.test(s.coverage || '')) left.noindex += 1;
+    else if (place.has(new URL(p.url).pathname)) ahead.push(p);
     else groups.get(languageOf(new URL(p.url).pathname, languages)).push(p);
   }
-  let queues = [...groups.values()].map((g) => read(g.sort(byLastmodDesc)));
   const out = [];
+  const take = (p) => out.push({ url: p.url, property: state[p.url].property || propertyFor(p.url, { folders, domain }), coverage: state[p.url].coverage || '' });
+  const placeOf = (p) => place.get(new URL(p.url).pathname);
+  if (max > 0 && ahead.length) {
+    for await (const p of read(ahead.sort((a, b) => placeOf(a) - placeOf(b)))) {
+      take(p);
+      if (out.length >= max) return out;
+    }
+  }
+  let queues = [...groups.values()].map((g) => read(g.sort(byLastmodDesc)));
   while (out.length < max && queues.length) {
     const more = [];
     for (const q of queues) {
@@ -112,7 +127,7 @@ export async function pickRequests(pages, state, { languages = {}, max = 10, tod
       const { value: p, done } = await q.next();
       if (done) continue;
       more.push(q);
-      out.push({ url: p.url, property: state[p.url].property || propertyFor(p.url, { folders, domain }), coverage: state[p.url].coverage || '' });
+      take(p);
     }
     queues = more;
   }
@@ -313,7 +328,7 @@ async function main(argv, env = process.env) {
   if (command === 'pick') {
     const left = { noindex: 0, unread: 0 };
     const picks = await pickRequests(pages, state, {
-      languages: site.languages, max: count(argv, '--max', 10), today, folders, domain, left,
+      languages: site.languages, max: count(argv, '--max', 10), today, folders, domain, first: site.gsc.first, left,
       read: (queue) => indexable(queue, { left }),
     });
     mkdirSync(join(requestPath, '..'), { recursive: true });
