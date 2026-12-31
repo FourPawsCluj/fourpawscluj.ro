@@ -42,17 +42,7 @@
       "country": "us"
     }
   },
-  "social": {
-    "business": "fourpaws",
-    "dailyMax": 3,
-    "language": "ro",
-    "timezone": "Europe/Bucharest",
-    "pages": [],
-    "articles": [
-      "/"
-    ],
-    "automation": "cce528c0-cd6d-4892-94c6-31a3163c2f47"
-  },
+  "social": { "dailyMax": 3 },
   "copyRules": [
     "AGENTS.md",
     "DESIGN.md",

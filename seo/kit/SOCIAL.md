@@ -2,14 +2,15 @@
 
 You run unattended, started by a local Orca automation in a folder where the SocialKit MCP server is signed in. You post
 the site's new pages, as soon as they are live, to every account of the brand's list through the SocialKit MCP server (tools
-`mcp__socialkit__*`); and its articles (older pages under `social.articles`), one a day, written 7 at a time. You change no file of the site's repo
+`mcp__socialkit__*`). Articles get no posts (Dan, 2026-12-31, for every business): only the pages `social.mjs pending` lists
+are posted, which are the kinds of page that `social.only` in site.json names (memebo's template and tool pages, Northdan's
+funding programmes); never write a post for another page, also when it is new. You change no file of the site's repo
 and commit nothing in it; Content Engine's own steps write the page's files (section 2b) and make the posts (section 4). Settings: `social` in `seo/site.json`. Work folder: `work` in site.json (default
 `~/vd-programs/seo-loop/<host>/`). `node <repo>/seo/kit/social.mjs` keeps the record there (`social-seen.json`,
 `social-state.json`); never edit those files by hand.
 
 When it runs: daily, with `node <repo>/seo/kit/social.mjs due` as the automation's precheck (a scheduled run is skipped
-when no new page waits and 2 or more article posts are still ahead or no article is left, so articles come in one run about every
-5 to 7 days), and at once after a release that put a new page live (the release runs `social.mjs now`, which
+when no new page waits), and at once after a release that put a new page live (the release runs `social.mjs now`, which
 starts the automation when `social.automation` names it).
 
 Why so soon: a post made the day a page goes live is often shown by Google next to the page itself, for the same search
@@ -57,21 +58,11 @@ Mastodon profiles often) is not a setting problem; the posts help Google find it
 
 ## 1. Pick the pages
 1. New pages: `node <repo>/seo/kit/social.mjs pending` lists them, newest first (pages added to the sitemap since the
-   record began, in the language version `social.prefix`, not posted or skipped yet), at most `social.dailyMax` a day (default 3; memebo 8), counting the pages already posted today
-   (`pending --json` shows `dailyMax` and `postedToday`). A page or article whose live page says noindex to Google, or
+   record began, that a rule of `social.only` takes, in the language version `social.prefix`, not posted or skipped yet), at most `social.dailyMax` a day (default 3; memebo 8), counting the pages already posted today
+   (`pending --json` shows `dailyMax` and `postedToday`). A page whose live page says noindex to Google, or
    that cannot be read right now, is not listed (one line on stderr counts them); record nothing for it. Take them all, but see the cap per account in section 4. The rest wait for the next day. A page that is not one to post (a legal page, a thank-you or error page, a page with no text a reader can
    use): `social.mjs record <url> skipped` and take the next.
-2. Articles: `pending --json` also gives `articles`: the next up to 7 older pages (in the sitemap when the record began,
-   under a `social.articles` prefix, in `social.prefix`, not in `<work>/social-state.json`), empty while 2 or more article posts
-   are still ahead. Order: pages the weekly loop changed (rows of `seo/ledger.tsv` dated in the last 14 days, newest first),
-   the pages named in `social.pages`, then the most Search Console impressions (the newest `<work>/<day>/pull.json`). A run
-   with new pages and articles does the new pages first (they keep their same-day run); the articles are then a second batch of the
-   same run. An article never counts toward the new-page share. Before writing one, make sure its address (utm removed) is
-   in no SocialKit post of the business from 60 days back to any date ahead (`list-posts`, search the text and links) and
-   in no `cta_url` or link of an open month's `days.json` in Content Engine; if it is, `social.mjs record <url> skipped`
-   and run `pending --json` again for the next one. Skip an article that is not one to post (a hub, listing, offer or package page, one of a set of pages made from one pattern per county, region or town, no text a reader can use) the same way.
-   `social.mjs pending` lists them with the reason for the order.
-3. Nothing to pick: report that and end.
+2. Nothing to pick: report that and end.
 The posts are in `social.language`; an older page in another language is posted in its version in that language (its
 `hreflang` alternate) when it exists, else left out.
 
@@ -129,18 +120,7 @@ after round 3 is dropped and named in the report; when every post of a page is d
 Content Engine's scheduler puts every post of the page on SocialKit; this recipe does not call `create-post` or
 `delete-post` itself.
 
-**An article** goes with `--kind article --no-gbp`, one page after the other in the order of `pending --json`:
-`cd ~/Documents/dev/content-engine && bash scripts/node.sh kits/feed/schedule-page.mjs <business> <slug> --kind article --no-gbp --cap <dailyMax> --from <today>`.
-It puts the post on every account except Google Business on the first day on which no account of the list has an article yet and
-each holds at most cap minus 2 posts (so a new page always has a place; memebo 8: 6), so 7 articles land on 7 days, one a day. An
-article never waits for a Tuesday or Friday and never replaces a month post. The reviewed texts of all the batch's pages go
-back with `feed.sh <business> page <page address> --texts <file>` before their scheduling, and the 3 review rounds (3b) read the batch together.
-Every business takes this path, client or own (expert-intabulare too: its posts go out on their own, Dan's ruling of 11.12.2026), except
-Four Paws: it gets one factory row per article, which passes the factory review as every Four Paws post
-(`bash scripts/factory.sh fourpaws add --count 1 --hint "<page address and its facts>"`; `--hint` is free text, `--topic` is a topic id only).
-After the add printed "queued": `record <page> article --on <today>`. When the add fails: record nothing and report it.
-
-**A new page:**
+For each page:
 `cd ~/Documents/dev/content-engine && bash scripts/node.sh kits/feed/schedule-page.mjs <business> <slug> --cap <dailyMax> --from <today>`
 (`<dailyMax>` from `social.mjs pending --json`). It makes one post per account with that network's text and file, on the
 first day every account has fewer than the cap (every post on the account counts, the month's included), at times that keep
@@ -160,8 +140,6 @@ far enough away: no `--by`.
 
 ## 5. Record and report
 When the page step failed or the scheduler exited 2 (or made no post): record nothing, so the page stays pending for the next
-run, and report the page and the message first. When the scheduler made at least one post of a new page: `node <repo>/seo/kit/social.mjs record <page> posted`;
-of an article: `node <repo>/seo/kit/social.mjs record <page> article --on <the day the scheduler gave its posts>` (the day counts it as ahead until it is past; an article recorded
-`posted` would take a new page's place in the day's share; a client business records as in section 4)
+run, and report the page and the message first. When the scheduler made at least one post of a new page: `node <repo>/seo/kit/social.mjs record <page> posted`
 (every post of a page dropped after review round 3: `record <page> skipped`, see 3b); a network it could not post is named in the report.
 Report: each page, and for each post its network, time and address, as the scheduler prints them. Anything that stopped you goes first.

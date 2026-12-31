@@ -15,7 +15,7 @@ A rule about how the site looks or what it says goes in `DESIGN.md`.
 | edit a page, its layout, script or motion, or the build script (`src/*.html`, `tools/build.py`) | `.claude/rules/site-pages.md` |
 | add, remove or change a park or a dog pen, its text or its place, or redraw the map (`src/spots.json`, `src/pens.json`, `tools/map/`) | `.claude/rules/parks-and-map.md` |
 | add, replace or remake a photo, a cut-out animal, an icon or the share picture (`src/static/img/`, `src/cutouts/`, `tools/images/`, `tools/icons/`) | `.claude/rules/photos-and-icons.md` |
-| work on search, keywords, indexing, the weekly search loop, or posts about a page or an article (`seo/`, `social/`) | `.claude/rules/search-and-posts.md` |
+| work on search, keywords, indexing, the weekly search loop, or social posts (`seo/`, `social/`) | `.claude/rules/search-and-posts.md` |
 
 ## Build and preview
 
@@ -46,6 +46,6 @@ A push to `main` publishes the site (`.github/workflows/pages.yml` runs the buil
 
 1. pushes `main` and waits for the Pages run of that commit (`gh run watch --exit-status`; a red run fails the release). `tools/build.py` writes no build id, so the green run of the commit is the proof;
 2. checks the live home page answers;
-3. runs `node seo/kit/indexnow.mjs` and `node seo/kit/social.mjs now` (a failure of either only prints a line).
+3. runs `node seo/kit/indexnow.mjs` (a failure only prints a line).
 
 In the repo's Settings → Pages, "Source" must be set to **GitHub Actions**, and the custom domain to `fourpawscluj.ro` with HTTPS enforced.

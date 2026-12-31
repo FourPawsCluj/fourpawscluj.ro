@@ -1,8 +1,8 @@
 #!/bin/bash
-# Release fourpawscluj.ro: push main, wait for the GitHub Pages run of that commit, then tell IndexNow and start the
-# page-posts automation (both never fatal: the site is already live).
+# Release fourpawscluj.ro: push main, wait for the GitHub Pages run of that commit, then tell IndexNow (never
+# fatal: the site is already live).
 #
-#   tools/release.sh             push, watch the Pages run (green or the release fails), then the two kit lines
+#   tools/release.sh             push, watch the Pages run (green or the release fails), then the kit line
 #   tools/release.sh --dry-run   build and say what a release would do; no push, no notice
 #
 # The release is a push to main: .github/workflows/pages.yml builds with `python3 -I tools/build.py` and publishes
@@ -37,7 +37,7 @@ if [ "$DRY" = 1 ]; then
   echo "▶ --dry-run: a real run would now"
   echo "   push main ($(git rev-list --count origin/main..HEAD) commit(s) ahead of origin/main), commit $SHA"
   echo "   wait for the $WORKFLOW run of $SHA and watch it with gh run watch --exit-status"
-  echo "   wait for https://$DOMAIN/ to answer, then run seo/kit/indexnow.mjs and seo/kit/social.mjs now"
+  echo "   wait for https://$DOMAIN/ to answer, then run seo/kit/indexnow.mjs"
   node seo/kit/indexnow.mjs --dry-run || true
   exit 0
 fi
@@ -63,5 +63,4 @@ done
 [ "${LIVE:-0}" = 1 ] || { echo "the live site did not answer within 3 minutes after the green run"; exit 1; }
 echo "✓ live: https://$DOMAIN/ (run $RUN)"
 node seo/kit/indexnow.mjs || echo "IndexNow failed: the release is fine; the next release sends the same pages again"
-node seo/kit/social.mjs now || echo "Page posts not started: the daily page-posts run picks the new pages up"
 exit 0

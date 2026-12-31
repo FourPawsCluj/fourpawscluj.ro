@@ -4,7 +4,7 @@ paths:
   - "social/**"
 ---
 
-# Search and page posts
+# Search and social posts
 
 ## The search kit
 
@@ -21,18 +21,6 @@ It is switched off on purpose and stays off (Dan, 2026-12-28; Orca automation `a
 - It releases by itself: once its checks and the Opus review of each page pass, it merges its branch into `main`, runs `tools/release.sh` and checks the changed pages live (Dan's ruling, 2026-12-21).
 - It stops at a ready branch only when a check or a review fails, or a sign-in or access screen blocks it.
 
-## Page and article posts
+## No posts for pages or articles
 
-Four Paws is a client, so every post is a carousel from the Four Paws factory in Content Engine and passes the factory review; the page-posts automation never calls SocialKit itself. `social/SOCIAL.md` stays the plan of the carousels.
-
-1. For each page `node seo/kit/social.mjs pending` lists (or the article named in `social.articles`) it adds one factory row:
-
-   ```bash
-   cd ~/Documents/dev/content-engine && bash scripts/factory.sh fourpaws add --count 1 --hint "<page title>: <what the page states>; the caption ends with <page url>"
-   ```
-
-   `--topic` takes only an id of the factory's `make/topics.json` (dog-walks, home-visits, trust, bond, pet-behaviour, indoor-play), never a title: add it only when one fits, leave it out for the dog pens page.
-2. Only after the add printed "queued": a new page `node seo/kit/social.mjs record <url> posted`, an article `node seo/kit/social.mjs record <url> article --on <today>`. When the add fails record nothing, so the page stays pending.
-3. The factory queue starts by itself (no `start`). The carousel takes the next free factory slot, so a page post never pushes a carousel to a later day.
-
-There is no "older page after 7 days" rule (kit 1.6.0): older pages go out only as articles, the ones named in `social.articles` (the dog pens page is the one Four Paws article; the home page is not, its posts already run as carousels).
+A page or an article of the site gets no social post (Dan, 2026-12-31). The Four Paws posts are the carousels of the factory in Content Engine; `social/SOCIAL.md` stays their plan.

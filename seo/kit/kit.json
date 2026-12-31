@@ -1,12 +1,12 @@
 {
- "version": "1.8.2",
- "commit": "962d1b3",
+ "version": "1.9.0",
+ "commit": "7868fbf",
  "files": {
   "KEYWORDS.md": "41087f8f9e2a6310baf849927c42df353d9b5f0aa36d5b0d0bef52b9c533a6d3",
   "LOOP.md": "aa72c4d1fb9028c1edbca43000dd81d1eb251ffc53b768b9071b1c2bef0bd3a1",
   "REQUEST.md": "34aaeb53c8af0d0a056da6077bc868a30c769260908b1c8bb4f8509031cf786f",
   "REVIEW.md": "c5869a988a30e27f05bf0223d871c0371242e1ee6a44925d78f08311870d5321",
-  "SOCIAL.md": "7151774beffa8e23c1124a989f4b0e3f1278859bdf5c27bec916ddf1c84271db",
+  "SOCIAL.md": "8d2e224d4fb9d3da37ef77850c24b935a451a5de9ce07a5d80f66abf8a67ba49",
   "brief.mjs": "69f16964809eeb9e0c918d80f41b7eb9aab127b9b3737202bc5138b1f1a7a47e",
   "index-push.mjs": "045e1b5470f0b8dd34c0ea24739eaa91f40f5aa1db13397c8ddbe8ba57af73ac",
   "indexnow.mjs": "b0f9067729176db99fdcae8d67cdd1f2b515b34f65ababe139f83f53637a3430",
@@ -25,6 +25,6 @@
   "pick.mjs": "c6092c3aa82fdcf79c13c6f24631e870cbacdbc6c3f40f6d8a258e28c5986a30",
   "pull.mjs": "44e1e7fd4c05f735499f42ae23ffc4c9b324dd67f9d20e807981af3e6b7598fc",
   "serp.mjs": "cab252d3230dec90efdc6638a6520cf408bc3e535492d8c177f81d89d9ec641a",
-  "social.mjs": "a12ae5fbba1e7420a3397f04a3044db646afd1878103a58bde8a241ad0b33832"
+  "social.mjs": "970517ff79a383e67b483d8c29c23570f9b36b4ebec0269fe4c4120bc4795516"
  }
 }
